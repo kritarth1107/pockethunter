@@ -7,13 +7,13 @@
 </p>
 
 <p align="center">
-  <b>Pen-drive cryptocurrency forensics for Windows and Linux</b><br>
+  <b>Pen-drive cryptocurrency forensics for Windows, Linux and Android</b><br>
   Collect crypto evidence from a seized PC without installing anything; analyse it later on the investigator's PC.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-D6A531"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-17171B">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Android-17171B">
   <img alt="Go" src="https://img.shields.io/badge/built%20with-Go-F2C44D">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-E23B4E">
   <a href="https://github.com/kritarth1107/pockethunter/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/kritarth1107/pockethunter?include_prereleases&color=F2C44D&label=release"></a>
@@ -46,6 +46,8 @@ The collector asks no questions. It records the PC's identity, copies crypto-rel
 - **Whole-disk content search** — every readable text, log and database file outside the OS is searched; files holding a valid address, key or seed are copied.
 - **Hardware wallets** — Ledger, Trezor and KeepKey USB traces from the registry, `setupapi.dev.log`, event logs and the Linux kernel journal.
 - **Communication and remote access** — Telegram, Discord, Signal, WhatsApp, Viber, Thunderbird; AnyDesk, TeamViewer, RustDesk, UltraViewer, RDP, SSH, FileZilla, PuTTY, WinSCP; VPN/Tor configs; saved and nearby Wi-Fi.
+- **Android phones** — over USB/ADB without root: phone identity, accounts, installed apps with install dates (crypto wallets/exchanges flagged), app usage, notifications, SMS where allowed, saved Wi-Fi, logs, and photos/screenshots/downloads from shared storage (OCR included).
+- **Address assistant** — give it an address and get a PDF: coin and checksum check, **OFAC sanctions list** check (offline, bundled), every device and file where it was seen, secrets found next to it, and the wallets, sites and accounts on those devices. A chat mode answers questions about the evidence with a **local AI model** (Ollama) — nothing leaves the PC.
 - **System evidence** — installed software, program-run history, scheduled tasks, autostarts, miners, Defender exclusions, logons, download origins (Zone.Identifier / xdg origin), PC identity (name, maker, model, serial, MachineGuid / machine-id, disks, MACs, GPUs, encryption).
 
 ## Download
@@ -81,9 +83,22 @@ Cases/                collections are written here
 
 Remove the drive only when the green **COLLECTION COMPLETE** message appears. See [`packaging/PenDrive-README.txt`](packaging/PenDrive-README.txt) for the officer's sheet.
 
+### Android phones
+
+Unzip Google's [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) to the pen drive (folder `platform-tools` next to `Collect.exe`), turn on USB debugging on the unlocked phone, connect it to any PC, run `Collect-Android.cmd` (Windows) or `sh collect-android.sh` (Linux) and tap **Allow** on the phone.
+
 ### 3. Analyse on the investigator's PC
 
 Run `PocketHunter-Analyzer.exe` (Windows) or `./pockethunter-analyzer` (Linux) with the drive plugged in. Collections are imported into `Documents/PocketHunter/Cases`, verified, analysed and opened in the browser. Each collection gets `report.html`, `report.xlsx` and a court-ready **`report.pdf`** (case and PC details, findings, chain of custody with hashes, custody-transfer log, examiner declaration). Install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) on the investigator PC to read photos. See [`packaging/Analyzer-README.txt`](packaging/Analyzer-README.txt).
+
+### Address assistant
+
+```sh
+pockethunter-analyzer -address TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE   # PDF report for one address
+pockethunter-analyzer -chat                                           # interactive assistant
+```
+
+Uses every analysed collection in the evidence store. With [Ollama](https://ollama.com) installed, a local model writes the summary and answers free questions, grounded only in the evidence facts (seed phrases and keys are never sent to it). The OFAC list is refreshed with `scripts/update-ofac.sh`.
 
 ### Licences
 
@@ -143,6 +158,7 @@ data/           verified wallet research (sources for targets/wallets_gen.go)
 license/        signed licence format, checks and the vendor public key
 cmd/phlicense   vendor tool: key generation, licence issuing and checking
 docs/           vendor licensing guide
+testdata/fakeadb  simulated Android phone for tests
 packaging/      Linux launcher and the officer instruction sheets
 scripts/        build.sh (all packages) and next-version.sh (automatic SemVer)
 .github/        release workflow
@@ -168,6 +184,8 @@ python3 testdata/genwallets.py data/wallets.json targets/wallets_gen.go && gofmt
 - Encrypted wallets, keystores and chat databases are found and copied, not decrypted.
 - OCR needs Tesseract installed on the investigator PC; handwriting is read less reliably than print.
 - macOS is not supported yet.
+- Android: app-private data (inside wallet or chat apps) needs root and is not collected; the Android collector is tested against a simulated phone in CI — validate on your handsets before field use.
+- The address assistant works offline: balances and transactions are not looked up.
 
 ## Lawful use
 

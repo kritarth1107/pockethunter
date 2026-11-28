@@ -1,4 +1,4 @@
-POCKET HUNTER ANALYZER — for the officer's PC — version 0.5 (beta)
+POCKET HUNTER ANALYZER — for the officer's PC — (beta)
 Windows and Ubuntu/Linux
 =====================================================================
 
@@ -49,6 +49,22 @@ Without it, the report says how many pictures were not read.
    Email, Software & Execution, Network, Files of Interest, All Software.
    Red rows in "Key Findings" (seed phrases, private keys, encrypted
    wallet vaults) can give control of funds — act on them first.
+
+ADDRESS ASSISTANT (spec: chatbot -> address report in PDF)
+  PocketHunter-Analyzer.exe -address 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed
+      makes a PDF for one address: coin and checksum check, OFAC sanctions
+      list check (offline list bundled), every PC/phone and file where it
+      was seen, secrets and addresses found next to it, and the wallets,
+      crypto sites and accounts on those devices.
+  PocketHunter-Analyzer.exe -chat
+      interactive assistant: type an address for its report, or ask a
+      question about the evidence ("which PCs have MetaMask?").
+  Free-text questions and the written summary use a LOCAL AI model through
+  Ollama (https://ollama.com) installed on the investigator PC — nothing is
+  sent to the internet; seed phrases and keys are never given to the model.
+  Without Ollama, address reports still work. Options: -ai MODEL, -noai.
+  Reports are saved in Documents/PocketHunter/Cases/address-reports.
+  Balances and transactions are not looked up (offline).
 
 Add or change case details later:   -edit
 Import from a specific folder:      -from <folder>

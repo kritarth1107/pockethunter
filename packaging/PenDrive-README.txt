@@ -1,4 +1,4 @@
-POCKET HUNTER — PEN DRIVE (collection only) — version 0.5 (beta)
+POCKET HUNTER — PEN DRIVE (collection only) — (beta)
 Windows and Ubuntu/Linux
 ====================================================================
 
@@ -6,6 +6,7 @@ Copy everything in this folder to the root of the pen drive:
   Collect.exe, Collect-32bit.exe        Windows
   collect-linux.sh, collect-linux,
   collect-linux-arm64                   Ubuntu / Linux
+  Collect-Android.cmd, collect-android.sh   Android phones (needs ADB, below)
   Cases\                                collections are saved here
 Format the pen drive as exFAT (works on Windows and Ubuntu, no 4 GB limit).
 
@@ -34,7 +35,25 @@ ON AN UBUNTU / LINUX PC
    If the pen drive does not allow running programs, the launcher runs the
    collector from memory — nothing is written to the PC.
 
-ON BOTH
+ON AN ANDROID PHONE (spec: mobile phones)
+1. One time: download Google's free "SDK Platform-Tools"
+   (https://developer.android.com/tools/releases/platform-tools) and unzip
+   it to the pen drive, so the folder  platform-tools  is next to Collect.exe.
+2. On the phone: unlock it, open Settings > About phone and tap "Build
+   number" 7 times, then Settings > Developer options > USB debugging ON.
+3. Plug the pen drive into any Windows or Ubuntu PC and connect the phone
+   to that PC with its USB cable.
+4. Windows: double-click Collect-Android.cmd.
+   Ubuntu:  sh /media/user/PENDRIVE/collect-android.sh
+5. Tap "Allow" on the phone's "Allow USB debugging?" prompt.
+Collected (no root, nothing installed on the phone): phone identity (model,
+serial, Android ID, version, encryption), accounts, installed apps with
+install dates, app usage times, notifications, saved Wi-Fi, logs, SMS where
+Android allows it, and photos/screenshots/downloads/documents from shared
+storage (each file hashed). App-private data (e.g. inside wallet apps) is
+not reachable without root; note that in your memo.
+
+ON ALL
 Watch the screen:
      Step 1 of 4  Saving system details and live data
      Step 2 of 4  Finding crypto evidence      (files checked / to copy)

@@ -37,10 +37,12 @@ func main() {
 	maxMB := flag.Int64("maxfile", 100, "largest single file to copy, in MB")
 	imgMB := flag.Int64("images", 4096, "total budget for pictures, in MB")
 	batch := flag.Bool("batch", false, "do not wait for keys (scripted runs)")
+	android := flag.Bool("android", false, "collect from an Android phone connected by USB (needs adb)")
+	phoneSerial := flag.String("phone", "", "with -android: serial of the phone to use when several are connected")
 	noDeep := flag.Bool("nodeep", false, "Windows: skip full registry hive, event log and SRUM copies (faster, smaller)")
 	flag.Parse()
 
-	if !ensureElevated(*batch) {
+	if !*android && !ensureElevated(*batch) {
 		return
 	}
 	color = enableVT()
@@ -76,14 +78,27 @@ func main() {
 		}
 		fmt.Println()
 	}
-	fmt.Print("Reading PC details… ")
-	sys := collect.Identify(*root, live)
+	var phone *collect.ADB
+	var sys *collect.SystemInfo
+	if *android {
+		phone = connectPhone(in, *batch, *phoneSerial)
+		if phone == nil {
+			pause(in, *batch)
+			os.Exit(4)
+		}
+		fmt.Print("Reading phone details… ")
+		sys = collect.IdentifyAndroid(phone)
+		live = false
+	} else {
+		fmt.Print("Reading PC details… ")
+		sys = collect.Identify(*root, live)
+	}
 	fmt.Println("done")
 	fmt.Printf("  Computer : %s   %s\n", orDash(sys.ComputerName), strings.TrimSpace(sys.Manufacturer+" "+sys.Model))
 	fmt.Printf("  Serial   : %s\n", orDash(sys.SerialNumber))
 	fmt.Printf("  System   : %s %s\n", orDash(sys.OSName), sys.OSBuild)
 	fmt.Printf("  User     : %s\n", orDash(sys.LoggedOnUser))
-	if !isAdmin() {
+	if !isAdmin() && phone == nil {
 		fmt.Println(paint("33", "  WARNING: not running as administrator — some evidence will be missed."))
 		if runtime.GOOS != "windows" {
 			fmt.Println(paint("33", "           Run it with sudo for full access."))
@@ -100,7 +115,7 @@ func main() {
 	}
 	lastStep := 0
 	c, err := collect.New(collect.Config{
-		Root: *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep, PenDrive: penDrive, License: &lic,
+		Root: *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep, PenDrive: penDrive, License: &lic, Android: phone,
 		MaxFile: *maxMB << 20, MaxImages: *imgMB << 20, NoDriveWalk: *noWalk,
 		OnProgress: func(p collect.Progress) {
 			if p.Step != lastStep {
@@ -152,6 +167,56 @@ func main() {
 	fmt.Println("  Saved as     : " + filepath.Base(caseDir))
 	fmt.Println("  Next         : plug the pen drive into the officer's PC and open Pocket Hunter Analyzer.")
 	pause(in, *batch)
+}
+
+// connectPhone finds adb and waits for one authorised phone.
+func connectPhone(in *bufio.Reader, batch bool, want string) *collect.ADB {
+	adb := collect.FindADB()
+	if adb == "" {
+		fmt.Println(paint("1;31", " ADB NOT FOUND"))
+		fmt.Println("  Download \"SDK Platform-Tools\" from https://developer.android.com/tools/releases/platform-tools")
+		fmt.Println("  and unzip it to the pen drive, so that the folder  platform-tools  sits next to this program.")
+		return nil
+	}
+	fmt.Println("Phone mode. On the phone: unlock it, turn on Developer options > USB debugging,")
+	fmt.Println("connect the USB cable and tap \"Allow\" on the \"Allow USB debugging?\" prompt.")
+	for attempt := 0; ; attempt++ {
+		ds, err := collect.Devices(adb)
+		if err != nil {
+			fmt.Println(paint("1;31", " adb failed: "+err.Error()))
+			return nil
+		}
+		var ready []collect.Device
+		waiting := ""
+		for _, d := range ds {
+			switch {
+			case want != "" && d.Serial != want:
+			case d.State == "device":
+				ready = append(ready, d)
+			case d.State == "unauthorized":
+				waiting = "phone " + d.Serial + " is waiting: tap \"Allow\" on the phone"
+			default:
+				waiting = "phone " + d.Serial + " is " + d.State
+			}
+		}
+		if len(ready) > 0 {
+			d := ready[0]
+			if len(ready) > 1 {
+				fmt.Println(paint("33", fmt.Sprintf("  %d phones connected; using %s (choose with -phone SERIAL)", len(ready), d.Serial)))
+			}
+			fmt.Printf("  Connected: %s (%s)\n\n", orDash(d.Model), d.Serial)
+			return &collect.ADB{Path: adb, Serial: d.Serial}
+		}
+		if batch || attempt >= 60 {
+			fmt.Println(paint("1;31", " NO AUTHORISED PHONE FOUND") + " " + waiting)
+			return nil
+		}
+		if waiting == "" {
+			waiting = "no phone detected yet — check the cable and USB debugging"
+		}
+		fmt.Printf("\r  waiting… %s   ", waiting)
+		time.Sleep(2 * time.Second)
+	}
 }
 
 func orDash(s string) string {

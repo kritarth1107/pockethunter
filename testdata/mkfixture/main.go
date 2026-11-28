@@ -244,6 +244,39 @@ func main() {
 	lw("registry.json", string(b))
 	fmt.Println("fixture ready:", C)
 	linuxFixture(filepath.Join(filepath.Dir(C), "L"), filepath.Join(filepath.Dir(C), "live-linux"))
+	phoneFixture(filepath.Join(filepath.Dir(C), "phone"))
+}
+
+// phoneFixture builds the simulated Android phone answered by testdata/fakeadb.
+func phoneFixture(P string) {
+	root = P
+	write("[ro.product.manufacturer]: [Google]\n[ro.product.model]: [Pixel 7]\n[ro.serialno]: [FAKEPIXEL123]\n"+
+		"[ro.build.version.release]: [15]\n[ro.build.version.sdk]: [35]\n[ro.build.version.security_patch]: [2026-10-05]\n"+
+		"[ro.build.fingerprint]: [google/panther/panther:15/AP4A/123:user/release-keys]\n[ro.soc.model]: [Tensor G2]\n"+
+		"[persist.sys.timezone]: [Asia/Kolkata]\n[ro.crypto.state]: [encrypted]\n[ro.crypto.type]: [file]\n[ro.boot.verifiedbootstate]: [green]\n", "props.txt")
+	write("package:/data/app/~~a1/com.binance.dev-x1/base.apk=com.binance.dev installer=com.android.vending uid:10234\n"+
+		"package:/data/app/~~a2/com.wallet.crypto.trustapp-x2/base.apk=com.wallet.crypto.trustapp installer=com.android.vending uid:10235\n"+
+		"package:/data/app/~~a3/io.metamask-x3/base.apk=io.metamask installer=null uid:10236\n"+
+		"package:/data/app/~~a4/com.whatsapp-x4/base.apk=com.whatsapp installer=com.android.vending uid:10237\n"+
+		"package:/system/app/Calculator/Calculator.apk=com.android.calculator2 installer=null uid:10010\n", "packages.txt")
+	write("Packages:\n  Package [com.binance.dev] (aa):\n    versionName=2.90.1\n    firstInstallTime=2026-03-14 18:02:11\n    lastUpdateTime=2026-11-01 09:00:00\n"+
+		"  Package [io.metamask] (bb):\n    versionName=7.30.0\n    firstInstallTime=2026-04-02 21:15:40\n    lastUpdateTime=2026-04-02 21:15:40\n", "packages_dump.txt")
+	write("Accounts: 2\n    Account {name=alice.phone@gmail.com, type=com.google}\n    Account {name=alice_trader, type=com.whatsapp}\n", "accounts.txt")
+	write("  package=com.binance.dev lastTimeUsed=\"2026-11-28 22:10:05\" totalTimeUsed=\"01:12:44\"\n  package=io.metamask lastTimeUsed=\"2026-11-27 11:00:00\" totalTimeUsed=\"00:05:10\"\n", "usagestats.txt")
+	write("  NotificationRecord(0x1: pkg=com.binance.dev user=UserHandle{0} id=7\n    android.title=Withdrawal Successful\n    android.text=You have withdrawn 500 USDT to TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\n", "notifications.txt")
+	write("WifiConfigManager:\n  ID: 0 SSID: \"OTC-Office-WiFi\" PROVIDER-NAME: null\n", "wifi.txt")
+	write("11-28 22:10:05.123 I/BinanceApp( 4242): order filled BTCUSDT\n", "logcat.txt")
+	write("Row: 0 _id=12, address=AX-BINANC, date=1764351000000, body=Your Binance verification code is 482913. Do not share it.\n", "sms.txt")
+	seedPhoto(p("sdcard", "DCIM", "Screenshots", "Screenshot_20261101-101500.png"), []string{
+		"Secret Recovery Phrase",
+		"1. legal     2. winner   3. thank",
+		"4. year      5. wave     6. sausage",
+		"7. worth     8. useful   9. legal",
+		"10. winner  11. thank   12. yellow",
+	})
+	write("my eth: 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed\n", "sdcard", "Download", "notes.txt")
+	write("{\"pools\":[]}", "sdcard", "Download", "metamask-backup.json")
+	write("\x89PNG fake small icon", "sdcard", "Android", "data", "com.x", "cache.png")
 }
 
 func linuxFixture(L, live string) {

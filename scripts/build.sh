@@ -26,7 +26,7 @@ build windows amd64 "$PD/Collect.exe"              collect
 build windows 386   "$PD/Collect-32bit.exe"        collect
 build linux   amd64 "$PD/collect-linux"            collect
 build linux   arm64 "$PD/collect-linux-arm64"      collect
-cp packaging/collect-linux.sh "$PD/"
+cp packaging/collect-linux.sh packaging/collect-android.sh packaging/Collect-Android.cmd "$PD/"
 cp packaging/PenDrive-README.txt "$PD/README.txt"
 
 # Analyzer for the investigator's PC
@@ -36,7 +36,7 @@ build linux   amd64 "$AL/pockethunter-analyzer"      analyze
 build linux   arm64 "$AL/pockethunter-analyzer-arm64" analyze
 cp packaging/Analyzer-README.txt "$AL/README.txt"
 
-chmod +x "$PD"/collect-linux* "$PD/collect-linux.sh" "$AL"/pockethunter-analyzer*
+chmod +x "$PD"/collect-linux* "$PD/collect-linux.sh" "$PD/collect-android.sh" "$AL"/pockethunter-analyzer*
 cd "$B"
 zip -qr "PocketHunter-PenDrive-$VERSION.zip" "PocketHunter-PenDrive-$VERSION"
 zip -qr "PocketHunter-Analyzer-Windows-$VERSION.zip" "PocketHunter-Analyzer-Windows-$VERSION"

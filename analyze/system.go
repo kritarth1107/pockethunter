@@ -323,6 +323,10 @@ func (a *Analyzer) live() {
 			a.add(THardware, hw, ev.date, "device event (Kernel-PnP log)", shorten(ev.desc, 200), "live/evt_pnp_devices.txt")
 		}
 	}
+	if a.Meta["Layout"] == "android" {
+		a.androidLive(read)
+		return
+	}
 	a.linuxLive(read)
 	a.liveExtras(read, files)
 	if b := read("registry.json"); b != nil {

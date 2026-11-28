@@ -149,8 +149,8 @@ func New(caseDir string, log io.Writer) (*Analyzer, error) {
 	} else if b, err := os.ReadFile(filepath.Join(caseDir, "system.json")); err == nil {
 		json.Unmarshal(b, &a.Sys)
 	}
-	if a.Sys.ComputerName == "" {
-		a.Sys.ComputerName, _ = a.Meta["Hostname"].(string)
+	if live, _ := a.Meta["Live"].(bool); a.Sys.ComputerName == "" && live {
+		a.Sys.ComputerName, _ = a.Meta["Hostname"].(string) // only valid when collected live
 	}
 	if b, err := os.ReadFile(a.detailsPath()); err == nil {
 		json.Unmarshal(b, &a.Details)

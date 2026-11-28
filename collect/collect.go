@@ -56,6 +56,7 @@ type Config struct {
 	Live        bool            // Root is the running system: also collect live data
 	NoDeep      bool            // skip full registry hives / event logs / SRUM copies
 	PenDrive    string          // volume serial of the pen drive (case.json)
+	Android     *ADB            // collect from this connected phone instead of a disk
 	License     *license.Status // licence check result (case.json)
 	OnProgress  func(Progress)
 }
@@ -64,6 +65,8 @@ type job struct {
 	src, category string
 	size          int64
 	image         bool
+	remote        bool      // file on a connected phone (adb)
+	mtime         time.Time // remote files: modification time from the phone
 }
 
 type Collector struct {
@@ -96,6 +99,7 @@ type Meta struct {
 	Hostname, CollectorVersion, OS, Arch string
 	System                               *SystemInfo
 	PenDriveSerial                       string
+	Live                                 bool // collected from the running system
 	License                              *license.Status
 	StartedUTC, FinishedUTC              string
 	LocalTimezone                        string
@@ -129,6 +133,9 @@ func New(cfg Config) (*Collector, error) {
 		originSeen: map[string]bool{}}
 	c.prog.Steps = 4
 	c.layout = Layout(cfg.Root)
+	if cfg.Android != nil {
+		c.layout = "android"
+	}
 	var err error
 	if c.mfFile, err = os.Create(filepath.Join(cfg.OutDir, "manifest.csv")); err != nil {
 		return nil, err
@@ -221,7 +228,7 @@ func (c *Collector) Copy(src, category string) {
 		return
 	}
 	c.planned[src] = true
-	c.jobs = append(c.jobs, job{src, category, fi.Size(), isImage})
+	c.jobs = append(c.jobs, job{src: src, category: category, size: fi.Size(), image: isImage})
 	c.planBytes += fi.Size()
 	if isImage {
 		c.planImg += fi.Size()
@@ -246,6 +253,9 @@ func (w *countWriter) Write(p []byte) (int, error) {
 
 // copyNow copies one planned file; returns false if it was locked.
 func (c *Collector) copyNow(j job) bool {
+	if j.remote {
+		return c.copyRemote(j)
+	}
 	src, category := j.src, j.category
 	c.prog.Current = src
 	fi, err := os.Lstat(src)
@@ -325,6 +335,8 @@ func (c *Collector) Run() error {
 	c.phase(1, "Saving system details and live data")
 	c.saveSystem()
 	switch {
+	case c.layout == "android":
+		c.androidLive()
 	case os.Getenv("PH_FAKE_LIVE") != "":
 		c.fakeLive(os.Getenv("PH_FAKE_LIVE"))
 	case c.cfg.Live:
@@ -334,9 +346,12 @@ func (c *Collector) Run() error {
 	}
 
 	c.phase(2, "Finding crypto evidence")
-	if c.layout == "linux" {
+	switch c.layout {
+	case "android":
+		c.runAndroid()
+	case "linux":
 		c.runLinux()
-	} else {
+	default:
 		c.runWindows()
 	}
 	c.saveLists()
@@ -519,7 +534,7 @@ func (c *Collector) Finish() (*Meta, error) {
 	host, _ := os.Hostname()
 	tz, off := time.Now().Zone()
 	m := &Meta{
-		Hostname: host, CollectorVersion: Version, PenDriveSerial: c.cfg.PenDrive, License: c.cfg.License, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
+		Hostname: host, CollectorVersion: Version, PenDriveSerial: c.cfg.PenDrive, License: c.cfg.License, Live: c.cfg.Live, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
 		StartedUTC: c.started.UTC().Format(time.RFC3339), FinishedUTC: time.Now().UTC().Format(time.RFC3339),
 		LocalTimezone: fmt.Sprintf("%s (UTC%+.1f)", tz, float64(off)/3600), TZOffsetSeconds: off, Elevated: isElevated(),
 		Root: c.cfg.Root, Layout: c.layout, ExtraDrives: c.cfg.ExtraDrives, FilesCopied: c.fileCount(), BytesCopied: c.total,

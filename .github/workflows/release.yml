@@ -59,12 +59,23 @@ jobs:
           go build -o "$T/stick/collect" ./cmd/collect
           PH_FAKE_LIVE="$T/disk/live" "$T/stick/collect" -root "$T/disk/C" -batch
           PH_FAKE_LIVE="$T/disk/live-linux" "$T/stick/collect" -root "$T/disk/L" -batch
+          # simulated Android phone over a fake adb
+          go build -o "$T/adb" ./testdata/fakeadb
+          FAKEADB_ROOT="$T/disk/phone" PH_ADB="$T/adb" "$T/stick/collect" -android -batch
           go run ./cmd/analyze -from "$T/stick/Cases" -store "$T/store" -batch -noopen
           n=$(ls "$T"/store/*/analysis/report.pdf | wc -l)
-          [ "$n" -eq 2 ] || { echo "expected 2 PDF reports, got $n"; exit 1; }
-          grep -l '"Module": "Photo text (OCR)"' "$T"/store/*/analysis/findings.json | wc -l | grep -qx 2 \
-            || { echo "OCR did not find the seed phrase in the test photo / scanned PDF"; exit 1; }
+          [ "$n" -eq 3 ] || { echo "expected 3 PDF reports (Windows, Ubuntu, phone), got $n"; exit 1; }
+          grep -l '"Module": "Photo text (OCR)"' "$T"/store/*/analysis/findings.json | wc -l | grep -qx 3 \
+            || { echo "OCR did not find the seed phrase in the photo / scanned PDF / phone screenshot"; exit 1; }
           echo "OCR test passed"
+          grep -q 'com.wallet.crypto.trustapp' "$T"/store/Alice-s-Pixel*/analysis/findings.json \
+            || { echo "phone wallet apps not found"; exit 1; }
+          echo "Android test passed"
+          # offline address report
+          out="$(go run ./cmd/analyze -store "$T/store" -address TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE -noai -noopen)"
+          echo "$out" | grep -q "in 3 collection(s)" || { echo "$out"; echo "address report: expected 3 collections"; exit 1; }
+          ls "$T"/store/address-reports/*.pdf
+          echo "Address report test passed"
 
       - name: Work out the version
         id: version

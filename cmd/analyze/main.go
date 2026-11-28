@@ -36,6 +36,10 @@ func main() {
 	ocrPath := flag.String("tesseract", "", "path of the Tesseract OCR program (default: search)")
 	noOCR := flag.Bool("noocr", false, "do not read text inside pictures")
 	ocrMax := flag.Int("ocrmax", 5000, "most pictures to read with OCR per collection")
+	address := flag.String("address", "", "make an address report (PDF) from all analysed collections and exit")
+	chat := flag.Bool("chat", false, "open the address assistant (ask about addresses and the evidence)")
+	aiModel := flag.String("ai", "", "local AI model (Ollama) for summaries and questions (default: smallest installed)")
+	noAI := flag.Bool("noai", false, "do not use a local AI model")
 	licPath := flag.String("license", "", "licence file (default: next to this program or in Documents/PocketHunter)")
 	batch := flag.Bool("batch", false, "no questions (case details stay empty)")
 	flag.Parse()
@@ -53,6 +57,32 @@ func main() {
 		return
 	}
 	fmt.Println("Evidence store:", *store)
+
+	// Address assistant: works on the collections already in the store.
+	if *address != "" || *chat {
+		var ai *analyze.LocalAI
+		if !*noAI {
+			ai = analyze.FindLocalAI(*aiModel)
+		}
+		if *address != "" {
+			r, p, err := analyze.AddressPDF(*store, *address, ai)
+			fmt.Println(r.Facts())
+			if r.AISummary != "" {
+				fmt.Printf("Assistant summary (%s):\n%s\n\n", r.AIModel, r.AISummary)
+			}
+			if err != nil {
+				fmt.Println("PDF could not be written:", err)
+				os.Exit(1)
+			}
+			fmt.Println("PDF report:", p)
+			if !*noOpen {
+				openFile(p)
+			}
+			return
+		}
+		analyze.Chat(*store, os.Stdin, os.Stdout, ai)
+		return
+	}
 
 	// Licence: needed to import new collections; existing ones always open.
 	exe, _ := os.Executable()
