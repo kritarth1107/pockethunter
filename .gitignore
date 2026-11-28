@@ -1,0 +1,20 @@
+# build output
+/build/
+*.exe
+/collect-linux*
+!/packaging/collect-linux.sh
+*.zip
+
+# collections and reports (real evidence must never be committed)
+Cases/
+/test-store/
+/test-pendrive/
+*.evtx
+*.hiv
+
+# local tooling
+/work/
+.DS_Store
+*.swp
+.idea/
+.vscode/

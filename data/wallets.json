@@ -1,0 +1,2916 @@
+{
+  "chrome_extensions": [
+    {
+      "id": "mlhakagmgkmonhdonhkpjeebfphligng",
+      "name": "ABC Wallet - Safe Web3 wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mlhakagmgkmonhdonhkpjeebfphligng"
+    },
+    {
+      "id": "oefglhbffgfkcpboeackfgdagmlnihnh",
+      "name": "Adena",
+      "verified_url": "https://chromewebstore.google.com/detail/oefglhbffgfkcpboeackfgdagmlnihnh"
+    },
+    {
+      "id": "hbdheoebpgogdkagfojahleegjfkhkpl",
+      "name": "AIN Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hbdheoebpgogdkagfojahleegjfkhkpl"
+    },
+    {
+      "id": "iokeahhehimjnekafflcihljlcjccdbe",
+      "name": "Alby - Bitcoin Wallet for Lightning & Nostr",
+      "verified_url": "https://chromewebstore.google.com/detail/iokeahhehimjnekafflcihljlcjccdbe"
+    },
+    {
+      "id": "gdokollfhmnbfckbobkdbakhilldkhcj",
+      "name": "Alephium Extension Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gdokollfhmnbfckbobkdbakhilldkhcj"
+    },
+    {
+      "id": "mjmpkbeecljmaoojijflpfpmpdhnpabd",
+      "name": "AliceBob Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mjmpkbeecljmaoojijflpfpmpdhnpabd"
+    },
+    {
+      "id": "ehgjhhccekdedpbkifaojjaefeohnoea",
+      "name": "Ambire Web3 Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ehgjhhccekdedpbkifaojjaefeohnoea"
+    },
+    {
+      "id": "fadcgekaahkbmhjnpdhldednpbfpmkfl",
+      "name": "Anchorage Digital",
+      "verified_url": "https://chromewebstore.google.com/detail/fadcgekaahkbmhjnpdhldednpbfpmkfl"
+    },
+    {
+      "id": "bkgplkpdgidlgmnlhdfakhcjfpfgjjkb",
+      "name": "Ancient8 Wallet by Coin98",
+      "verified_url": "https://chromewebstore.google.com/detail/bkgplkpdgidlgmnlhdfakhcjfpfgjjkb"
+    },
+    {
+      "id": "dcgmbfihnfgaaokeogiadpgllidjnkgm",
+      "name": "AoWallet & Arweave Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dcgmbfihnfgaaokeogiadpgllidjnkgm"
+    },
+    {
+      "id": "jpahabobabnbigaglekpjekelpoheebm",
+      "name": "Aqua Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jpahabobabnbigaglekpjekelpoheebm"
+    },
+    {
+      "id": "nieddmedbnibfkfokcionggafcmcgkpi",
+      "name": "Arcana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nieddmedbnibfkfokcionggafcmcgkpi"
+    },
+    {
+      "id": "cgghllcclkhfpkjhgomhehlebgphifbm",
+      "name": "Aria Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cgghllcclkhfpkjhgomhehlebgphifbm"
+    },
+    {
+      "id": "hlcmhgjjiaibmpgmiijooccapcbgmpmb",
+      "name": "Around Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hlcmhgjjiaibmpgmiijooccapcbgmpmb"
+    },
+    {
+      "id": "ellkdbaphhldpeajbepobaecooaoafpg",
+      "name": "ASI Alliance Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ellkdbaphhldpeajbepobaecooaoafpg"
+    },
+    {
+      "id": "gjnckgkfmgmibbkoficdidcljeaaaheg",
+      "name": "Atomic Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gjnckgkfmgmibbkoficdidcljeaaaheg"
+    },
+    {
+      "id": "ibbbddhliiimfdpadncmdnbhgagplagk",
+      "name": "Auroracoin Browser Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ibbbddhliiimfdpadncmdnbhgagplagk"
+    },
+    {
+      "id": "cnmamaachppnkjgnildpdmkaakejnhae",
+      "name": "Auro Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cnmamaachppnkjgnildpdmkaakejnhae"
+    },
+    {
+      "id": "kilnpioakcdndlodeeceffgjdpojajlo",
+      "name": "Aurox Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kilnpioakcdndlodeeceffgjdpojajlo"
+    },
+    {
+      "id": "ibfppjdlachckkanbpodjhkabmcfbcfo",
+      "name": "Avian Browser Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ibfppjdlachckkanbpodjhkabmcfbcfo"
+    },
+    {
+      "id": "kahehnbpamjplefhpkhafinaodkkenpg",
+      "name": "A wallet connector by Status",
+      "verified_url": "https://chromewebstore.google.com/detail/kahehnbpamjplefhpkhafinaodkkenpg"
+    },
+    {
+      "id": "aflkmfhebedbjioipglgcbcmnbpgliof",
+      "name": "Backpack",
+      "verified_url": "https://chromewebstore.google.com/detail/aflkmfhebedbjioipglgcbcmnbpgliof"
+    },
+    {
+      "id": "mnammebgekchdjfjapkmfopmemnecdkn",
+      "name": "Banana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mnammebgekchdjfjapkmfopmemnecdkn"
+    },
+    {
+      "id": "fobbjkbihjpghfhedoojinkdfkckgjib",
+      "name": "BaseCoins",
+      "verified_url": "https://chromewebstore.google.com/detail/fobbjkbihjpghfhedoojinkdfkckgjib"
+    },
+    {
+      "id": "ggffildgmkkgopippcibmffamiinajji",
+      "name": "BDNS Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ggffildgmkkgopippcibmffamiinajji"
+    },
+    {
+      "id": "ilhaljfiglknggcoegeknjghdgampffk",
+      "name": "Beam Web Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ilhaljfiglknggcoegeknjghdgampffk"
+    },
+    {
+      "id": "klnaejjgbibmhlephnhpmaofohgkpgkd",
+      "name": "Bearby",
+      "verified_url": "https://chromewebstore.google.com/detail/klnaejjgbibmhlephnhpmaofohgkpgkd"
+    },
+    {
+      "id": "papngmkmknnmfhabbckobgfpihpdgplk",
+      "name": "BearByLegacy",
+      "verified_url": "https://chromewebstore.google.com/detail/papngmkmknnmfhabbckobgfpihpdgplk"
+    },
+    {
+      "id": "nhbicdelgedinnbcidconlnfeionhbml",
+      "name": "Begin: Bitcoin Cardano Solana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nhbicdelgedinnbcidconlnfeionhbml"
+    },
+    {
+      "id": "ckedkkegjbflcfblcjklibnedmfjppbj",
+      "name": "BeraSig",
+      "verified_url": "https://chromewebstore.google.com/detail/ckedkkegjbflcfblcjklibnedmfjppbj"
+    },
+    {
+      "id": "cadiboklkpojfamcoggejbbdjcoiljjk",
+      "name": "Binance Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cadiboklkpojfamcoggejbbdjcoiljjk"
+    },
+    {
+      "id": "mapbhaebnddapnmifbbkgeedkeplgjmf",
+      "name": "Biport Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mapbhaebnddapnmifbbkgeedkeplgjmf"
+    },
+    {
+      "id": "akinggjaomhbgpdgihkcepcpiopmennd",
+      "name": "BitciChain Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/akinggjaomhbgpdgihkcepcpiopmennd"
+    },
+    {
+      "id": "dphlblelbfdcfkckemphfnpdffoicchb",
+      "name": "Bitcoin Libre",
+      "verified_url": "https://chromewebstore.google.com/detail/dphlblelbfdcfkckemphfnpdffoicchb"
+    },
+    {
+      "id": "jiidiaalihmmhddjgbnbgdfflelocpak",
+      "name": "Bitget Wallet - Crypto, Web3 | Bitcoin & USDT",
+      "verified_url": "https://chromewebstore.google.com/detail/jiidiaalihmmhddjgbnbgdfflelocpak"
+    },
+    {
+      "id": "elalghlhoepcjfaedkcmjolahamlnjcp",
+      "name": "Bitgreen Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/elalghlhoepcjfaedkcmjolahamlnjcp"
+    },
+    {
+      "id": "fdojfgffiecmmppcjnahfgiignlnehap",
+      "name": "Bitlight Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fdojfgffiecmmppcjnahfgiignlnehap"
+    },
+    {
+      "id": "momakdpclmaphlamgjcndbgfckjfpemp",
+      "name": "BitMask",
+      "verified_url": "https://chromewebstore.google.com/detail/momakdpclmaphlamgjcndbgfckjfpemp"
+    },
+    {
+      "id": "nmgnlkffaoepjbalplalblejpibaddek",
+      "name": "BitSnap Wallet: Your Secure Gateway to UTXO Assets",
+      "verified_url": "https://chromewebstore.google.com/detail/nmgnlkffaoepjbalplalblejpibaddek"
+    },
+    {
+      "id": "kbnhooopfndecmegdekkoiijflnmllff",
+      "name": "BitTap",
+      "verified_url": "https://chromewebstore.google.com/detail/kbnhooopfndecmegdekkoiijflnmllff"
+    },
+    {
+      "id": "gkeelndblnomfmjnophbhfhcjbcnemka",
+      "name": "Bitverse Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gkeelndblnomfmjnophbhfhcjbcnemka"
+    },
+    {
+      "id": "peigonhbenoefaeplkpalmafieegnapj",
+      "name": "Blockcore Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/peigonhbenoefaeplkpalmafieegnapj"
+    },
+    {
+      "id": "jnlgamecbpmbajjfhmmmlhejkemejdma",
+      "name": "Braavos: Bitcoin & Starknet Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jnlgamecbpmbajjfhmmmlhejkemejdma"
+    },
+    {
+      "id": "pdliaogehgdbhbnmkklieghmmjkpigpa",
+      "name": "Bybit Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pdliaogehgdbhbnmkklieghmmjkpigpa"
+    },
+    {
+      "id": "hjkdfdaiphnlpodbcbcmomecfdblbojl",
+      "name": "CakeWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hjkdfdaiphnlpodbcbcmomecfdblbojl"
+    },
+    {
+      "id": "pnphepacpjpklpbacfmebicbgndobakn",
+      "name": "Carbon Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pnphepacpjpklpbacfmebicbgndobakn"
+    },
+    {
+      "id": "afnjoihjkimddgemefealgkefejaigme",
+      "name": "Cardano Dev Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/afnjoihjkimddgemefealgkefejaigme"
+    },
+    {
+      "id": "obldfcmebhllhjlhjbnghaipekcppeag",
+      "name": "Cashtab",
+      "verified_url": "https://chromewebstore.google.com/detail/obldfcmebhllhjlhjbnghaipekcppeag"
+    },
+    {
+      "id": "hmfpdofehnmfnoaneplbcpejindkoafd",
+      "name": "CasperDash",
+      "verified_url": "https://chromewebstore.google.com/detail/hmfpdofehnmfnoaneplbcpejindkoafd"
+    },
+    {
+      "id": "djhndpllfiibmcdbnmaaahkhchcoijce",
+      "name": "Casper Signer",
+      "verified_url": "https://chromewebstore.google.com/detail/djhndpllfiibmcdbnmaaahkhchcoijce"
+    },
+    {
+      "id": "abkahkcbhngaebpcgfmhkoioedceoigp",
+      "name": "Casper Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/abkahkcbhngaebpcgfmhkoioedceoigp"
+    },
+    {
+      "id": "khnjbedppphkkbkndbjojnidipfdndpl",
+      "name": "Chai Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/khnjbedppphkkbkndbjojnidipfdndpl"
+    },
+    {
+      "id": "fajmdbbmcncahahilpfdiacamedmgdlk",
+      "name": "CHI Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fajmdbbmcncahahilpfdiacamedmgdlk"
+    },
+    {
+      "id": "djlahdpfkflehaepgohnnodmaajabdlg",
+      "name": "Clear EVM Wallet (CLW)",
+      "verified_url": "https://chromewebstore.google.com/detail/djlahdpfkflehaepgohnnodmaajabdlg"
+    },
+    {
+      "id": "heiogpnffonokfkoginfnmmgglfipjld",
+      "name": "CLNX Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/heiogpnffonokfkoginfnmmgglfipjld"
+    },
+    {
+      "id": "bipdhagncpgaccgdbddmbpcabgjikfkn",
+      "name": "Clown Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bipdhagncpgaccgdbddmbpcabgjikfkn"
+    },
+    {
+      "id": "nhnkbkgjikgcigadomkphalanndcapjk",
+      "name": "CLV Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nhnkbkgjikgcigadomkphalanndcapjk"
+    },
+    {
+      "id": "hekbjgfncacdinlajhgiakpaieajpfph",
+      "name": "Cobalt",
+      "verified_url": "https://chromewebstore.google.com/detail/hekbjgfncacdinlajhgiakpaieajpfph"
+    },
+    {
+      "id": "aeachknmefphepccionboohckonoeemg",
+      "name": "Coin98 Wallet Extension: Crypto & Defi",
+      "verified_url": "https://chromewebstore.google.com/detail/aeachknmefphepccionboohckonoeemg"
+    },
+    {
+      "id": "hnfanknocfeofbddgcijnmhnfnkdnaad",
+      "name": "Coinbase Wallet extension",
+      "verified_url": "https://chromewebstore.google.com/detail/hnfanknocfeofbddgcijnmhnfnkdnaad"
+    },
+    {
+      "id": "iagkjnocbkjeohadeimlkaofjpilhpfh",
+      "name": "CoinStart Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/iagkjnocbkjeohadeimlkaofjpilhpfh"
+    },
+    {
+      "id": "oafedfoadhdjjcipmcbecikgokpaphjk",
+      "name": "CoinWallet: BTC Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oafedfoadhdjjcipmcbecikgokpaphjk"
+    },
+    {
+      "id": "bhmbcdekobebkhmloafbjfdcphbmpcnm",
+      "name": "Comet Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bhmbcdekobebkhmloafbjfdcphbmpcnm"
+    },
+    {
+      "id": "ffmnclfkfiohbcejecnbhepkecbbaggf",
+      "name": "COMMUNE AI Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ffmnclfkfiohbcejecnbhepkecbbaggf"
+    },
+    {
+      "id": "hnbhijlijmbjnjnahjgaaklnmjonncnf",
+      "name": "Conan Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hnbhijlijmbjnjnahjgaaklnmjonncnf"
+    },
+    {
+      "id": "mnnkpffndmickbiakofclnpoiajlegmg",
+      "name": "Concordium Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mnnkpffndmickbiakofclnpoiajlegmg"
+    },
+    {
+      "id": "pkklibkpnflbmahpcnpifnnooicnehnh",
+      "name": "Copper Connect",
+      "verified_url": "https://chromewebstore.google.com/detail/pkklibkpnflbmahpcnpifnnooicnehnh"
+    },
+    {
+      "id": "agoakfejjabomempkjlepdflaleeobhb",
+      "name": "Core Wallet: Crypto Made Easy",
+      "verified_url": "https://chromewebstore.google.com/detail/agoakfejjabomempkjlepdflaleeobhb"
+    },
+    {
+      "id": "fpkhgmpbidmiogeglndfbkegfdlnajnf",
+      "name": "Cosmostation Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fpkhgmpbidmiogeglndfbkegfdlnajnf"
+    },
+    {
+      "id": "oplmecahjmhcabighioajmmpnpkdllja",
+      "name": "CPChain Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oplmecahjmhcabighioajmmpnpkdllja"
+    },
+    {
+      "id": "mndldnbodienjkakaegokcogiokkhcai",
+      "name": "Creampie Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mndldnbodienjkakaegokcogiokkhcai"
+    },
+    {
+      "id": "cnggilgmpgkjbkpbpbmkipjblgcdbpea",
+      "name": "Creata Chain",
+      "verified_url": "https://chromewebstore.google.com/detail/cnggilgmpgkjbkpbpbmkipjblgcdbpea"
+    },
+    {
+      "id": "canipghmckojpianfgiklhbgpfmhjkjg",
+      "name": "Crossmark Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/canipghmckojpianfgiklhbgpfmhjkjg"
+    },
+    {
+      "id": "hifafgmccdpekplomjjkcfgodnhcellj",
+      "name": "Crypto.com | Onchain Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/hifafgmccdpekplomjjkcfgodnhcellj"
+    },
+    {
+      "id": "hdkobeeifhdplocklknbnejdelgagbao",
+      "name": "Crypto wallet – Bitcoin & USDT",
+      "verified_url": "https://chromewebstore.google.com/detail/hdkobeeifhdplocklknbnejdelgagbao"
+    },
+    {
+      "id": "hmeobnfnfcmdkdcmlblgagmfpfboieaf",
+      "name": "Ctrl Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hmeobnfnfcmdkdcmlblgagmfpfboieaf"
+    },
+    {
+      "id": "flapijikbhkbdhnakpdkallbmhilepgg",
+      "name": "CVM Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/flapijikbhkbdhnakpdkallbmhilepgg"
+    },
+    {
+      "id": "caplndhphkmgognmgdeeelefmccbgemk",
+      "name": "Cyclone Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/caplndhphkmgognmgdeeelefmccbgemk"
+    },
+    {
+      "id": "ofdefhignidbdiaoaidgicnmknnkhhgh",
+      "name": "Cyqur",
+      "verified_url": "https://chromewebstore.google.com/detail/ofdefhignidbdiaoaidgicnmknnkhhgh"
+    },
+    {
+      "id": "dccchiefbjbikofbngoajiihaanhacgn",
+      "name": "Degen Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dccchiefbjbikofbngoajiihaanhacgn"
+    },
+    {
+      "id": "cekclnkpicopjiagjphfoahcinhmgbjp",
+      "name": "Dekey",
+      "verified_url": "https://chromewebstore.google.com/detail/cekclnkpicopjiagjphfoahcinhmgbjp"
+    },
+    {
+      "id": "aplknenimmngdhgkhajknkgmbpoidmbd",
+      "name": "DexWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aplknenimmngdhgkhajknkgmbpoidmbd"
+    },
+    {
+      "id": "ibjflpbmadchofnbpppegdbnifdgincp",
+      "name": "DID Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ibjflpbmadchofnbpppegdbnifdgincp"
+    },
+    {
+      "id": "njoljnomkdoakfphjbapdopdcneceeaf",
+      "name": "Dingocoin Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/njoljnomkdoakfphjbapdopdcneceeaf"
+    },
+    {
+      "id": "icgifbeohopomaefkkcdoiehbgbidkeh",
+      "name": "Disklet",
+      "verified_url": "https://chromewebstore.google.com/detail/icgifbeohopomaefkkcdoiehbgbidkeh"
+    },
+    {
+      "id": "jiepnaheligkibgcjgjepjfppgbcghmp",
+      "name": "Doge Labs Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jiepnaheligkibgcjgjepjfppgbcghmp"
+    },
+    {
+      "id": "gekjhaddepfgmofdffofpooldboochdj",
+      "name": "DolphinWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gekjhaddepfgmofdffofpooldboochdj"
+    },
+    {
+      "id": "lmkncnlpeipongihbffpljgehamdebgi",
+      "name": "DPal:Wallet for DogeCoin",
+      "verified_url": "https://chromewebstore.google.com/detail/lmkncnlpeipongihbffpljgehamdebgi"
+    },
+    {
+      "id": "hgfpnmhnmmneldokmpncjmeijkapgbbf",
+      "name": "Dropp Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/hgfpnmhnmmneldokmpncjmeijkapgbbf"
+    },
+    {
+      "id": "keogijpdcpobiipncbkclkphoigfelof",
+      "name": "Duino Coin Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/keogijpdcpobiipncbkclkphoigfelof"
+    },
+    {
+      "id": "kgencbnkhikeeaankpdmdonofefodadd",
+      "name": "dVITA Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kgencbnkhikeeaankpdmdonofefodadd"
+    },
+    {
+      "id": "bccippoanbhflmokhkbkepmhmndijenh",
+      "name": "D-Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bccippoanbhflmokhkbkepmhmndijenh"
+    },
+    {
+      "id": "lcmncloheoekhbmljjlhdlaobkedjbgd",
+      "name": "Echooo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/lcmncloheoekhbmljjlhdlaobkedjbgd"
+    },
+    {
+      "id": "bofddndhbegljegmpmnlbhcejofmjgbn",
+      "name": "eckoWALLET",
+      "verified_url": "https://chromewebstore.google.com/detail/bofddndhbegljegmpmnlbhcejofmjgbn"
+    },
+    {
+      "id": "bgjogpoidejdemgoochpnkmdjpocgkha",
+      "name": "Ecto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bgjogpoidejdemgoochpnkmdjpocgkha"
+    },
+    {
+      "id": "aofnijonolldjkhcclfcofiokkejcanh",
+      "name": "E-Gates Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aofnijonolldjkhcclfcofiokkejcanh"
+    },
+    {
+      "id": "blahpdohfpgfogpclbplfjckfajamhie",
+      "name": "Elseware Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/blahpdohfpgfogpclbplfjckfajamhie"
+    },
+    {
+      "id": "fbplgegfggencanbeceipjpanlmgpkfi",
+      "name": "Elysium Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fbplgegfggencanbeceipjpanlmgpkfi"
+    },
+    {
+      "id": "mdnaglckomeedfbogeajfajofmfgpoae",
+      "name": "Energy8 Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mdnaglckomeedfbogeajfajofmfgpoae"
+    },
+    {
+      "id": "kkpllkodjeloidieedojogacfhpaihoh",
+      "name": "Enkrypt: ETH, BTC and Solana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kkpllkodjeloidieedojogacfhpaihoh"
+    },
+    {
+      "id": "kmhcihpebfmpgmihbkipmjlmmioameka",
+      "name": "Eternl",
+      "verified_url": "https://chromewebstore.google.com/detail/kmhcihpebfmpgmihbkipmjlmmioameka"
+    },
+    {
+      "id": "dfldeefnhahdhaolbkhehhlcgagefgff",
+      "name": "Ever Surf Keeper",
+      "verified_url": "https://chromewebstore.google.com/detail/dfldeefnhahdhaolbkhehhlcgagefgff"
+    },
+    {
+      "id": "cgeeodpfagjceefieflmdfphplkenlfk",
+      "name": "EVER Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cgeeodpfagjceefieflmdfphplkenlfk"
+    },
+    {
+      "id": "mfiealgchgibibbamfjebflnfjihfedk",
+      "name": "EVER Wallet beta",
+      "verified_url": "https://chromewebstore.google.com/detail/mfiealgchgibibbamfjebflnfjihfedk"
+    },
+    {
+      "id": "aholpfdialjgjfhomihkjbmgjidlcdno",
+      "name": "Exodus Web3 Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aholpfdialjgjfhomihkjbmgjidlcdno"
+    },
+    {
+      "id": "bljkmhofgchldapdpdfbfglohfffdgfj",
+      "name": "Ex Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bljkmhofgchldapdpdfbfglohfffdgfj"
+    },
+    {
+      "id": "idpdilbfamoopcfofbipefhmmnflljfi",
+      "name": "FACT wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/idpdilbfamoopcfofbipefhmmnflljfi"
+    },
+    {
+      "id": "nhlnehondigmgckngjomcpcefcdplmgc",
+      "name": "Fearless Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nhlnehondigmgckngjomcpcefcdplmgc"
+    },
+    {
+      "id": "ebfidpplhabeedpnhjnobghokpiioolj",
+      "name": "Fewcha Move Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ebfidpplhabeedpnhjnobghokpiioolj"
+    },
+    {
+      "id": "cjmkndjhnagcfbpiemnkdpomccnjblmj",
+      "name": "Finnie",
+      "verified_url": "https://chromewebstore.google.com/detail/cjmkndjhnagcfbpiemnkdpomccnjblmj"
+    },
+    {
+      "id": "dbgnhckhnppddckangcjbkjnlddbjkna",
+      "name": "Fin Wallet For Sei",
+      "verified_url": "https://chromewebstore.google.com/detail/dbgnhckhnppddckangcjbkjnlddbjkna"
+    },
+    {
+      "id": "hhglbfcpgfhilebljdlmhoohdjbnfbpa",
+      "name": "Fixenc Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hhglbfcpgfhilebljdlmhoohdjbnfbpa"
+    },
+    {
+      "id": "hpclkefagolihohboafpheddmmgdffjm",
+      "name": "Flow Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hpclkefagolihohboafpheddmmgdffjm"
+    },
+    {
+      "id": "eokbbaidfgdndnljmffldfgjklpjkdoi",
+      "name": "Fluent",
+      "verified_url": "https://chromewebstore.google.com/detail/eokbbaidfgdndnljmffldfgjklpjkdoi"
+    },
+    {
+      "id": "mmmjbcfofconkannjonfmjjajpllddbg",
+      "name": "Fluvi Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mmmjbcfofconkannjonfmjjajpllddbg"
+    },
+    {
+      "id": "fmblappgoiilbgafhjklehhfifbdocee",
+      "name": "Forbole X",
+      "verified_url": "https://chromewebstore.google.com/detail/fmblappgoiilbgafhjklehhfifbdocee"
+    },
+    {
+      "id": "pmmnimefaichbcnbndcfpaagbepnjaig",
+      "name": "FoxWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pmmnimefaichbcnbndcfpaagbepnjaig"
+    },
+    {
+      "id": "ldcoohedfbjoobcadoglnnmmfbdlmmhf",
+      "name": "Frame Companion",
+      "verified_url": "https://chromewebstore.google.com/detail/ldcoohedfbjoobcadoglnnmmfbdlmmhf"
+    },
+    {
+      "id": "kpfchfdkjhcoekhdldggegebfakaaiog",
+      "name": "FRWT Secure DeFi Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kpfchfdkjhcoekhdldggegebfakaaiog"
+    },
+    {
+      "id": "bifidjkcdpgfnlbcjpdkdcnbiooooblg",
+      "name": "Fuelet Wallet | Fuel",
+      "verified_url": "https://chromewebstore.google.com/detail/bifidjkcdpgfnlbcjpdkdcnbiooooblg"
+    },
+    {
+      "id": "dldjpboieedgcmpkchcjcbijingjcgok",
+      "name": "Fuel Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dldjpboieedgcmpkchcjcbijingjcgok"
+    },
+    {
+      "id": "akckefnapafjbpphkefbpkpcamkoaoai",
+      "name": "Galaxy Station Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/akckefnapafjbpphkefbpkpcamkoaoai"
+    },
+    {
+      "id": "cpmkedoipcpimgecpmgpldfpohjplkpp",
+      "name": "Gate Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cpmkedoipcpimgecpmgpldfpohjplkpp"
+    },
+    {
+      "id": "egebedonbdapoieedfcfkofloclfghab",
+      "name": "GemWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/egebedonbdapoieedfcfkofloclfghab"
+    },
+    {
+      "id": "onkddohehlnfccddfgaojhghoinmoibb",
+      "name": "GenTech Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/onkddohehlnfccddfgaojhghoinmoibb"
+    },
+    {
+      "id": "bgpipimickeadkjlklgciifhnalhdjhe",
+      "name": "Gero Dashboard",
+      "verified_url": "https://chromewebstore.google.com/detail/bgpipimickeadkjlklgciifhnalhdjhe"
+    },
+    {
+      "id": "loinekcabhlmhjjbocijdoimmejangoa",
+      "name": "Glass wallet | Sui wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/loinekcabhlmhjjbocijdoimmejangoa"
+    },
+    {
+      "id": "dlfmkkfemldamjkpoppljoiinkmlpegd",
+      "name": "Glitch Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dlfmkkfemldamjkpoppljoiinkmlpegd"
+    },
+    {
+      "id": "ojbcfhjmpigfobfclfflafhblgemeidi",
+      "name": "Glow - Solana Wallet BETA",
+      "verified_url": "https://chromewebstore.google.com/detail/ojbcfhjmpigfobfclfflafhblgemeidi"
+    },
+    {
+      "id": "kpeoedejdpkpffmobfhimapjplmfopde",
+      "name": "GoBo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kpeoedejdpkpffmobfhimapjplmfopde"
+    },
+    {
+      "id": "jnkelfanjkeadonecabehalmbgpfodjm",
+      "name": "Goby",
+      "verified_url": "https://chromewebstore.google.com/detail/jnkelfanjkeadonecabehalmbgpfodjm"
+    },
+    {
+      "id": "nphplpgoakhhjchkkhmiggakijnkhfnd",
+      "name": "Gram Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nphplpgoakhhjchkkhmiggakijnkhfnd"
+    },
+    {
+      "id": "fbgdgmhhhlimaanngeakidegojjbbbbm",
+      "name": "Graphite Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fbgdgmhhhlimaanngeakidegojjbbbbm"
+    },
+    {
+      "id": "homnkdmbblppiocmjpilekoeppjdhmmn",
+      "name": "Grind Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/homnkdmbblppiocmjpilekoeppjdhmmn"
+    },
+    {
+      "id": "hpglfhgfnhbgpjdenjgmdgoeiappafln",
+      "name": "Guarda Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hpglfhgfnhbgpjdenjgmdgoeiappafln"
+    },
+    {
+      "id": "andhndehpcjpmneneealacgnmealilal",
+      "name": "HaHa Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/andhndehpcjpmneneealacgnmealilal"
+    },
+    {
+      "id": "nbdpmlhambbdkhkmbfpljckjcmgibalo",
+      "name": "Halo",
+      "verified_url": "https://chromewebstore.google.com/detail/nbdpmlhambbdkhkmbfpljckjcmgibalo"
+    },
+    {
+      "id": "jfdlamikmbghhapbgfoogdffldioobgl",
+      "name": "Hana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jfdlamikmbghhapbgfoogdffldioobgl"
+    },
+    {
+      "id": "hgbeiipamcgbdjhfflifkgehomnmglgk",
+      "name": "Harbor - Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hgbeiipamcgbdjhfflifkgehomnmglgk"
+    },
+    {
+      "id": "gjagmgiddbbciopjhllkdnddhcglnemk",
+      "name": "Hashpack",
+      "verified_url": "https://chromewebstore.google.com/detail/gjagmgiddbbciopjhllkdnddhcglnemk"
+    },
+    {
+      "id": "cnncmdhjacpkmjmkcafchppbnpnhdmon",
+      "name": "HAVAH Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cnncmdhjacpkmjmkcafchppbnpnhdmon"
+    },
+    {
+      "id": "eadjllodfjkbljlihgiflhapafcigoee",
+      "name": "Hero Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/eadjllodfjkbljlihgiflhapafcigoee"
+    },
+    {
+      "id": "hddkffjleepiafmkhcneldjipkfkkofk",
+      "name": "Hippo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hddkffjleepiafmkhcneldjipkfkkofk"
+    },
+    {
+      "id": "jcacnejopjdphbnjgfaaobbfafkihpep",
+      "name": "Hive Keychain",
+      "verified_url": "https://chromewebstore.google.com/detail/jcacnejopjdphbnjgfaaobbfafkihpep"
+    },
+    {
+      "id": "dopgikihdhfaeacbpnmmnafhjlmbjjim",
+      "name": "HoneyBlock Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dopgikihdhfaeacbpnmmnafhjlmbjjim"
+    },
+    {
+      "id": "mpeengabcnhhjjgleiodimegnkpcenbk",
+      "name": "HOT Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mpeengabcnhhjjgleiodimegnkpcenbk"
+    },
+    {
+      "id": "ckklhkaabbmdjkahiaaplikpdddkenic",
+      "name": "Internet Money | Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ckklhkaabbmdjkahiaaplikpdddkenic"
+    },
+    {
+      "id": "dhbodocklcdelmbmpaicgedbpncpacnk",
+      "name": "INTMAX Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dhbodocklcdelmbmpaicgedbpncpacnk"
+    },
+    {
+      "id": "hfajfpbjlmembfdlhakjmefnbhjddofb",
+      "name": "ION Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hfajfpbjlmembfdlhakjmefnbhjddofb"
+    },
+    {
+      "id": "iidjkmdceolghepehaaddojmnjnkkija",
+      "name": "IOTA Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/iidjkmdceolghepehaaddojmnjnkkija"
+    },
+    {
+      "id": "oidiabdjpigbdmpjoocpfnjfolmkihaa",
+      "name": "Isme: Ethereum, BSC and BTC Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oidiabdjpigbdmpjoocpfnjfolmkihaa"
+    },
+    {
+      "id": "jbppfhkifinbpinekbahmdomhlaidhfm",
+      "name": "iWallet Pro",
+      "verified_url": "https://chromewebstore.google.com/detail/jbppfhkifinbpinekbahmdomhlaidhfm"
+    },
+    {
+      "id": "iledlaeogohbilgbfhmbgkgmpplbfboh",
+      "name": "Jupiter Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/iledlaeogohbilgbfhmbgkgmpplbfboh"
+    },
+    {
+      "id": "jicpmdkafljkkppgpellcjhfhdmjpogm",
+      "name": "Kaanch Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jicpmdkafljkkppgpellcjhfhdmjpogm"
+    },
+    {
+      "id": "cnoepnljjcacmnjnopbhjelpmfokpijm",
+      "name": "Kabila Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cnoepnljjcacmnjnopbhjelpmfokpijm"
+    },
+    {
+      "id": "jblndlipeogpafnldhgmapagcccfchpi",
+      "name": "Kaia Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jblndlipeogpafnldhgmapagcccfchpi"
+    },
+    {
+      "id": "ajkigpnleboodhdlminnlmldegieilfc",
+      "name": "Kalp Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ajkigpnleboodhdlminnlmldegieilfc"
+    },
+    {
+      "id": "hklhheigdmpoolooomdihmhlpjjdbklf",
+      "name": "KasWare Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hklhheigdmpoolooomdihmhlpjjdbklf"
+    },
+    {
+      "id": "njlpbnllmbgdjcmjogmlheldgkcdjnol",
+      "name": "Kaxaa",
+      "verified_url": "https://chromewebstore.google.com/detail/njlpbnllmbgdjcmjogmlheldgkcdjnol"
+    },
+    {
+      "id": "lpilbniiabackdjcionkobglmddfbcjo",
+      "name": "Keeper Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/lpilbniiabackdjcionkobglmddfbcjo"
+    },
+    {
+      "id": "dmkamcknogkgcdfhhbddcghachkejeap",
+      "name": "Keplr",
+      "verified_url": "https://chromewebstore.google.com/detail/dmkamcknogkgcdfhhbddcghachkejeap"
+    },
+    {
+      "id": "bjfjelfighjlolhfmpamnfgkkdeeihdn",
+      "name": "Keyspace",
+      "verified_url": "https://chromewebstore.google.com/detail/bjfjelfighjlolhfmpamnfgkkdeeihdn"
+    },
+    {
+      "id": "hcgejekffjilpgbommjoklpneekbkajb",
+      "name": "Kibisis",
+      "verified_url": "https://chromewebstore.google.com/detail/hcgejekffjilpgbommjoklpneekbkajb"
+    },
+    {
+      "id": "ifclboecfhkjbpmhgehodcjpciihhmif",
+      "name": "Klever Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ifclboecfhkjbpmhgehodcjpciihhmif"
+    },
+    {
+      "id": "ghipkefkpgkladckmlmdnadmcchefhjl",
+      "name": "Kondor",
+      "verified_url": "https://chromewebstore.google.com/detail/ghipkefkpgkladckmlmdnadmcchefhjl"
+    },
+    {
+      "id": "abjfbanhppgiflmobebfffbijcfoeiao",
+      "name": "Kontos",
+      "verified_url": "https://chromewebstore.google.com/detail/abjfbanhppgiflmobebfffbijcfoeiao"
+    },
+    {
+      "id": "bgaihnkooadagpjddlcaleaopmkjadfl",
+      "name": "KryptoGO - Crypto & NFT Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/bgaihnkooadagpjddlcaleaopmkjadfl"
+    },
+    {
+      "id": "gafhhkghbfjjkeiendhlofajokpaflmk",
+      "name": "Lace",
+      "verified_url": "https://chromewebstore.google.com/detail/gafhhkghbfjjkeiendhlofajokpaflmk"
+    },
+    {
+      "id": "oejckhoamfdjjiefkebeakcobjpedfeb",
+      "name": "LASR Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oejckhoamfdjjiefkebeakcobjpedfeb"
+    },
+    {
+      "id": "ldinpeekobnhjjdofggfgjlcehhmanlj",
+      "name": "Leather",
+      "verified_url": "https://chromewebstore.google.com/detail/ldinpeekobnhjjdofggfgjlcehhmanlj"
+    },
+    {
+      "id": "nebnhfamliijlghikdgcigoebonmoibm",
+      "name": "Leo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nebnhfamliijlghikdgcigoebonmoibm"
+    },
+    {
+      "id": "ajofhbfomojicfifgoeeimefklkfdkfn",
+      "name": "Litescribe Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ajofhbfomojicfifgoeeimefklkfdkfn"
+    },
+    {
+      "id": "ikffplhknjhbfkgbhnionfklokakmknd",
+      "name": "LodeWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ikffplhknjhbfkgbhnionfklokakmknd"
+    },
+    {
+      "id": "mimfjolldhnnnjkkdajdkfppccncgkij",
+      "name": "LRC Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mimfjolldhnnnjkkdajdkfppccncgkij"
+    },
+    {
+      "id": "hfbglbedehonhmcljhlomlbjgmblieip",
+      "name": "LuckyCoin Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hfbglbedehonhmcljhlomlbjgmblieip"
+    },
+    {
+      "id": "nfinomegcaccbhchhgflladpfbajihdf",
+      "name": "Lunascape Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nfinomegcaccbhchhgflladpfbajihdf"
+    },
+    {
+      "id": "bkbjlglikfhheomafaakjgnmcgmnflde",
+      "name": "Lynx Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bkbjlglikfhheomafaakjgnmcgmnflde"
+    },
+    {
+      "id": "mkpegjkblkkefacfnmkajcjmabijhclg",
+      "name": "Magic Eden Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mkpegjkblkkefacfnmkajcjmabijhclg"
+    },
+    {
+      "id": "jiiigigdinhhgjflhljdkcelcjfmplnd",
+      "name": "Mango Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jiiigigdinhhgjflhljdkcelcjfmplnd"
+    },
+    {
+      "id": "efbglgofoippbgcjepnhiblaibcnclgk",
+      "name": "Martian Aptos & Sui Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/efbglgofoippbgcjepnhiblaibcnclgk"
+    },
+    {
+      "id": "afbcbjpbpfadlkmhmclhkeeodmamcflc",
+      "name": "MathWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/afbcbjpbpfadlkmhmclhkeeodmamcflc"
+    },
+    {
+      "id": "cgddkajmbckbjbnondgfcbcojjjdnmji",
+      "name": "Mavryk Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cgddkajmbckbjbnondgfcbcojjjdnmji"
+    },
+    {
+      "id": "nglnaekfdaelelcaokeemlnopjhekdkj",
+      "name": "Metahub Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nglnaekfdaelelcaokeemlnopjhekdkj"
+    },
+    {
+      "id": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+      "name": "MetaMask",
+      "verified_url": "https://chromewebstore.google.com/detail/nkbihfbeogaeaoehlefnkodbefgpgknn"
+    },
+    {
+      "id": "ljfoeinjpaedjfecbmggjgodbgkmjkjk",
+      "name": "MetaMask Flask DEVELOPMENT BUILD",
+      "verified_url": "https://chromewebstore.google.com/detail/ljfoeinjpaedjfecbmggjgodbgkmjkjk"
+    },
+    {
+      "id": "bkklifkecemccedpkhcebagjpehhabfb",
+      "name": "METAWALLET",
+      "verified_url": "https://chromewebstore.google.com/detail/bkklifkecemccedpkhcebagjpehhabfb"
+    },
+    {
+      "id": "pcndjhkinnkaohffealmlmhaepkpmgkb",
+      "name": "Meteor Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pcndjhkinnkaohffealmlmhaepkpmgkb"
+    },
+    {
+      "id": "pgjlaaokfffcapdcakncnhpmigjlnpei",
+      "name": "MetriMask",
+      "verified_url": "https://chromewebstore.google.com/detail/pgjlaaokfffcapdcakncnhpmigjlnpei"
+    },
+    {
+      "id": "omdhjcllokgnplgpffiipfeicpgbefpa",
+      "name": "Miblix Wallet Manager",
+      "verified_url": "https://chromewebstore.google.com/detail/omdhjcllokgnplgpffiipfeicpgbefpa"
+    },
+    {
+      "id": "hbnpcbochkgodkmmicbhfpmmkhbfbhim",
+      "name": "Mojito - A Mintlayer Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hbnpcbochkgodkmmicbhfpmmkhbfbhim"
+    },
+    {
+      "id": "aokodfkpgklodahhlcnneehpbojjaabf",
+      "name": "MoneyNex",
+      "verified_url": "https://chromewebstore.google.com/detail/aokodfkpgklodahhlcnneehpbojjaabf"
+    },
+    {
+      "id": "hpbgcgmiemanfelegbndmhieiigkackl",
+      "name": "Monsta Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hpbgcgmiemanfelegbndmhieiigkackl"
+    },
+    {
+      "id": "dpdmipjakdiapplcecdmgckknipnfjph",
+      "name": "MOOI Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dpdmipjakdiapplcecdmgckknipnfjph"
+    },
+    {
+      "id": "jgfmfplofjigjfokigdiaiibhonfnedj",
+      "name": "MPCVault",
+      "verified_url": "https://chromewebstore.google.com/detail/jgfmfplofjigjfokigdiaiibhonfnedj"
+    },
+    {
+      "id": "gjkdbeaiifkpoencioahhcilildpjhgh",
+      "name": "MPC Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gjkdbeaiifkpoencioahhcilildpjhgh"
+    },
+    {
+      "id": "goklbepdodmbeolgcflflejbjpanmedo",
+      "name": "Multiverse Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/goklbepdodmbeolgcflflejbjpanmedo"
+    },
+    {
+      "id": "dngmlblcodfobpdpecaadgfbcggfjfnm",
+      "name": "MultiversX Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dngmlblcodfobpdpecaadgfbcggfjfnm"
+    },
+    {
+      "id": "eidehbdehdaggoophgjhkplcbjhelfkc",
+      "name": "Muses Wallet | For APOLLO Testnet Only",
+      "verified_url": "https://chromewebstore.google.com/detail/eidehbdehdaggoophgjhkplcbjhelfkc"
+    },
+    {
+      "id": "ahhdnimkkpkmclgcnbchlgijhmieongp",
+      "name": "MWC Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ahhdnimkkpkmclgcnbchlgijhmieongp"
+    },
+    {
+      "id": "fldfpgipfncgndfolcbkdeeknbbbnhcc",
+      "name": "My Wallet • Crypto & Web3",
+      "verified_url": "https://chromewebstore.google.com/detail/fldfpgipfncgndfolcbkdeeknbbbnhcc"
+    },
+    {
+      "id": "nknhiehlklippafakaeklbeglecifhad",
+      "name": "Nabox Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nknhiehlklippafakaeklbeglecifhad"
+    },
+    {
+      "id": "hnebcbhjpeejiclgbohcijljcnjdofek",
+      "name": "Namada Keychain",
+      "verified_url": "https://chromewebstore.google.com/detail/hnebcbhjpeejiclgbohcijljcnjdofek"
+    },
+    {
+      "id": "lpfcbjknijpeeillifnkikgncikgfhdo",
+      "name": "Nami",
+      "verified_url": "https://chromewebstore.google.com/detail/lpfcbjknijpeeillifnkikgncikgfhdo"
+    },
+    {
+      "id": "lkpeokpdkmcdaiadpmnnpimlgmdobkdj",
+      "name": "Narwallets V4",
+      "verified_url": "https://chromewebstore.google.com/detail/lkpeokpdkmcdaiadpmnnpimlgmdobkdj"
+    },
+    {
+      "id": "gjlmehlldlphhljhpnlddaodbjjcchai",
+      "name": "Nautilus Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gjlmehlldlphhljhpnlddaodbjjcchai"
+    },
+    {
+      "id": "imlcamfeniaidioeflifonfjeeppblda",
+      "name": "NC Wallet: Crypto wallet without fees",
+      "verified_url": "https://chromewebstore.google.com/detail/imlcamfeniaidioeflifonfjeeppblda"
+    },
+    {
+      "id": "cphhlgmgameodnhkjdmkpanlelnlohao",
+      "name": "NeoLine",
+      "verified_url": "https://chromewebstore.google.com/detail/cphhlgmgameodnhkjdmkpanlelnlohao"
+    },
+    {
+      "id": "cmoakldedjfnjofgbbfenefcagmedlga",
+      "name": "Nest Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cmoakldedjfnjofgbbfenefcagmedlga"
+    },
+    {
+      "id": "fiikommddbeccaoicoejoniammnalkfa",
+      "name": "Nightly",
+      "verified_url": "https://chromewebstore.google.com/detail/fiikommddbeccaoicoejoniammnalkfa"
+    },
+    {
+      "id": "kkpllbgjhchghjapjbinnoddmciocphm",
+      "name": "Ninji Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kkpllbgjhchghjapjbinnoddmciocphm"
+    },
+    {
+      "id": "mfoghjbpfanobmnoemoepenjjcmfpmdn",
+      "name": "Noir Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mfoghjbpfanobmnoemoepenjjcmfpmdn"
+    },
+    {
+      "id": "bgfhmafjampalkbjicjcjiikhlaggdnm",
+      "name": "Noone Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bgfhmafjampalkbjicjcjiikhlaggdnm"
+    },
+    {
+      "id": "fljjndncpakifcmpkcbcjnlhaielmomn",
+      "name": "NOTE Market Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fljjndncpakifcmpkcbcjnlhaielmomn"
+    },
+    {
+      "id": "cabglodmdpffjfaoamokklhhidpilopi",
+      "name": "Novio",
+      "verified_url": "https://chromewebstore.google.com/detail/cabglodmdpffjfaoamokklhhidpilopi"
+    },
+    {
+      "id": "gpnihlnnodeiiaakbikldcihojploeca",
+      "name": "NUFI",
+      "verified_url": "https://chromewebstore.google.com/detail/gpnihlnnodeiiaakbikldcihojploeca"
+    },
+    {
+      "id": "kaomgniddhnboocfpigdnpmgankbhpfg",
+      "name": "O3 Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kaomgniddhnboocfpigdnpmgankbhpfg"
+    },
+    {
+      "id": "mcohilncbfahbmgdjkbpemcciiolgcge",
+      "name": "OKX Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mcohilncbfahbmgdjkbpemcciiolgcge"
+    },
+    {
+      "id": "mobgoaaconpcicgajnpclkelkmjigiak",
+      "name": "Omega Wallet - Aptos, SUI, EVM-based",
+      "verified_url": "https://chromewebstore.google.com/detail/mobgoaaconpcicgajnpclkelkmjigiak"
+    },
+    {
+      "id": "jnmbobjmhlngoefaiojfljckilhhlhcj",
+      "name": "OneKey: Secure Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jnmbobjmhlngoefaiojfljckilhhlhcj"
+    },
+    {
+      "id": "ifckdpamphokdglkkdomedpdegcjhjdp",
+      "name": "ONTO Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ifckdpamphokdglkkdomedpdegcjhjdp"
+    },
+    {
+      "id": "cflgahhmjlmnjbikhakapcfkpbcmllam",
+      "name": "OORT Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cflgahhmjlmnjbikhakapcfkpbcmllam"
+    },
+    {
+      "id": "olobejhimilbacjmmhpcokekiaapfojm",
+      "name": "OpenBit Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/olobejhimilbacjmmhpcokekiaapfojm"
+    },
+    {
+      "id": "penjlddjkjgpnkllboccdgccekpkcbin",
+      "name": "OpenMask - TON wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/penjlddjkjgpnkllboccdgccekpkcbin"
+    },
+    {
+      "id": "pmbjpcmaaladnfpacpmhmnfmpklgbdjb",
+      "name": "OP_WALLET",
+      "verified_url": "https://chromewebstore.google.com/detail/pmbjpcmaaladnfpacpmhmnfmpklgbdjb"
+    },
+    {
+      "id": "glmhbknppefdmpemdmjnjlinpbclokhn",
+      "name": "Orange Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/glmhbknppefdmpemdmjnjlinpbclokhn"
+    },
+    {
+      "id": "dpcklmdombjcplafheapiblogdlgjjlb",
+      "name": "OrdiFind Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dpcklmdombjcplafheapiblogdlgjjlb"
+    },
+    {
+      "id": "jfflgdhkeohhkelibbefdcgjijppkdeb",
+      "name": "OrdPay Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jfflgdhkeohhkelibbefdcgjijppkdeb"
+    },
+    {
+      "id": "kmphdnilpmdejikjdnlbcnmnabepfgkh",
+      "name": "OsmWallet - Your XRP wallet.",
+      "verified_url": "https://chromewebstore.google.com/detail/kmphdnilpmdejikjdnlbcnmnabepfgkh"
+    },
+    {
+      "id": "ghihpcdpbjaaomhlfnhdlocimojkinpm",
+      "name": "OVG Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ghihpcdpbjaaomhlfnhdlocimojkinpm"
+    },
+    {
+      "id": "hhejbopdnpbjgomhpmegemnjogflenga",
+      "name": "OWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hhejbopdnpbjgomhpmegemnjogflenga"
+    },
+    {
+      "id": "mgffkfbidihjpoaomajlbgchddlicgpn",
+      "name": "Pali Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mgffkfbidihjpoaomajlbgchddlicgpn"
+    },
+    {
+      "id": "cjmmdephaciiailjnoikekdebkcbcfmi",
+      "name": "Paloma Nest(Beta)",
+      "verified_url": "https://chromewebstore.google.com/detail/cjmmdephaciiailjnoikekdebkcbcfmi"
+    },
+    {
+      "id": "emafjfadeeammocialbgjbaeldmpddne",
+      "name": "Pando Network Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/emafjfadeeammocialbgjbaeldmpddne"
+    },
+    {
+      "id": "gadbifgblmedliakbceidegloehmffic",
+      "name": "Paragon",
+      "verified_url": "https://chromewebstore.google.com/detail/gadbifgblmedliakbceidegloehmffic"
+    },
+    {
+      "id": "jbkgjmpfammbgejcpedggoefddacbdia",
+      "name": "Parallel wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jbkgjmpfammbgejcpedggoefddacbdia"
+    },
+    {
+      "id": "finhmplpiffhkdopaebmaaembhlgapkf",
+      "name": "Patch Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/finhmplpiffhkdopaebmaaembhlgapkf"
+    },
+    {
+      "id": "pakphhpnneopheifihmjcjnbdbhaaiaa",
+      "name": "Paytaca",
+      "verified_url": "https://chromewebstore.google.com/detail/pakphhpnneopheifihmjcjnbdbhaaiaa"
+    },
+    {
+      "id": "nhccebmfjcbhghphpclcfdkkekheegop",
+      "name": "Pelagus",
+      "verified_url": "https://chromewebstore.google.com/detail/nhccebmfjcbhghphpclcfdkkekheegop"
+    },
+    {
+      "id": "ejjladinnckdgjemekebdpeokbikhfci",
+      "name": "Petra Aptos Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ejjladinnckdgjemekebdpeokbikhfci"
+    },
+    {
+      "id": "bfnaelmomeimhlpmgjnjophhpkkoljpa",
+      "name": "Phantom",
+      "verified_url": "https://chromewebstore.google.com/detail/bfnaelmomeimhlpmgjnjophhpkkoljpa"
+    },
+    {
+      "id": "icblpoalghoakidcjiheabnkijnklhhe",
+      "name": "PIP",
+      "verified_url": "https://chromewebstore.google.com/detail/icblpoalghoakidcjiheabnkijnklhhe"
+    },
+    {
+      "id": "dhhaeahalpcobhjlconjdikfmcacglpa",
+      "name": "PIPELINE Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dhhaeahalpcobhjlconjdikfmcacglpa"
+    },
+    {
+      "id": "cfbfdhimifdmdehjmkdobpcjfefblkjm",
+      "name": "Plug",
+      "verified_url": "https://chromewebstore.google.com/detail/cfbfdhimifdmdehjmkdobpcjfefblkjm"
+    },
+    {
+      "id": "kijcoldicdbblgkngbmekcjkfoffhpko",
+      "name": "Pluto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kijcoldicdbblgkngbmekcjkfoffhpko"
+    },
+    {
+      "id": "dmjmllblpcbmniokccdoaiahcdajdjof",
+      "name": "Pockie Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dmjmllblpcbmniokccdoaiahcdajdjof"
+    },
+    {
+      "id": "mopnmbcafieddcagagdcbnhejhlodfdd",
+      "name": "polkadot{.js} extension",
+      "verified_url": "https://chromewebstore.google.com/detail/mopnmbcafieddcagagdcbnhejhlodfdd"
+    },
+    {
+      "id": "ginchbkmljhldofnbjabmeophlhdldgp",
+      "name": "PolkaGate",
+      "verified_url": "https://chromewebstore.google.com/detail/ginchbkmljhldofnbjabmeophlhdldgp"
+    },
+    {
+      "id": "jojhfeoedkpkglbfimdfabpdfjaoolaf",
+      "name": "Polymesh Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jojhfeoedkpkglbfimdfabpdfjaoolaf"
+    },
+    {
+      "id": "phkbamefinggmakgklpkljjmgibohnba",
+      "name": "Pontem Crypto Wallet - Eth, Sol, BTC +",
+      "verified_url": "https://chromewebstore.google.com/detail/phkbamefinggmakgklpkljjmgibohnba"
+    },
+    {
+      "id": "bcpialkijhffpgnmgjhjmdeabdbbfmbo",
+      "name": "Pools Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bcpialkijhffpgnmgjhjmdeabdbbfmbo"
+    },
+    {
+      "id": "iglbgmakmggfkoidiagnhknlndljlolb",
+      "name": "Portkey Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/iglbgmakmggfkoidiagnhknlndljlolb"
+    },
+    {
+      "id": "lkpmkhpnhknhmibgnmmhdhgdilepfghe",
+      "name": "Prax wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/lkpmkhpnhknhmibgnmmhdhgdilepfghe"
+    },
+    {
+      "id": "aofhnmalfenpeeidndakoelghbbnjimb",
+      "name": "Prowallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aofhnmalfenpeeidndakoelghbbnjimb"
+    },
+    {
+      "id": "pjligelplfpbmdlachdpefnfdokedfea",
+      "name": "PubkeySollet",
+      "verified_url": "https://chromewebstore.google.com/detail/pjligelplfpbmdlachdpefnfdokedfea"
+    },
+    {
+      "id": "fdchdcpieegfofnofhgdombfckhbcokj",
+      "name": "Puzzle Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fdchdcpieegfofnofhgdombfckhbcokj"
+    },
+    {
+      "id": "kennjipeijpeengjlogfdjkiiadhbmjl",
+      "name": "PWR Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kennjipeijpeengjlogfdjkiiadhbmjl"
+    },
+    {
+      "id": "oljchdcgmibnjbbopolafbjncfhdacjb",
+      "name": "QIE Wallet – Non-Custodial Multi-Chain Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oljchdcgmibnjbbopolafbjncfhdacjb"
+    },
+    {
+      "id": "opnnmgopaggjpapnoknbphfpjfadbddc",
+      "name": "QSafe wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/opnnmgopaggjpapnoknbphfpjfadbddc"
+    },
+    {
+      "id": "knccjlhaafjnbapfppnpejdmpmklekpl",
+      "name": "QSS Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/knccjlhaafjnbapfppnpejdmpmklekpl"
+    },
+    {
+      "id": "ajopcimklncnhjednieoejhkffdolemp",
+      "name": "Quantum Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ajopcimklncnhjednieoejhkffdolemp"
+    },
+    {
+      "id": "acmacodkjbdgmoleebolmdjonilkdbch",
+      "name": "Rabby Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/acmacodkjbdgmoleebolmdjonilkdbch"
+    },
+    {
+      "id": "bfeplaecgkoeckiidkgkmlllfbaeplgm",
+      "name": "Radix Wallet Connector",
+      "verified_url": "https://chromewebstore.google.com/detail/bfeplaecgkoeckiidkgkmlllfbaeplgm"
+    },
+    {
+      "id": "opfgelmcmbiajamepnmloijbpoleiama",
+      "name": "Rainbow",
+      "verified_url": "https://chromewebstore.google.com/detail/opfgelmcmbiajamepnmloijbpoleiama"
+    },
+    {
+      "id": "nbdhibgjnjpnkajaghbffjbkcgljfgdi",
+      "name": "Ramper Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nbdhibgjnjpnkajaghbffjbkcgljfgdi"
+    },
+    {
+      "id": "fdcnegogpncmfejlfnffnofpngdiejii",
+      "name": "Razor Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fdcnegogpncmfejlfnffnofpngdiejii"
+    },
+    {
+      "id": "dlcobpjiigpikoobohmabehhmhfoodbb",
+      "name": "Ready X: Starknet wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dlcobpjiigpikoobohmabehhmhfoodbb"
+    },
+    {
+      "id": "ceakelacjcdhnjhafobfpfaobfblifho",
+      "name": "Red Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ceakelacjcdhnjhafobfpfaobfblifho"
+    },
+    {
+      "id": "mjgkpalnahacmhkikiommfiomhjipgjn",
+      "name": "Reef Chain Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/mjgkpalnahacmhkikiommfiomhjipgjn"
+    },
+    {
+      "id": "nlcccgcedoleehdicpnlnjeccnlfkemh",
+      "name": "Reunit",
+      "verified_url": "https://chromewebstore.google.com/detail/nlcccgcedoleehdicpnlnjeccnlfkemh"
+    },
+    {
+      "id": "jhckpnnnpdipkakahjjhlpnieglnjcic",
+      "name": "RGI Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/jhckpnnnpdipkakahjjhlpnieglnjcic"
+    },
+    {
+      "id": "fnjhmkhhmkbjkkabndcnnogagogbneec",
+      "name": "Ronin Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fnjhmkhhmkbjkkabndcnnogagogbneec"
+    },
+    {
+      "id": "ppdadbejkmjnefldpcdjhnkpbjkikoip",
+      "name": "ROSE Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ppdadbejkmjnefldpcdjhnkpbjkikoip"
+    },
+    {
+      "id": "oehdbmfbnjnpahadljbdcjndmepmgjgl",
+      "name": "Run Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/oehdbmfbnjnpahadljbdcjndmepmgjgl"
+    },
+    {
+      "id": "aiaghdjafpiofpainifbgfgjfpclngoh",
+      "name": "Safeheron",
+      "verified_url": "https://chromewebstore.google.com/detail/aiaghdjafpiofpainifbgfgjfpclngoh"
+    },
+    {
+      "id": "lgmpcpglpngdoalbgeoldeajfclnhafa",
+      "name": "SafePal Extension Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/lgmpcpglpngdoalbgeoldeajfclnhafa"
+    },
+    {
+      "id": "pmmbeeacafhbpgmlkacpadheejlhhkbf",
+      "name": "Safle Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pmmbeeacafhbpgmlkacpadheejlhhkbf"
+    },
+    {
+      "id": "khlaijockpdnibginpihebdekdgdbodp",
+      "name": "Safnect Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/khlaijockpdnibginpihebdekdgdbodp"
+    },
+    {
+      "id": "ejdabmcenoflojakpkgjnilnohjoobac",
+      "name": "Saifu - Solana Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ejdabmcenoflojakpkgjnilnohjoobac"
+    },
+    {
+      "id": "ejbidfepgijlcgahbmbckmnaljagjoll",
+      "name": "Salmon Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ejbidfepgijlcgahbmbckmnaljagjoll"
+    },
+    {
+      "id": "hnbklggmmlmeddoepflieooljkhdjgcb",
+      "name": "Saros Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hnbklggmmlmeddoepflieooljkhdjgcb"
+    },
+    {
+      "id": "kjlopdigmfmlkmokmkjjeahkhaianbck",
+      "name": "SatProof Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kjlopdigmfmlkmokmkjjeahkhaianbck"
+    },
+    {
+      "id": "ggpjbgiinmlppjlgbgkancmahpachpld",
+      "name": "SBwallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ggpjbgiinmlppjlgbgkancmahpachpld"
+    },
+    {
+      "id": "ffnbelfdoeiohenkjibnmadjiehjhajb",
+      "name": "SecondFi (Yoroi)",
+      "verified_url": "https://chromewebstore.google.com/detail/ffnbelfdoeiohenkjibnmadjiehjhajb"
+    },
+    {
+      "id": "bpefpmecbepflicbncadgnhdaapjgnpk",
+      "name": "Sentinel - T4L3NT Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bpefpmecbepflicbncadgnhdaapjgnpk"
+    },
+    {
+      "id": "hhddpjpacfjaakjioinajgmhlbhfchao",
+      "name": "Shield - Confidential Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hhddpjpacfjaakjioinajgmhlbhfchao"
+    },
+    {
+      "id": "kdgponmicjmjiejhifbjgembdcaclcib",
+      "name": "Signum XT Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kdgponmicjmjiejhifbjgembdcaclcib"
+    },
+    {
+      "id": "dcigkldapeipokagfmcjaijmngcagkcp",
+      "name": "Skey Keeper",
+      "verified_url": "https://chromewebstore.google.com/detail/dcigkldapeipokagfmcjaijmngcagkcp"
+    },
+    {
+      "id": "opcgpfmipidbgpenhmajoajpbobppdil",
+      "name": "Slush — A Sui wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/opcgpfmipidbgpenhmajoajpbobppdil"
+    },
+    {
+      "id": "bhhhlbepdkbapadjdnnojkbgioiodbic",
+      "name": "Solflare Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bhhhlbepdkbapadjdnnojkbgioiodbic"
+    },
+    {
+      "id": "gkodhkbmiflnmkipcmlhhgadebbeijhh",
+      "name": "Soter | Aleo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/gkodhkbmiflnmkipcmlhhgadebbeijhh"
+    },
+    {
+      "id": "miccfnlbijkmbckaagllchcfknjhgfnk",
+      "name": "Speed Bitcoin Lightning Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/miccfnlbijkmbckaagllchcfknjhgfnk"
+    },
+    {
+      "id": "djdnajgjcbjhhbdblkegbcgodlkkfhcl",
+      "name": "Sporran",
+      "verified_url": "https://chromewebstore.google.com/detail/djdnajgjcbjhhbdblkegbcgodlkkfhcl"
+    },
+    {
+      "id": "mgfbabcnedcejkfibpafadgkhmkifhbd",
+      "name": "SSP Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mgfbabcnedcejkfibpafadgkhmkifhbd"
+    },
+    {
+      "id": "pgiaagfkgcbnmiiolekcfmljdagdhlcm",
+      "name": "Stargazer Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pgiaagfkgcbnmiiolekcfmljdagdhlcm"
+    },
+    {
+      "id": "hcjhpkgbmechpabifbggldplacolbkoh",
+      "name": "StarKey Wallet - The official wallet for Supra",
+      "verified_url": "https://chromewebstore.google.com/detail/hcjhpkgbmechpabifbggldplacolbkoh"
+    },
+    {
+      "id": "hgohnepiegfjmmdifckdbmnpiheehmjl",
+      "name": "StarShell Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hgohnepiegfjmmdifckdbmnpiheehmjl"
+    },
+    {
+      "id": "aiifbnbfobpmeekipheeijimdpnlpgpp",
+      "name": "Station Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aiifbnbfobpmeekipheeijimdpnlpgpp"
+    },
+    {
+      "id": "jhgnbkkipaallpehbohjmkbjofjdmeid",
+      "name": "SteemKeychain",
+      "verified_url": "https://chromewebstore.google.com/detail/jhgnbkkipaallpehbohjmkbjofjdmeid"
+    },
+    {
+      "id": "onhogfjeacnfoofkfgppdlbmlmnplgbn",
+      "name": "SubWallet - Polkadot Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/onhogfjeacnfoofkfgppdlbmlmnplgbn"
+    },
+    {
+      "id": "pgojdfajgcjjpjnbpfaelnpnjocakldb",
+      "name": "Sugarchain Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/pgojdfajgcjjpjnbpfaelnpnjocakldb"
+    },
+    {
+      "id": "fopmedgnkfpebgllppeddmmochcookhc",
+      "name": "Suku Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fopmedgnkfpebgllppeddmmochcookhc"
+    },
+    {
+      "id": "mnhmmkepfddpifjkamaligfeemcbhdne",
+      "name": "Superhero Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mnhmmkepfddpifjkamaligfeemcbhdne"
+    },
+    {
+      "id": "emeeapjkbcbpbpgaagfchmcgglmebnen",
+      "name": "Surf Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/emeeapjkbcbpbpgaagfchmcgglmebnen"
+    },
+    {
+      "id": "engokokaoeppkmchbkjeoeimiffobcke",
+      "name": "TAAL Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/engokokaoeppkmchbkjeoeimiffobcke"
+    },
+    {
+      "id": "eajafomhmkipbjmfmhebemolkcicgfmd",
+      "name": "Taho",
+      "verified_url": "https://chromewebstore.google.com/detail/eajafomhmkipbjmfmhebemolkcicgfmd"
+    },
+    {
+      "id": "fijngjgcjhjmmpcmkeiomlglpeiijkld",
+      "name": "Talisman Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fijngjgcjhjmmpcmkeiomlglpeiijkld"
+    },
+    {
+      "id": "hbneiaclpaaglopiogfdhgccebncnjmc",
+      "name": "TanglePay IOTA Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hbneiaclpaaglopiogfdhgccebncnjmc"
+    },
+    {
+      "id": "blcaacmeglnfblclocdgaomhopnfobof",
+      "name": "TAP Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/blcaacmeglnfblclocdgaomhopnfobof"
+    },
+    {
+      "id": "ookjlbkiijinhpmnjffcofjonbfbgaoc",
+      "name": "Temple Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ookjlbkiijinhpmnjffcofjonbfbgaoc"
+    },
+    {
+      "id": "okcjepcmoccgkifglhbofjgohgihdbbd",
+      "name": "TideBit Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/okcjepcmoccgkifglhbofjgohgihdbbd"
+    },
+    {
+      "id": "bplepbelihejfpcjoeialhjpamgpnfln",
+      "name": "Titan Wallet Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/bplepbelihejfpcjoeialhjpamgpnfln"
+    },
+    {
+      "id": "mfgccjchihfkkindfppnaooecgfneiii",
+      "name": "TokenPocket - Web3 & Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mfgccjchihfkkindfppnaooecgfneiii"
+    },
+    {
+      "id": "pfccjkejcgoppjnllalolplgogenfojk",
+      "name": "Tomo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pfccjkejcgoppjnllalolplgogenfojk"
+    },
+    {
+      "id": "aolddcofdhjdmphkgmjenhdeofpaebmf",
+      "name": "Tonex Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aolddcofdhjdmphkgmjenhdeofpaebmf"
+    },
+    {
+      "id": "dlneijncmlmjbgemhibopgljcmndjfde",
+      "name": "Tonic Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dlneijncmlmjbgemhibopgljcmndjfde"
+    },
+    {
+      "id": "omaabbefbmiijedngplfjmnooppbclkk",
+      "name": "Tonkeeper — wallet for TON",
+      "verified_url": "https://chromewebstore.google.com/detail/omaabbefbmiijedngplfjmnooppbclkk"
+    },
+    {
+      "id": "egckimjdlmhmpncflajekepildmicfoc",
+      "name": "TotalSig",
+      "verified_url": "https://chromewebstore.google.com/detail/egckimjdlmhmpncflajekepildmicfoc"
+    },
+    {
+      "id": "bdjmpamnkpgcieafedhfkejbdplfliam",
+      "name": "TresWallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bdjmpamnkpgcieafedhfkejbdplfliam"
+    },
+    {
+      "id": "ibnejdfjmmkpcnlpebklmnkoeoihofec",
+      "name": "TronLink",
+      "verified_url": "https://chromewebstore.google.com/detail/ibnejdfjmmkpcnlpebklmnkoeoihofec"
+    },
+    {
+      "id": "egjidjbpglichdcondbcbdnbeeppgdph",
+      "name": "Trust Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/egjidjbpglichdcondbcbdnbeeppgdph"
+    },
+    {
+      "id": "kfdniefadaanbjodldohaedphafoffoh",
+      "name": "Typhon Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kfdniefadaanbjodldohaedphafoffoh"
+    },
+    {
+      "id": "kjjebdkfeagdoogagbhepmbimaphnfln",
+      "name": "Ultra Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kjjebdkfeagdoogagbhepmbimaphnfln"
+    },
+    {
+      "id": "einhphiffjfjogeofkpclobkcgennocm",
+      "name": "UMI Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/einhphiffjfjogeofkpclobkcgennocm"
+    },
+    {
+      "id": "iobolfgjdjpecmkgjdngndgocgdgnhoe",
+      "name": "Unhosted Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/iobolfgjdjpecmkgjdngndgocgdgnhoe"
+    },
+    {
+      "id": "inlkhilmjmjomfcpdifpfgllhhlpnbej",
+      "name": "Unielon",
+      "verified_url": "https://chromewebstore.google.com/detail/inlkhilmjmjomfcpdifpfgllhhlpnbej"
+    },
+    {
+      "id": "mkjjflkhdddfjhonakofipfojoepfndk",
+      "name": "Unification Web Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mkjjflkhdddfjhonakofipfojoepfndk"
+    },
+    {
+      "id": "aepdnnehgiiapcmikkacbieeolckfimp",
+      "name": "Uniltc Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/aepdnnehgiiapcmikkacbieeolckfimp"
+    },
+    {
+      "id": "ppbibelpcjmhbdihakflkdcoccbgbkpo",
+      "name": "UniSat Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ppbibelpcjmhbdihakflkdcoccbgbkpo"
+    },
+    {
+      "id": "nnpmfplkfogfpmcngplhnbdnnilmcdcg",
+      "name": "Uniswap Extension",
+      "verified_url": "https://chromewebstore.google.com/detail/nnpmfplkfogfpmcngplhnbdnnilmcdcg"
+    },
+    {
+      "id": "hkcpondnpackipljdelghfnhgppmhfih",
+      "name": "UniTap Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/hkcpondnpackipljdelghfnhgppmhfih"
+    },
+    {
+      "id": "cdpdjfhimjdmbakdbabcklagceoikifg",
+      "name": "Uniton - TON (Toncoin) Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cdpdjfhimjdmbakdbabcklagceoikifg"
+    },
+    {
+      "id": "abpickdkkbnbcoepogfhkhennhfhehfn",
+      "name": "Universal Profiles",
+      "verified_url": "https://chromewebstore.google.com/detail/abpickdkkbnbcoepogfhkhennhfhehfn"
+    },
+    {
+      "id": "fjalkkkbjffhgdoheannkodafhemfdba",
+      "name": "Universe Bitcoin Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fjalkkkbjffhgdoheannkodafhemfdba"
+    },
+    {
+      "id": "ibnkckdhlpjkaddamnpfhmpbipahfina",
+      "name": "UPCX Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ibnkckdhlpjkaddamnpfhmpbipahfina"
+    },
+    {
+      "id": "kobelhnhfepfbpgibgebaoochamdokjh",
+      "name": "UTXORD Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kobelhnhfepfbpgibgebaoochamdokjh"
+    },
+    {
+      "id": "bcacfldlkkdogcmkkibnjlakofdplcbk",
+      "name": "Varial Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bcacfldlkkdogcmkkibnjlakofdplcbk"
+    },
+    {
+      "id": "ojggmchlghnjlapmfbnjholfjkiidbch",
+      "name": "Venom Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ojggmchlghnjlapmfbnjholfjkiidbch"
+    },
+    {
+      "id": "bedogdpgdnifilpgeianmmdabklhfkcn",
+      "name": "VESPR Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/bedogdpgdnifilpgeianmmdabklhfkcn"
+    },
+    {
+      "id": "ffondjhiilhjpmfakjbejdgbemolaaho",
+      "name": "VeWorld",
+      "verified_url": "https://chromewebstore.google.com/detail/ffondjhiilhjpmfakjbejdgbemolaaho"
+    },
+    {
+      "id": "nopnfnlbinpfoihclomelncopjiioain",
+      "name": "Viction Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/nopnfnlbinpfoihclomelncopjiioain"
+    },
+    {
+      "id": "ibljocddagjghmlpgihahamcghfggcjc",
+      "name": "Virgo Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ibljocddagjghmlpgihahamcghfggcjc"
+    },
+    {
+      "id": "cnlldfdkphdclneeopgideafgjggkaja",
+      "name": "Volo Safe",
+      "verified_url": "https://chromewebstore.google.com/detail/cnlldfdkphdclneeopgideafgjggkaja"
+    },
+    {
+      "id": "fiehfolhefpnoihmfggndpmibfgbpico",
+      "name": "Volt Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fiehfolhefpnoihmfggndpmibfgbpico"
+    },
+    {
+      "id": "ggafhcdaplkhmmnlbfjpnnkepdfjaelb",
+      "name": "Vultisig: Seedless Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ggafhcdaplkhmmnlbfjpnnkepdfjaelb"
+    },
+    {
+      "id": "okchgnafbcnggpnjhigafnodakphmmid",
+      "name": "Wallacy Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/okchgnafbcnggpnjhigafnodakphmmid"
+    },
+    {
+      "id": "einnioafmpimabjcddiinlhmijaionap",
+      "name": "Wander",
+      "verified_url": "https://chromewebstore.google.com/detail/einnioafmpimabjcddiinlhmijaionap"
+    },
+    {
+      "id": "fjghjobbfggoacelnibacipoilennobn",
+      "name": "Wealth Bear Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fjghjobbfggoacelnibacipoilennobn"
+    },
+    {
+      "id": "bmkakpenjmcpfhhjadflneinmhboecjf",
+      "name": "WELLDONE Wallet for multichain",
+      "verified_url": "https://chromewebstore.google.com/detail/bmkakpenjmcpfhhjadflneinmhboecjf"
+    },
+    {
+      "id": "lccbohhgfkdikahanoclbdmaolidjdfl",
+      "name": "Wigwam — Web3 Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/lccbohhgfkdikahanoclbdmaolidjdfl"
+    },
+    {
+      "id": "ghlmndacnhlaekppcllcpcjjjomjkjpg",
+      "name": "Wizz Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ghlmndacnhlaekppcllcpcjjjomjkjpg"
+    },
+    {
+      "id": "amkmjjmmflddogmhpjloimipbofnfjih",
+      "name": "Wombat - Gaming Wallet for Ethereum & EOS",
+      "verified_url": "https://chromewebstore.google.com/detail/amkmjjmmflddogmhpjloimipbofnfjih"
+    },
+    {
+      "id": "omajpeaffjgmlpmhbfdjepdejoemifpe",
+      "name": "xBull Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/omajpeaffjgmlpmhbfdjepdejoemifpe"
+    },
+    {
+      "id": "ehjiblpccbknkgimiflboggcffmpphhp",
+      "name": "XcelPay Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ehjiblpccbknkgimiflboggcffmpphhp"
+    },
+    {
+      "id": "ndgniebdclhafddogjipaanimcjfffmi",
+      "name": "XFS Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ndgniebdclhafddogjipaanimcjfffmi"
+    },
+    {
+      "id": "hgnpaljkalilofmmbhgkkldbdbogddlo",
+      "name": "XIDAR Wallet for RadixDLT",
+      "verified_url": "https://chromewebstore.google.com/detail/hgnpaljkalilofmmbhgkkldbdbogddlo"
+    },
+    {
+      "id": "jjajhgbfcecalhmongolfdghdjklhilc",
+      "name": "XMask",
+      "verified_url": "https://chromewebstore.google.com/detail/jjajhgbfcecalhmongolfdghdjklhilc"
+    },
+    {
+      "id": "ocjobpilfplciaddcbafabcegbilnbnb",
+      "name": "XPLA Vault Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ocjobpilfplciaddcbafabcegbilnbnb"
+    },
+    {
+      "id": "cjookpbkjnpkmknedggeecikaponcalb",
+      "name": "XTON wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/cjookpbkjnpkmknedggeecikaponcalb"
+    },
+    {
+      "id": "idnnbdplmphpflfnlkomgpfbpcgelopg",
+      "name": "Xverse: Bitcoin Crypto Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg"
+    },
+    {
+      "id": "pofheakpngfbdfeidiippmmckgpdceoh",
+      "name": "x_Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/pofheakpngfbdfeidiippmmckgpdceoh"
+    },
+    {
+      "id": "dpmfhilhjlhhakpbieclcghochdofeao",
+      "name": "YAKKL® Smart Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/dpmfhilhjlhhakpbieclcghochdofeao"
+    },
+    {
+      "id": "fapgjdmcgmpobmboklpgjbkcdeiekcdk",
+      "name": "Yona Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/fapgjdmcgmpobmboklpgjbkcdeiekcdk"
+    },
+    {
+      "id": "mlbnicldlpdimbjdcncnklfempedeipj",
+      "name": "Yours Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/mlbnicldlpdimbjdcncnklfempedeipj"
+    },
+    {
+      "id": "icpikagpkkbldbfjlbefnmmmcohbjije",
+      "name": "Z3US",
+      "verified_url": "https://chromewebstore.google.com/detail/icpikagpkkbldbfjlbefnmmmcohbjije"
+    },
+    {
+      "id": "heamnjbnflcikcggoiplibfommfbkjpj",
+      "name": "Zeal Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/heamnjbnflcikcggoiplibfommfbkjpj"
+    },
+    {
+      "id": "klghhnkeealcohjjanjjdaeeggmfmlpl",
+      "name": "Zerion Wallet: Crypto & DeFi",
+      "verified_url": "https://chromewebstore.google.com/detail/klghhnkeealcohjjanjjdaeeggmfmlpl"
+    },
+    {
+      "id": "ahkpfejaeoepmfopmbhjgjekibmfcfgo",
+      "name": "zkID Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/ahkpfejaeoepmfopmbhjgjekibmfcfgo"
+    },
+    {
+      "id": "kohdooekeokjfhhablkfdnepmcnjdpph",
+      "name": "ZKy Wallet",
+      "verified_url": "https://chromewebstore.google.com/detail/kohdooekeokjfhhablkfdnepmcnjdpph"
+    }
+  ],
+  "edge_extensions": [
+    {
+      "id": "moamapnecofpghdeelfgaaejnpfjliil",
+      "name": "Auro Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/moamapnecofpghdeelfgaaejnpfjliil"
+    },
+    {
+      "id": "klfhbdnlcfcaccoakhceodhldjojboga",
+      "name": "Auvitas Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/klfhbdnlcfcaccoakhceodhldjojboga"
+    },
+    {
+      "id": "fplfipmamcjaknpgnipjeaeeidnjooao",
+      "name": "BDLT Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/fplfipmamcjaknpgnipjeaeeidnjooao"
+    },
+    {
+      "id": "hkkpjehhcnhgefhbdcgfkeegglpjchdc",
+      "name": "Braavos: Bitcoin & Starknet Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/hkkpjehhcnhgefhbdcgfkeegglpjchdc"
+    },
+    {
+      "id": "hjgoblidjnnnamdkinbichnfbmghmafd",
+      "name": "DID Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/hjgoblidjnnnamdkinbichnfbmghmafd"
+    },
+    {
+      "id": "gfenajajnjjmmdojhdjmnngomkhlnfjl",
+      "name": "Enkrypt: ETH, BTC and Solana Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/gfenajajnjjmmdojhdjmnngomkhlnfjl"
+    },
+    {
+      "id": "kcgelamicebnalepkbppmoeiaaaljcee",
+      "name": "Ethos Sui Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/kcgelamicebnalepkbppmoeiaaaljcee"
+    },
+    {
+      "id": "ldddehjcggepmlipdbempbnjehjehchh",
+      "name": "Fluent",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/ldddehjcggepmlipdbempbnjehjehchh"
+    },
+    {
+      "id": "niihfokdlimbddhfmngnplgfcgpmlido",
+      "name": "Glow - Solana Wallet BETA",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/niihfokdlimbddhfmngnplgfcgpmlido"
+    },
+    {
+      "id": "hdpempkibblfcglmkkakkpnjmbnebaki",
+      "name": "Keeper Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/hdpempkibblfcglmkkakkpnjmbnebaki"
+    },
+    {
+      "id": "ocodgmmffbkkeecmadcijjhkmeohinei",
+      "name": "Keplr",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/ocodgmmffbkkeecmadcijjhkmeohinei"
+    },
+    {
+      "id": "efeiemlfnahiidnjglmehaihacglceia",
+      "name": "Lace",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/efeiemlfnahiidnjglmehaihacglceia"
+    },
+    {
+      "id": "dfeccadlilpndjjohbjdblepmjeahlmm",
+      "name": "Math Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/dfeccadlilpndjjohbjdblepmjeahlmm"
+    },
+    {
+      "id": "ejbalbakoplchlghecdalmeeeajnimhm",
+      "name": "MetaMask",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/ejbalbakoplchlghecdalmeeeajnimhm"
+    },
+    {
+      "id": "kfocnlddfahihoalinnfbnfmopjokmhl",
+      "name": "METAWALLET",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/kfocnlddfahihoalinnfbnfmopjokmhl"
+    },
+    {
+      "id": "pgpdomeflfhcmgdbfdlociknopahmbej",
+      "name": "My Wallet • Crypto & Web3",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/pgpdomeflfhcmgdbfdlociknopahmbej"
+    },
+    {
+      "id": "pbpjkcldjiffchgbbndmhojiacbgflha",
+      "name": "OKX Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/pbpjkcldjiffchgbbndmhojiacbgflha"
+    },
+    {
+      "id": "obffkkagpmohennipjokmpllocnlndac",
+      "name": "OneKey: Secure Crypto Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/obffkkagpmohennipjokmpllocnlndac"
+    },
+    {
+      "id": "aanjhgiamnacdfnlfnmgehjikagdbafd",
+      "name": "Rabet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/aanjhgiamnacdfnlfnmgehjikagdbafd"
+    },
+    {
+      "id": "cpojfbodiccabbabgimdeohkkpjfpbnf",
+      "name": "Rainbow",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/cpojfbodiccabbabgimdeohkkpjfpbnf"
+    },
+    {
+      "id": "ajcicjlkibolbeaaagejfhnofogocgcj",
+      "name": "Ready Wallet (Formerly Argent)",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/ajcicjlkibolbeaaagejfhnofogocgcj"
+    },
+    {
+      "id": "kjmoohlgokccodicjjfebfomlbljgfhk",
+      "name": "Ronin Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/kjmoohlgokccodicjjfebfomlbljgfhk"
+    },
+    {
+      "id": "apenkfbbpmhihehmihndmmcdanacolnh",
+      "name": "SafePal Extension Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/apenkfbbpmhihehmihndmmcdanacolnh"
+    },
+    {
+      "id": "akoiaibnepcedcplijmiamnaigbepmcb",
+      "name": "SecondFi (Yoroi)",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/akoiaibnepcedcplijmiamnaigbepmcb"
+    },
+    {
+      "id": "ajkhoeiiokighlmdnlakpjfoobnjinie",
+      "name": "Station Wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/ajkhoeiiokighlmdnlakpjfoobnjinie"
+    },
+    {
+      "id": "aheklkkgnmlknpgogcnhkbenfllfcfjb",
+      "name": "TronLink",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/aheklkkgnmlknpgogcnhkbenfllfcfjb"
+    },
+    {
+      "id": "cgadeiniijaimpdmhfklcphfnglpkmll",
+      "name": "XTON wallet",
+      "verified_url": "https://microsoftedge.microsoft.com/addons/detail/cgadeiniijaimpdmhfklcphfnglpkmll"
+    }
+  ],
+  "firefox_addons": [
+    {
+      "guid": "webextension@metamask.io",
+      "name": "MetaMask – Crypto Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/ether-metamask/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/ether-metamask/"
+    },
+    {
+      "guid": "webextension-flask@metamask.io",
+      "name": "MetaMask Flask",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/metamask-flask/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/metamask-flask/"
+    },
+    {
+      "guid": "legacyweb3@metamask.io",
+      "name": "MetaMask Legacy Web3",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/metamask-legacy-web3/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/metamask-legacy-web3/"
+    },
+    {
+      "guid": "{7c42eea1-b3e4-4be4-a56f-82a5852b12dc}",
+      "name": "Phantom",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/phantom-app/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/phantom-app/"
+    },
+    {
+      "guid": "{6d72262a-b243-4dc6-8f4f-be96c74e0a86}",
+      "name": "Solflare Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/solflare-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/solflare-wallet/"
+    },
+    {
+      "guid": "{982e72da-b589-4f3c-aeac-028777aa4e0a}",
+      "name": "Rise - Aptos Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/rise-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/rise-wallet/"
+    },
+    {
+      "guid": "keplr-extension@keplr.app",
+      "name": "Keplr",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/keplr/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/keplr/"
+    },
+    {
+      "guid": "ronin-wallet@axieinfinity.com",
+      "name": "Ronin Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/ronin-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/ronin-wallet/"
+    },
+    {
+      "guid": "{7e3ce1f0-15fb-4fb1-99c6-25774749ec6d}",
+      "name": "polkadot{.js} extension",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/polkadot-js-extension/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/polkadot-js-extension/"
+    },
+    {
+      "guid": "{f5727e03-b26c-41e0-95dd-7e315ff16410}",
+      "name": "Talisman Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/talisman-wallet-extension/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/talisman-wallet-extension/"
+    },
+    {
+      "guid": "{8a3a53f5-7490-46d7-b91d-f8549bb8df05}",
+      "name": "SubWallet - Polkadot Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/subwallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/subwallet/"
+    },
+    {
+      "guid": "{21a9e8ea-7aa4-4aae-923c-ec8211f2779c}",
+      "name": "Enkrypt: ETH, BTC and Solana Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/enkrypt/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/enkrypt/"
+    },
+    {
+      "guid": "{51e0c76c-7dbc-41ba-a45d-c579be84301b}",
+      "name": "Ready Wallet (Formerly Argent)",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/argent-x/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/argent-x/"
+    },
+    {
+      "guid": "{a0c6ccfd-26a3-4df4-9729-aa036070ad29}",
+      "name": "Braavos - Starknet Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/braavos-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/braavos-wallet/"
+    },
+    {
+      "guid": "support@wavesplatform.com",
+      "name": "Keeper Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/waves-keeper/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/waves-keeper/"
+    },
+    {
+      "guid": "{98fcdaee-2b58-4f71-8a3c-f0c66f24dede}",
+      "name": "My Wallet • Crypto & Web3",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/mytonwallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/mytonwallet/"
+    },
+    {
+      "guid": "wallet@tonkeeper.com",
+      "name": "Tonkeeper - wallet for TON",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/tonkeeper/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/tonkeeper/"
+    },
+    {
+      "guid": "wallet@ambire.com",
+      "name": "Ambire Web3 Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/ambire-web3-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/ambire-web3-wallet/"
+    },
+    {
+      "guid": "{76026700-1d2e-4c46-8454-198e27682104}",
+      "name": "Nightly",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/nightly-app/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/nightly-app/"
+    },
+    {
+      "guid": "{e0ee8d7f-537c-4c5f-b1cc-bd66d61e4306}",
+      "name": "Auro Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/auro-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/auro-wallet/"
+    },
+    {
+      "guid": "{d8ddfc2a-97d9-4c60-8b53-5edd299b6674}",
+      "name": "Station Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/terra-station-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/terra-station-wallet/"
+    },
+    {
+      "guid": "extension@getalby.com",
+      "name": "Alby - Bitcoin Lightning Wallet & Nostr",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/alby/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/alby/"
+    },
+    {
+      "guid": "{b3e96b5f-b5bf-8b48-846b-52f430365e80}",
+      "name": "Pali Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/pali-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/pali-wallet/"
+    },
+    {
+      "guid": "{255157bf-be25-4a4d-8f47-e385e55b15bb}",
+      "name": "Polkagate - Polkadot extension/wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/polkagate/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/polkagate/"
+    },
+    {
+      "guid": "{77691beb-4c53-48de-ab20-6589a537717a}",
+      "name": "Frame",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/frame-extension/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/frame-extension/"
+    },
+    {
+      "guid": "browserextension@rainbow.me",
+      "name": "Rainbow",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/rainbow-extension/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/rainbow-extension/"
+    },
+    {
+      "guid": "{530f7c6c-6077-4703-8f71-cb368c663e35}",
+      "name": "Yoroi",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/yoroi/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/yoroi/"
+    },
+    {
+      "guid": "{48683681-c235-4248-b5e4-9118135d8f44}",
+      "name": "Bearby Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/bearby/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/bearby/"
+    },
+    {
+      "guid": "{e78c8451-ea3a-494b-ba6f-b14cfa9b571f}",
+      "name": "Sporran",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/sporran/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/sporran/"
+    },
+    {
+      "guid": "{b6bd7e35-0762-42a2-a283-95a94635047d}",
+      "name": "Hive Keychain",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/hive-keychain/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/hive-keychain/"
+    },
+    {
+      "guid": "plug@plugwallet.ooo",
+      "name": "Plug",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/plug/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/plug/"
+    },
+    {
+      "guid": "{b0b3a899-e006-4b59-881b-22c7305bef51}",
+      "name": "xBull Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/xbull-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/xbull-wallet/"
+    },
+    {
+      "guid": "{3ee0dd4e-8c64-4b92-b539-25718a10f62f}",
+      "name": "Freighter",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/freighter/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/freighter/"
+    },
+    {
+      "guid": "{944a7882-4c44-4505-8292-2977cf8455cc}",
+      "name": "Rabet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/rabet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/rabet/"
+    },
+    {
+      "guid": "lace-wallet-ext@lace.io",
+      "name": "Lace",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/lace-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/lace-wallet/"
+    },
+    {
+      "guid": "fluent-wallet@confluxnetwork.org",
+      "name": "Fluent",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/fluentwallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/fluentwallet/"
+    },
+    {
+      "guid": "{4fadbc61-52f7-4ac0-b792-971bfa5b3121}",
+      "name": "Pontem Aptos Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/pontem-aptos-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/pontem-aptos-wallet/"
+    },
+    {
+      "guid": "{eb1fb57b-ca3d-4624-a841-728fdb28455f}",
+      "name": "MultiversX Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/multiversx-defi-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/multiversx-defi-wallet/"
+    },
+    {
+      "guid": "{35bc2a66-11b8-410d-8c0e-463db6744795}",
+      "name": "Nautilus",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/nautilus/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/nautilus/"
+    },
+    {
+      "guid": "{06341702-742e-48ba-ab14-351d55c51f43}",
+      "name": "ASI Alliance Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/asi-alliance-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/asi-alliance-wallet/"
+    },
+    {
+      "guid": "{564ee419-412f-48d1-b45c-0766e07adddc}",
+      "name": "Alephium Extension Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/alephiumextensionwallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/alephiumextensionwallet/"
+    },
+    {
+      "guid": "wallet@hot-labs.org",
+      "name": "HOT Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/hot-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/hot-wallet/"
+    },
+    {
+      "guid": "{572bed9e-4473-4f4f-b45e-7f7fe94c321f}",
+      "name": "Casper Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/casper-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/casper-wallet/"
+    },
+    {
+      "guid": "{76596e30-ecdb-477a-91fd-c08f2018df1a}",
+      "name": "Glow - Solana Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/glow-solana-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/glow-solana-wallet/"
+    },
+    {
+      "guid": "{6c337925-991d-4139-8b64-8380cd30517a}",
+      "name": "Wander",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/wanderwallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/wanderwallet/"
+    },
+    {
+      "guid": "nintondo-extension@nintondo.io",
+      "name": "Nintondo Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/nintondo-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/nintondo-wallet/"
+    },
+    {
+      "guid": "browserextension@mintlayer",
+      "name": "Mojito - A Mintlayer Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/mojito-a-mintlayer-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/mojito-a-mintlayer-wallet/"
+    },
+    {
+      "guid": "signum-xt-wallet@signum.network",
+      "name": "Signum XT Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/signum-xt-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/signum-xt-wallet/"
+    },
+    {
+      "guid": "webextension@monstainfinite.com",
+      "name": "Monsta Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/monsta-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/monsta-wallet/"
+    },
+    {
+      "guid": "webextension@bitgreen.org",
+      "name": "Bitgreen Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/bitgreen-wallet/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/bitgreen-wallet/"
+    },
+    {
+      "guid": "{4533a1dc-85f5-4079-921b-e64bef70aecd}",
+      "name": "SAFEW - Simple And Fast Ergo Wallet",
+      "verified_url": "https://addons.mozilla.org/api/v5/addons/addon/safew/",
+      "amo_page": "https://addons.mozilla.org/en-US/firefox/addon/safew/"
+    }
+  ],
+  "desktop_wallets": [
+    {
+      "name": "Bitcoin Core",
+      "windows": [
+        "%LOCALAPPDATA%\\Bitcoin\\",
+        "%APPDATA%\\Bitcoin\\"
+      ],
+      "linux": [
+        "~/.bitcoin/"
+      ],
+      "key_files": [
+        "wallets/<name>/wallet.dat",
+        "wallet.dat (legacy: in datadir root if wallets/ absent)",
+        "wallet.dat-journal",
+        "database/ (legacy BDB env)",
+        "bitcoin.conf"
+      ],
+      "source": "https://github.com/bitcoin/bitcoin/blob/master/doc/files.md",
+      "comment": "Fresh installs (v28+) use %LOCALAPPDATA%\\Bitcoin; if %APPDATA%\\Bitcoin (Roaming) exists it is kept (src/common/args.cpp GetDefaultDataDir). Mainnet in datadir root; testnet3/, testnet4/, signet/, regtest/ subfolders."
+    },
+    {
+      "name": "Litecoin Core",
+      "windows": [
+        "%APPDATA%\\Litecoin\\"
+      ],
+      "linux": [
+        "~/.litecoin/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/litecoin-project/litecoin/blob/master/src/util/system.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Dogecoin Core",
+      "windows": [
+        "%APPDATA%\\Dogecoin\\"
+      ],
+      "linux": [
+        "~/.dogecoin/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/dogecoin/dogecoin/blob/master/src/util.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Dash Core",
+      "windows": [
+        "%APPDATA%\\DashCore\\"
+      ],
+      "linux": [
+        "~/.dashcore/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/dashpay/dash/blob/develop/src/common/args.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Zcash (zcashd)",
+      "windows": [
+        "%APPDATA%\\Zcash\\"
+      ],
+      "linux": [
+        "~/.zcash/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/zcash/zcash/blob/master/src/util/system.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Bitcoin ABC (Bitcoin Cash node)",
+      "windows": [
+        "%APPDATA%\\Bitcoin\\"
+      ],
+      "linux": [
+        "~/.bitcoin/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/Bitcoin-ABC/bitcoin-abc/blob/master/src/common/args.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Ravencoin Core",
+      "windows": [
+        "%APPDATA%\\Raven\\"
+      ],
+      "linux": [
+        "~/.raven/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/RavenProject/Ravencoin/blob/master/src/util.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "DigiByte Core",
+      "windows": [
+        "%APPDATA%\\DigiByte\\"
+      ],
+      "linux": [
+        "~/.digibyte/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/DigiByte-Core/digibyte/blob/develop/src/common/args.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Vertcoin Core",
+      "windows": [
+        "%APPDATA%\\Vertcoin\\"
+      ],
+      "linux": [
+        "~/.vertcoin/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/vertcoin-project/vertcoin-core/blob/master/src/util/system.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "PIVX Core",
+      "windows": [
+        "%APPDATA%\\PIVX\\"
+      ],
+      "linux": [
+        "~/.pivx/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat (multiwallet versions)"
+      ],
+      "source": "https://github.com/PIVX-Project/PIVX/blob/master/src/util/system.cpp",
+      "comment": "Data dir from GetDefaultDataDir() in source (CSIDL_APPDATA on Windows). Wallet file name follows Bitcoin Core conventions (wallet.dat)."
+    },
+    {
+      "name": "Qtum Core",
+      "windows": [
+        "%LOCALAPPDATA%\\Qtum\\",
+        "%APPDATA%\\Qtum\\"
+      ],
+      "linux": [
+        "~/.qtum/"
+      ],
+      "key_files": [
+        "wallet.dat",
+        "wallets/<name>/wallet.dat"
+      ],
+      "source": "https://github.com/qtumproject/qtum/blob/master/src/common/args.cpp",
+      "comment": "Same logic as Bitcoin Core v28+: legacy %APPDATA%\\Qtum kept if it exists, otherwise %LOCALAPPDATA%\\Qtum."
+    },
+    {
+      "name": "Electrum",
+      "windows": [
+        "%APPDATA%\\Electrum\\",
+        "%LOCALAPPDATA%\\Electrum\\ (fallback if APPDATA unset)"
+      ],
+      "linux": [
+        "~/.electrum/"
+      ],
+      "key_files": [
+        "wallets/default_wallet",
+        "wallets/* (any wallet file name)",
+        "config"
+      ],
+      "source": "https://github.com/spesmilo/electrum/blob/master/electrum/util.py",
+      "comment": "user_dir() in electrum/util.py; wallets/ folder per Electrum FAQ https://github.com/spesmilo/electrum-docs/blob/master/faq.rst ; ELECTRUMDIR env var overrides. Portable version keeps electrum_data next to exe."
+    },
+    {
+      "name": "Electrum-LTC",
+      "windows": [
+        "%APPDATA%\\Electrum-LTC\\",
+        "%LOCALAPPDATA%\\Electrum-LTC\\ (fallback)"
+      ],
+      "linux": [
+        "~/.electrum-ltc/"
+      ],
+      "key_files": [
+        "wallets/default_wallet",
+        "wallets/*"
+      ],
+      "source": "https://github.com/pooler/electrum-ltc/blob/master/electrum_ltc/util.py",
+      "comment": "wallets/ subfolder from electrum_ltc/simple_config.py."
+    },
+    {
+      "name": "Electron Cash (BCH)",
+      "windows": [
+        "%APPDATA%\\ElectronCash\\",
+        "%LOCALAPPDATA%\\ElectronCash\\ (fallback)"
+      ],
+      "linux": [
+        "~/.electron-cash/"
+      ],
+      "key_files": [
+        "wallets/default_wallet",
+        "wallets/*"
+      ],
+      "source": "https://github.com/Electron-Cash/Electron-Cash/blob/master/electroncash/util.py",
+      "comment": "wallets/ subfolder from electroncash/simple_config.py."
+    },
+    {
+      "name": "Exodus",
+      "windows": [
+        "%APPDATA%\\Exodus\\"
+      ],
+      "linux": [
+        "~/.config/Exodus/"
+      ],
+      "key_files": [
+        "exodus.wallet\\ (folder holding the encrypted wallet)",
+        "Backups\\Wallet\\<timestamp>\\exodus.wallet (archived previous wallets)"
+      ],
+      "source": "https://www.exodus.com/support/en/articles/8598708-how-do-i-rescue-an-overwritten-wallet",
+      "comment": "Linux path from https://www.exodus.com/support/en/articles/8598644-how-do-i-delete-my-wallet-and-start-over . Data folder is not removed on uninstall."
+    },
+    {
+      "name": "Sparrow Wallet",
+      "windows": [
+        "%APPDATA%\\Sparrow\\"
+      ],
+      "linux": [
+        "~/.sparrow/",
+        "~/.local/share/sparrow/ (only if XDG data dir already exists)"
+      ],
+      "key_files": [
+        "wallets/*.mv.db (H2 database wallet files)",
+        "wallets/<name>.mv.db",
+        "config"
+      ],
+      "source": "https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/ApplicationDir.java",
+      "comment": "wallets/ dir: sparrow Storage.java WALLETS_DIR; .mv.db extension: sparrow io/PersistenceType.java. Non-mainnet networks use a subfolder (testnet/, signet/...)."
+    },
+    {
+      "name": "Go Ethereum (geth) keystore",
+      "windows": [
+        "%LOCALAPPDATA%\\Ethereum\\keystore\\",
+        "%APPDATA%\\Ethereum\\keystore\\ (legacy, used if non-empty)"
+      ],
+      "linux": [
+        "~/.ethereum/keystore/"
+      ],
+      "key_files": [
+        "keystore/UTC--<date>--<address> (JSON encrypted private key)"
+      ],
+      "source": "https://github.com/ethereum/go-ethereum/blob/master/node/defaults.go",
+      "comment": "keystore subdirectory: node/config.go datadirDefaultKeyStore = \"keystore\"."
+    },
+    {
+      "name": "LND (Lightning Network Daemon)",
+      "windows": [
+        "%LOCALAPPDATA%\\Lnd\\"
+      ],
+      "linux": [
+        "~/.lnd/"
+      ],
+      "key_files": [
+        "data/chain/bitcoin/mainnet/wallet.db",
+        "data/chain/bitcoin/mainnet/channel.backup",
+        "data/chain/bitcoin/mainnet/admin.macaroon",
+        "tls.cert",
+        "tls.key",
+        "lnd.conf"
+      ],
+      "source": "https://github.com/lightningnetwork/lnd/blob/master/config.go",
+      "comment": "DefaultLndDir = btcutil.AppDataDir(\"lnd\", false) -> %LOCALAPPDATA%\\Lnd on Windows, ~/.lnd on Linux (https://github.com/btcsuite/btcd/blob/master/btcutil/appdata.go). wallet.db path: docs/wallet.md; channel.backup: docs/recovery.md."
+    },
+    {
+      "name": "Core Lightning (CLN)",
+      "windows": [],
+      "linux": [
+        "~/.lightning/bitcoin/"
+      ],
+      "key_files": [
+        "hsm_secret",
+        "lightningd.sqlite3",
+        "emergency.recover",
+        "config"
+      ],
+      "source": "https://github.com/ElementsProject/lightning/blob/master/doc/beginners-guide/backup.md",
+      "comment": "$LIGHTNINGDIR defaults to ~/.lightning/<network>. No native Windows build. emergency.recover named in backup.md; lightningd.sqlite3 path in https://github.com/ElementsProject/lightning/blob/master/doc/beginners-guide/backup-and-recovery/advanced-db-backup.md"
+    },
+    {
+      "name": "Armory",
+      "windows": [
+        "%APPDATA%\\Armory\\"
+      ],
+      "linux": [
+        "~/.armory/"
+      ],
+      "key_files": [
+        "armory_<walletID>_.wallet",
+        "armory_<walletID>_WatchOnly.wallet",
+        "*backup.wallet"
+      ],
+      "source": "https://github.com/goatpig/BitcoinArmory/blob/master/armoryengine/ArmoryUtils.py",
+      "comment": "Windows dir uses SHGetFolderPathW(CSIDL 26 = APPDATA). File naming from armoryengine/PyBtcWallet.py."
+    },
+    {
+      "name": "Wasabi Wallet",
+      "windows": [
+        "%APPDATA%\\WalletWasabi\\Client\\"
+      ],
+      "linux": [
+        "~/.walletwasabi/client/"
+      ],
+      "key_files": [
+        "Wallets/<name>.json (encrypted wallet files)",
+        "WalletBackups/ (backups)",
+        "Config.json"
+      ],
+      "source": "https://github.com/WalletWasabi/WalletWasabi/blob/master/WalletWasabi/Helpers/EnvironmentHelpers.cs",
+      "comment": "Client DataDir = GetDataDir(Path.Combine(\"WalletWasabi\",\"Client\")) in WalletWasabi.Client/Configuration/Config.cs; on Linux the name is lower-cased with a leading dot. Wallets dir name and .json extension from WalletWasabi/Wallets/WalletDirectories.cs."
+    },
+    {
+      "name": "Monero GUI / Monero CLI (monero-wallet-cli)",
+      "windows": [
+        "%USERPROFILE%\\Documents\\Monero\\wallets\\ (GUI wallets)",
+        "%PROGRAMDATA%\\bitmonero\\ (daemon blockchain/data dir)"
+      ],
+      "linux": [
+        "~/Monero/wallets/ (GUI wallets)",
+        "~/.bitmonero/ (daemon data dir)"
+      ],
+      "key_files": [
+        "<wallet name> (wallet cache file, no extension)",
+        "<wallet name>.keys (encrypted keys)",
+        "<wallet name>.address.txt"
+      ],
+      "source": "https://github.com/monero-project/monero-gui/blob/master/src/main/main.cpp",
+      "comment": "GUI wallet dir: Documents (Windows) / Home (Linux) + /Monero/wallets. Daemon dir: get_default_data_dir() in https://github.com/monero-project/monero/blob/master/src/common/util.cpp (CSIDL_COMMON_APPDATA\\bitmonero; ~/.bitmonero). File extensions from src/wallet/wallet2.cpp. monero-wallet-cli writes wallet files to the current working directory unless a path is given."
+    },
+    {
+      "name": "Feather Wallet (Monero)",
+      "windows": [
+        "%USERPROFILE%\\Documents\\Monero\\wallets\\",
+        "%LOCALAPPDATA%\\FeatherWallet\\ (program data)"
+      ],
+      "linux": [
+        "~/Monero/wallets/",
+        "~/.config/feather/ (program data)"
+      ],
+      "key_files": [
+        "<wallet name>.keys",
+        "<wallet name> (cache)",
+        "settings.json"
+      ],
+      "source": "https://docs.featherwallet.org/guides/paths",
+      "comment": "Feather uses the Monero wallet library, so wallet file pairs are <name> + <name>.keys (extension per monero wallet2.cpp; not stated on the Feather page)."
+    },
+    {
+      "name": "Bisq",
+      "windows": [
+        "%APPDATA%\\Bisq\\"
+      ],
+      "linux": [
+        "~/.local/share/Bisq/"
+      ],
+      "key_files": [
+        "btc_mainnet/wallet/bisq_BTC.wallet",
+        "btc_mainnet/wallet/bisq_BSQ.wallet",
+        "btc_mainnet/wallet/bisq.spvchain",
+        "btc_mainnet/keys/",
+        "btc_mainnet/tor/hiddenservice/",
+        "btc_mainnet/db/ (trade history)",
+        "bisq.properties"
+      ],
+      "source": "https://bisq.wiki/wiki/data-directory/",
+      "comment": "Bisq v1 layout; Bisq 2 may differ."
+    },
+    {
+      "name": "Specter Desktop",
+      "windows": [
+        "%USERPROFILE%\\.specter\\"
+      ],
+      "linux": [
+        "~/.specter/"
+      ],
+      "key_files": [
+        "wallets/ (wallet descriptors/metadata, xpubs, labels)",
+        "devices/ (device xpubs)",
+        "config.json",
+        "nodes/"
+      ],
+      "source": "https://docs.specter.solutions/desktop/faq/",
+      "comment": "Default ~/.specter (SPECTER_DATA_FOLDER env or --specter-data-folder override) per src/cryptoadvance/specter/config.py; wallets/ and devices/ folders from src/cryptoadvance/specter/user.py (non-admin users get a suffix). Watch-only coordinator: keys are on hardware wallets."
+    },
+    {
+      "name": "BitBoxApp (BitBox02)",
+      "windows": [
+        "%APPDATA%\\bitbox\\"
+      ],
+      "linux": [
+        "~/.config/bitbox/",
+        "$XDG_CONFIG_HOME/bitbox/"
+      ],
+      "key_files": [
+        "(no private keys: hardware wallet; folder holds app config, pairing data and account/xpub cache)"
+      ],
+      "source": "https://github.com/BitBoxSwiss/bitbox-wallet-app/blob/master/util/config/appdir.go"
+    },
+    {
+      "name": "Trezor Suite (desktop)",
+      "windows": [
+        "%APPDATA%\\@trezor\\suite-desktop\\"
+      ],
+      "linux": [
+        "~/.config/@trezor/suite-desktop/"
+      ],
+      "key_files": [
+        "(no private keys: hardware wallet; Electron userData holds remembered wallets/xpubs, labels, settings)"
+      ],
+      "source": "https://github.com/trezor/trezor-suite/blob/develop/suite-app/desktop-app-main/src/libs/user-data.ts",
+      "comment": "Source comment: codesigned builds use userData dir '@trezor/suite-desktop' under Electron appData (Windows %APPDATA%, Linux ~/.config)."
+    },
+    {
+      "name": "Ledger Live / Ledger Wallet (desktop)",
+      "windows": [
+        "%APPDATA%\\Ledger Live\\",
+        "%APPDATA%\\Ledger Wallet\\"
+      ],
+      "linux": [
+        "~/.config/Ledger Live/",
+        "~/.config/Ledger Wallet/"
+      ],
+      "key_files": [
+        "app.json (accounts, xpubs, operations; optionally password-encrypted)"
+      ],
+      "source": "https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-desktop/src/main/index.ts",
+      "comment": "App was renamed 'Ledger Wallet' (productName in package.json) but setUserDataPath() keeps the legacy 'Ledger Live' userData folder; LEDGER_CONFIG_DIRECTORY env overrides. app.json namespace file from src/main/db/index.ts. No private keys (hardware wallet)."
+    },
+    {
+      "name": "Daedalus (Cardano full-node wallet)",
+      "windows": [
+        "%APPDATA%\\Daedalus Mainnet\\"
+      ],
+      "linux": [
+        "~/.local/share/Daedalus/mainnet/"
+      ],
+      "key_files": [
+        "Secrets-1.0\\ (Windows) / Secrets/ (Linux) - key material",
+        "Wallet-1.0\\ (Windows)",
+        "chain/ (blockchain DB)",
+        "Logs/"
+      ],
+      "source": "https://github.com/input-output-hk/daedalus/blob/master/installers/common/WindowsInstaller.hs",
+      "comment": "Windows: $APPDATA\\$InstallDir where InstallDir is the per-network install directory name (e.g. 'Daedalus Mainnet'; other instances 'Daedalus Flight', testnets). Linux: $XDG_DATA_HOME/Daedalus/<profile> per https://github.com/input-output-hk/daedalus/blob/master/packaging/linux/pilot-launchers.nix . 'chain/' subfolder name not from official source (forum reports)."
+    },
+    {
+      "name": "Zecwallet Lite",
+      "windows": [
+        "%APPDATA%\\Zcash\\"
+      ],
+      "linux": [
+        "~/.zcash/"
+      ],
+      "key_files": [
+        "zecwallet-light-wallet.dat",
+        "zecwallet-light-wallet.debug.log"
+      ],
+      "source": "https://github.com/adityapk00/zecwallet-light-cli/blob/master/lib/src/lightclient/lightclient_config.rs",
+      "comment": "Windows uses dirs::data_dir() (Roaming AppData) + Zcash; testnet uses testnet3/ subfolder. Shares the folder name with zcashd."
+    },
+    {
+      "name": "MultiBit HD",
+      "windows": [
+        "%APPDATA%\\MultiBitHD\\"
+      ],
+      "linux": [
+        "~/.MultiBitHD/"
+      ],
+      "key_files": [
+        "mbhd-<id>/mbhd.wallet.aes (encrypted wallet with private keys)",
+        "mbhd-<id>/rolling-backup/mbhd-YYYYMMDDHHMMSS.wallet.aes",
+        "mbhd.yaml",
+        "mbhd.spvchain",
+        "mbhd.checkpoints"
+      ],
+      "source": "https://github.com/Multibit-Legacy/multibit-hd/blob/develop/mbhd-swing/src/main/resources/assets/html/en/help/hd0.4/files.html",
+      "comment": "Discontinued (2017) but may still be found on older machines."
+    },
+    {
+      "name": "OpenEthereum / Parity Ethereum",
+      "windows": [
+        "%APPDATA%\\Parity\\Ethereum\\ (legacy Parity)",
+        "%APPDATA%\\OpenEthereum\\"
+      ],
+      "linux": [
+        "~/.local/share/io.parity.ethereum/ (legacy Parity)",
+        "~/.local/share/openethereum/"
+      ],
+      "key_files": [
+        "keys/<chain>/ (JSON keystore files, e.g. keys/ethereum/)"
+      ],
+      "source": "https://github.com/openethereum/openethereum/blob/main/crates/util/dir/src/lib.rs",
+      "comment": "Keys path = <base>/keys/<data_dir> per keys_path(); older versions used <base>/keys directly (legacy_keys_path). Discontinued client."
+    },
+    {
+      "name": "phoenixd (Phoenix server, Lightning)",
+      "windows": [
+        "%USERPROFILE%\\.phoenix\\ (JVM build)"
+      ],
+      "linux": [
+        "~/.phoenix/"
+      ],
+      "key_files": [
+        "seed.dat (wallet seed)",
+        "phoenix.conf (contains API passwords)"
+      ],
+      "source": "https://github.com/ACINQ/phoenixd/blob/master/src/nativeMain/kotlin/fr/acinq/phoenixd/Actuals.kt",
+      "comment": "Default datadir = $HOME/.phoenix unless PHOENIX_DATADIR is set (src/jvmMain/.../Actuals.kt uses user.home). seed.dat and phoenix.conf from src/commonMain/kotlin/fr/acinq/phoenixd/Phoenixd.kt."
+    },
+    {
+      "name": "Frame (desktop Ethereum wallet)",
+      "windows": [
+        "%APPDATA%\\Frame\\"
+      ],
+      "linux": [
+        "~/.config/Frame/"
+      ],
+      "key_files": [
+        "signers/<id>.json (encrypted hot-signer seed/keyring)",
+        "config.json (persisted store)"
+      ],
+      "source": "https://github.com/floating/frame/blob/master/main/signers/hot/HotSigner/index.js",
+      "comment": "Uses Electron userData; productName 'Frame' in package.json (https://github.com/floating/frame/blob/master/package.json), so folder casing follows Electron's productName rule. config.json name not individually verified (store persisted via main/store/persist using userData)."
+    },
+    {
+      "name": "Blockstream Green / Blockstream app (desktop, green_qt)",
+      "windows": [
+        "%LOCALAPPDATA%\\Blockstream\\Green\\"
+      ],
+      "linux": [
+        "~/.local/share/Blockstream/Green/"
+      ],
+      "key_files": [
+        "wallets2/<id> (wallet login / PIN data)",
+        "wallets/ (older format)",
+        "gdk/ (GDK cache)",
+        "app/settings.ini",
+        "app/jade.ini"
+      ],
+      "source": "https://github.com/Blockstream/green_qt/blob/master/app/src/main.cpp",
+      "comment": "g_data_location = QStandardPaths::AppLocalDataLocation with organization 'Blockstream', application 'Green' (set before the app is renamed). Folder layout from GetDataDir/GetDataFile calls in src/models/walletmanager.cpp, src/models/wallet.cpp, src/ga.cpp, src/green_settings.cpp. Exact base path derives from Qt's AppLocalDataLocation rules."
+    },
+    {
+      "name": "Solana CLI (solana-keygen)",
+      "windows": [
+        "%USERPROFILE%\\.config\\solana\\"
+      ],
+      "linux": [
+        "~/.config/solana/"
+      ],
+      "key_files": [
+        "id.json (default keypair, JSON byte array of the private key)",
+        "cli/config.yml"
+      ],
+      "source": "https://github.com/anza-xyz/agave/blob/master/cli-config/src/config.rs",
+      "comment": "Default keypair path = home_dir/.config/solana/id.json. Users often create additional keypair .json files anywhere via --outfile (https://docs.anza.xyz/cli/wallets/file-system)."
+    },
+    {
+      "name": "Sui CLI",
+      "windows": [
+        "%USERPROFILE%\\.sui\\sui_config\\"
+      ],
+      "linux": [
+        "~/.sui/sui_config/"
+      ],
+      "key_files": [
+        "sui.keystore (private keys)",
+        "client.yaml"
+      ],
+      "source": "https://github.com/MystenLabs/sui/blob/main/crates/sui-config/src/lib.rs",
+      "comment": "Keystore location also stated at https://docs.sui.io/references/cli/keytool . SUI_CONFIG_DIR env var overrides."
+    },
+    {
+      "name": "Aptos CLI",
+      "windows": [
+        "<workspace>\\.aptos\\config.yaml",
+        "%USERPROFILE%\\.aptos\\ (global config mode)"
+      ],
+      "linux": [
+        "<workspace>/.aptos/config.yaml",
+        "~/.aptos/ (global config mode)"
+      ],
+      "key_files": [
+        "config.yaml (profiles incl. private_key)",
+        "global_config.yaml"
+      ],
+      "source": "https://aptos.dev/build/cli/setup-cli",
+      "comment": "Default is per-workspace .aptos/config.yaml in the directory where 'aptos init' was run, so search the whole disk for .aptos folders. global_config.yaml from crates/aptos/src/config/mod.rs."
+    },
+    {
+      "name": "NEAR CLI (near-cli-rs)",
+      "windows": [],
+      "linux": [
+        "~/.near-credentials/"
+      ],
+      "key_files": [
+        "<network>/<account>.json",
+        "<network>/<account>/<ed25519_pubkey>.json",
+        "implicit/<account>.json"
+      ],
+      "source": "https://github.com/near/near-cli-rs/blob/main/docs/GUIDE.en.md",
+      "comment": "Guide examples show <home>/.near-credentials/<network>/...; keys may instead be stored in the OS keychain (legacy-keychain/keychain option). Windows location not stated in the guide (likely <home>\\.near-credentials, not verified)."
+    }
+  ],
+  "notes": "VERIFICATION METHOD (checked 2026-11-28/29):\n- chrome_extensions: every ID was fetched live at https://chromewebstore.google.com/detail/<id>; the name is the store page <title> minus \" - Chrome Web Store\". 950 candidate IDs were collected from infostealer IOC lists (Gen Digital IOC repo: GloveStealer, TorgGrabber, AuraStealer; eSentire Koi; Elastic YARA rules; mthcht lists; Stealerium/Skuld/Ferrox wallet tables), wallet SDK/adapters (RainbowKit, cosmos-kit, Aptos wallet adapter, web3-onboard, ant-design-web3, Rango, Solana wallet-adapter) and official wallet sites. 481 returned a blank \"empty-title\" page (removed/unlisted) and were dropped. Password managers, 2FA apps, portfolio trackers, scam-protection and other non-wallet tools were removed by hand. A few borderline items were kept because they hold keys or connect to custody: Frame Companion, Radix Wallet Connector, A wallet connector by Status, Copper Connect, Anchorage Digital, Universal Profiles (LUKSO), Cyqur (secret/seed storage), Skey Keeper, Hive Keychain, SteemKeychain. Being listed on the store does not mean a wallet is legitimate. Some entries with generic names (e.g. \"Crypto wallet – Bitcoin & USDT\", \"Ex Wallet\") may be low-quality or scam wallets, but they are still crypto wallets.\n- Renamed wallets are listed under their current store names: Argent X = \"Ready X: Starknet wallet\"; XDEFI = \"Ctrl Wallet\"; Sui Wallet (opcgpfmipidbgpenhmajoajpbobppdil) = \"Slush — A Sui wallet\"; Yoroi = \"SecondFi (Yoroi)\"; Kaikas = \"Kaia Wallet\"; Terra Station = \"Station Wallet\"; MyTonWallet (fldfpgipfncgndfolcbkdeeknbbbnhcc) = \"My Wallet • Crypto & Web3\" (mytonwallet.io links to this ID); Tally Ho = \"Taho\"; Hiro = \"Leather\"; ArConnect = \"Wander\"; GeroWallet ID = \"Gero Dashboard\"; Maiar/Elrond = \"MultiversX Wallet\"; BitKeep = Bitget Wallet. namiwallet.io now links to Lace. leo.app now links to \"Shield - Confidential Wallet\" (hhddpjpacfjaakjioinajgmhlbhfchao); the \"Leo Wallet\" ID nebnhfamliijlghikdgcigoebonmoibm is still listed.\n- Binance: the current store item is \"Binance Wallet\" (cadiboklkpojfamcoggejbbdjcoiljjk). The old Binance Chain Wallet ID fhbohimaelbohpjbbldcngcnapndodjp is no longer on the store.\n- edge_extensions: every ID was fetched live at https://microsoftedge.microsoft.com/addons/detail/<id>. Only Edge-store IDs found among the candidates are listed; I did not enumerate the whole Edge store. Edge (and Brave/Opera/Vivaldi) can also install from the Chrome Web Store, so the Chrome IDs apply to Edge/Brave profiles as well (for example ...\\Microsoft\\Edge\\User Data\\<Profile>\\Extensions\\<chrome-id>).\n- firefox_addons: the GUIDs come from the AMO API (https://addons.mozilla.org/api/v5/addons/addon/<slug>/). Only add-ons whose AMO author or homepage matches the real vendor are listed. AMO has many fake wallet clones, and these were rejected: slugs 'exodus' (author X4V13R), 'leather' (Ambree.Mree), 'lace' (dek; the real Lace is lace-wallet / lace-wallet-ext@lace.io), 'hiro-wallet' (actually \"Word Counter\"), 'sender', 'wander' (sanjay-minz; the real one is wanderwallet), 'blade', 'nightly' (Ken Saunders; the real Nightly is nightly-app), 'tally-ho' (brainfoam), \"Newtrast Web\", \"Uni Beta Web\", \"Terra Station Lite\". I found no official AMO listing for Coinbase Wallet, OKX, Rabby, Backpack, TronLink, Temple, Leap (the old leap_wallet slug is gone), Xverse, UniSat, Eternl, Typhon, Petra, Martian, Sui/Slush, Cosmostation, OpenMask, Ctrl/XDEFI, Leather, Trust Wallet, Bitget, Exodus Web3 or Taho.\n\nCHROME IDS SEEN IN WALLET SDKs / STEALER LISTS WHOSE STORE PAGE IS NOW UNAVAILABLE (not verified live, so not in chrome_extensions; still worth searching for on seized disks because they may be installed from before delisting): Leap Cosmos Wallet fcfcfllfndlomdhbehjjcoimbgofdncg (many dApp repos link it, and a search snippet shows it as listed in early 2026, but the store page was blank on 2026-11-28); Sender Wallet epapihdplajcdnnkdeiahlgigofloibg; Suiet khpkpbbcccdmmclmpigdgddabeilkdpd; Liquality Wallet kpfopkelmapcoipemfendmdcghnegimn; Flint Wallet hnhobjmcibchnmglfbldbfabcgaknlkj; Bitski feejiigddaafeojfddjjlmfkabimkell; Ethos Sui Wallet mcbigmjiafegjnnogedioegffbooigli (its Edge ID kcgelamicebnalepkbppmoeiaaaljcee is live); Binance Chain Wallet fhbohimaelbohpjbbldcngcnapndodjp; Slope pocmplpaccanhmnllbbkpgfliimjljgo; Sollet fhmfendgdocmcbmfikdcogofphimnkno; Jaxx Liberty cjelfplplebdjjenllpjcblmjkfcffne; Blade abogmiocnneedmmepnohnhlijcjpcifd. The names for the last five come from stealer target lists, not from a live store page.\nNOT FOUND / NOT VERIFIED (extensions): Kukai, Venly, Zengo, Tonhub, HTX wallet, imToken, Klip, a Ledger browser extension, Trezor extension, MyNearWallet (web wallet), BlueWallet (no extension). I found no live official Chrome listing for these.\n\nDESKTOP WALLETS NOT VERIFIED (left out of desktop_wallets on purpose):\n- Atomic Wallet: no official page gives the data path. Infostealer research commonly reports %APPDATA%\\atomic\\Local Storage\\leveldb\\ and ~/.config/atomic/ (UNVERIFIED).\n- Guarda desktop, Coinomi desktop: no official path documentation found. Coinomi is reported by third parties at %LOCALAPPDATA%\\Coinomi\\Coinomi\\wallets\\*.wallet (UNVERIFIED).\n- Exodus internal file names (seed.seco, passphrase.json, info.seco): not documented officially. Only the exodus.wallet folder and Backups\\Wallet are verified.\n- Jaxx Liberty, MyCrypto desktop, Binance desktop app, Cake Wallet desktop, Komodo Wallet (AtomicDEX), Edge wallet, Bither, Zap desktop, Phoenix (mobile only; the server version phoenixd is included), Keystone (hardware, no desktop data), Trust Wallet desktop (none exists), Yoroi desktop (none, extension only): I found no official source in the time available, or the product has no desktop app.\n- Daedalus: the IOHK Zendesk articles need a login, so the paths come from Daedalus source code (installer and Linux launcher). The 'chain/' subfolder name comes only from forum reports.\n- Electron apps (Trezor Suite, Ledger Live, Frame) keep data in Electron userData (%APPDATA%\\<name>, ~/.config/<name>). Folder names were taken from each app's source code.\n- Bitcoin-fork Core wallets other than Bitcoin/Qtum use %APPDATA% (Roaming) per their GetDefaultDataDir(). Bitcoin Core v28+ moved fresh installs to %LOCALAPPDATA%, so check both locations for every Core-style wallet.\n\nGENERAL FORENSIC TIPS: Chromium extension data is in <Browser User Data>\\<Profile>\\Local Extension Settings\\<id>\\ (LevelDB vault) and IndexedDB\\chrome-extension_<id>_0.indexeddb.leveldb. Firefox extension storage is in <profile>\\storage\\default\\moz-extension+++<internal-UUID>\\ . The UUID is per-install, so map it to the add-on GUID through prefs.js (extensions.webextensions.uuids). Many CLIs and portable wallets let users choose any path, so also search the disk by file name (wallet.dat, *.keys, id.json, sui.keystore, UTC--*, *.mv.db, mbhd.wallet.aes, hsm_secret, seed.dat, default_wallet)."
+}
