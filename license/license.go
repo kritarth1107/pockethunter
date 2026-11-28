@@ -5,7 +5,9 @@
 // key (set with -ldflags "-X .../license.PublicKey=<base64>"); builds
 // without a key do not enforce licensing (development / community builds).
 //
-// The collector requires a valid, unexpired license bound to the serial
+// The collector requires a valid, unexpired license bound either to the
+// PocketHunter collector device (its built-in public key, proven by a
+// challenge the device signs) or, for older pen-drive kits, to the serial
 // number of the pen drive it runs from. The analyzer requires a valid
 // license to import new collections, but always opens existing ones so
 // that evidence stays accessible for court.
@@ -44,6 +46,26 @@ type License struct {
 	Expires  string   `json:"expires"` // YYYY-MM-DD (valid through this day)
 	Drives   []string `json:"drives"`  // pen drive volume serials, or "ANY"
 	Notes    string   `json:"notes,omitempty"`
+	// Devices are the public keys (hex, uncompressed P-256) of the
+	// collector devices this licence covers. A licence with devices is a
+	// device licence: collections must be sealed by one of these devices.
+	Devices []string `json:"devices,omitempty"`
+	// AllowDevKeys accepts prototype devices whose key is kept in software
+	// (not burned into the chip). Never set for field licences.
+	AllowDevKeys bool `json:"allow_dev_keys,omitempty"`
+}
+
+// DeviceLicense reports whether the licence is bound to collector devices.
+func (l License) DeviceLicense() bool { return len(l.Devices) > 0 }
+
+// AllowsDevice reports whether a device public key (hex) is covered.
+func (l License) AllowsDevice(pubHex string) bool {
+	for _, d := range l.Devices {
+		if strings.EqualFold(strings.TrimSpace(d), pubHex) {
+			return true
+		}
+	}
+	return false
 }
 
 // File is the on-disk license: terms plus signature.
@@ -187,7 +209,10 @@ type Status struct {
 	Expires  string `json:"expires,omitempty"`
 	DaysLeft int    `json:"days_left,omitempty"`
 	Drive    string `json:"drive,omitempty"`
+	Device   string `json:"device,omitempty"` // collector device ID (device licences)
 	Problem  string `json:"problem,omitempty"`
+	// Terms are the checked licence terms (nil when the file is unreadable).
+	Terms *License `json:"-"`
 }
 
 // Check loads and fully validates a license. driveSerial == "" skips the
@@ -204,6 +229,7 @@ func Check(path, driveSerial string, now time.Time) Status {
 		return st
 	}
 	l := f.License
+	st.Terms = &l
 	st.ID, st.Licensee, st.Agency, st.Expires, st.DaysLeft = l.ID, l.Licensee, l.Agency, l.Expires, l.DaysLeft(now)
 	if err := f.Verify(""); err != nil {
 		st.Problem = err.Error()
@@ -213,7 +239,7 @@ func Check(path, driveSerial string, now time.Time) Status {
 		st.Problem = err.Error()
 		return st
 	}
-	if driveSerial != "" && !l.AllowsDrive(driveSerial) {
+	if driveSerial != "" && !l.DeviceLicense() && !l.AllowsDrive(driveSerial) {
 		st.Problem = "license is not issued for this pen drive (serial " + driveSerial + ")"
 		return st
 	}

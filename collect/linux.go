@@ -13,7 +13,7 @@ import (
 // Layout tells whether root holds a Windows or a Linux system.
 func Layout(root string) string {
 	switch {
-	case exists(filepath.Join(root, "Windows", "System32")) || exists(filepath.Join(root, "Users")) && !exists(filepath.Join(root, "etc")):
+	case exists(ci(root, "Windows", "System32")) || exists(ci(root, "Users")) && !exists(filepath.Join(root, "etc")):
 		return "windows"
 	case exists(filepath.Join(root, "etc", "os-release")) || exists(filepath.Join(root, "home")):
 		return "linux"

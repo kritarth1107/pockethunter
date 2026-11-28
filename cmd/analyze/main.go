@@ -122,6 +122,12 @@ func main() {
 			if _, err := os.Stat(filepath.Join(dst, "case.json")); err == nil {
 				continue
 			}
+			if license.Enforced() && lic.Terms != nil && lic.Terms.DeviceLicense() {
+				if _, ok, msg := analyze.CheckDeviceSeal(d, lic.Terms); !ok {
+					fmt.Printf("Not importing %s: %s\n", filepath.Base(d), msg)
+					continue
+				}
+			}
 			fmt.Printf("Importing %s from %s … ", filepath.Base(d), src)
 			n, err := copyTree(d, dst)
 			if err != nil {

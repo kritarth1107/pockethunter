@@ -58,6 +58,8 @@ type Config struct {
 	PenDrive    string          // volume serial of the pen drive (case.json)
 	Android     *ADB            // collect from this connected phone instead of a disk
 	License     *license.Status // licence check result (case.json)
+	Device      string          // collector device ID (case.json)
+	Notes       []string        // extra notes for case.json (e.g. from the boot system)
 	OnProgress  func(Progress)
 }
 
@@ -99,7 +101,8 @@ type Meta struct {
 	Hostname, CollectorVersion, OS, Arch string
 	System                               *SystemInfo
 	PenDriveSerial                       string
-	Live                                 bool // collected from the running system
+	Device                               string `json:",omitempty"` // collector device ID
+	Live                                 bool   // collected from the running system
 	License                              *license.Status
 	StartedUTC, FinishedUTC              string
 	LocalTimezone                        string
@@ -132,6 +135,7 @@ func New(cfg Config) (*Collector, error) {
 	c := &Collector{cfg: cfg, planned: map[string]bool{}, counts: map[string]int{}, skipped: map[string]int{}, started: time.Now(),
 		originSeen: map[string]bool{}}
 	c.prog.Steps = 4
+	c.liveNotes = append(c.liveNotes, cfg.Notes...)
 	c.layout = Layout(cfg.Root)
 	if cfg.Android != nil {
 		c.layout = "android"
@@ -205,7 +209,11 @@ func driveLabel(root string) string {
 }
 
 // Copy adds one file to the copy plan (size limits are applied here).
-func (c *Collector) Copy(src, category string) {
+func (c *Collector) Copy(src, category string) { c.copyLimit(src, category, c.cfg.MaxFile) }
+
+// copyLimit plans a file with its own size limit (registry hives and event
+// logs can be larger than ordinary files and are always wanted).
+func (c *Collector) copyLimit(src, category string, limit int64) {
 	if c.planned[src] || c.excluded(src) {
 		return
 	}
@@ -216,8 +224,8 @@ func (c *Collector) Copy(src, category string) {
 	c.tick(src)
 	isImage := targets.ImageExts[strings.ToLower(filepath.Ext(src))]
 	switch {
-	case fi.Size() > c.cfg.MaxFile:
-		c.record(category, src, "", fi, "", fmt.Sprintf("SKIPPED: larger than %d MB", c.cfg.MaxFile>>20))
+	case fi.Size() > limit:
+		c.record(category, src, "", fi, "", fmt.Sprintf("SKIPPED: larger than %d MB", limit>>20))
 		c.skipped["too large"]++
 		return
 	case isImage && c.planImg+fi.Size() > c.cfg.MaxImages:
@@ -423,6 +431,9 @@ func (c *Collector) runWindows() {
 	c.systemFiles()
 	users := c.users()
 	c.logf("user profiles: %s", strings.Join(baseNames(users), ", "))
+	if !c.cfg.Live && !c.cfg.NoDeep {
+		c.offlineWindows(users)
+	}
 	for _, u := range users {
 		c.walletApps(u)
 		c.browsers(u)
@@ -534,11 +545,15 @@ func (c *Collector) Finish() (*Meta, error) {
 	host, _ := os.Hostname()
 	tz, off := time.Now().Zone()
 	m := &Meta{
-		Hostname: host, CollectorVersion: Version, PenDriveSerial: c.cfg.PenDrive, License: c.cfg.License, Live: c.cfg.Live, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
+		Hostname: host, CollectorVersion: Version, PenDriveSerial: c.cfg.PenDrive, Device: c.cfg.Device, License: c.cfg.License, Live: c.cfg.Live, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
 		StartedUTC: c.started.UTC().Format(time.RFC3339), FinishedUTC: time.Now().UTC().Format(time.RFC3339),
 		LocalTimezone: fmt.Sprintf("%s (UTC%+.1f)", tz, float64(off)/3600), TZOffsetSeconds: off, Elevated: isElevated(),
 		Root: c.cfg.Root, Layout: c.layout, ExtraDrives: c.cfg.ExtraDrives, FilesCopied: c.fileCount(), BytesCopied: c.total,
 		Counts: c.counts, Skipped: c.skipped, LockedFiles: c.Locked(), Notes: c.liveNotes,
+	}
+	if sy := c.cfg.System; sy != nil && sy.PCTZOffsetSeconds != nil && !c.cfg.Live {
+		m.TZOffsetSeconds = *sy.PCTZOffsetSeconds
+		m.LocalTimezone = sy.TimeZone
 	}
 	b, _ := json.MarshalIndent(m, "", "  ")
 	writeSynced(filepath.Join(c.cfg.OutDir, "case.json"), b, 0o644)
@@ -558,6 +573,9 @@ func (c *Collector) Finish() (*Meta, error) {
 	}
 	return m, nil
 }
+
+// SyncDrive flushes files written to the collection's drive.
+func SyncDrive(dir string) { syncDrive(dir) }
 
 // ProgramDir is the folder the collector runs from (the pen drive). The
 // Linux launcher passes it in PH_HOME because the program may run from memory.

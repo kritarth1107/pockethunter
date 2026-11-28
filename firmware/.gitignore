@@ -1,0 +1,14 @@
+# ESP-IDF build outputs
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+# host tests
+test/ph_tests
+test/*.o
+# provisioning secrets must never be committed
+tools/secrets/
+*.pem
+*.key
+__pycache__/

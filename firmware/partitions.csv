@@ -1,0 +1,8 @@
+# PocketHunter partition table (16 MB flash on the FireBeetle 2 ESP32-P4).
+# Two OTA slots are reserved now because the table cannot be changed once flash encryption is on.
+# Name,    Type, SubType,  Offset, Size,     Flags
+nvs,       data, nvs,      ,       0x6000,
+otadata,   data, ota,      ,       0x2000,
+nvs_keys,  data, nvs_keys, ,       0x1000,   encrypted
+ota_0,     app,  ota_0,    ,       0x300000,
+ota_1,     app,  ota_1,    ,       0x300000,

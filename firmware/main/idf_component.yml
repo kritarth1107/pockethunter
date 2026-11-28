@@ -1,0 +1,6 @@
+## IDF Component Manager manifest
+dependencies:
+  idf: ">=5.5.0"
+  # Plain TinyUSB (no esp_tinyusb wrapper): we supply tusb_config.h, the descriptors and
+  # all MSC/CDC callbacks ourselves (protected-range write guard, custom sense handling).
+  espressif/tinyusb: "~0.21.0"

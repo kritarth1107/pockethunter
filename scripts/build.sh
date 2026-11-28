@@ -1,6 +1,8 @@
 #!/bin/sh
 # Build every PocketHunter deliverable into build/ (no C compiler needed).
 #   VERSION=0.4.0-beta.1 scripts/build.sh
+#   BOOT_FETCH=/tmp/fetch VERSION=... scripts/build.sh   (also the device / boot-stick images;
+#                                                          run boot/fetch-ubuntu.sh /tmp/fetch first)
 set -e
 cd "$(dirname "$0")/.."
 VERSION="${VERSION:-dev}"
@@ -19,7 +21,7 @@ if [ "${ENFORCE_LICENSE:-0}" = 1 ]; then
   LD="$LD -X github.com/kritarth1107/pockethunter/license.PublicKey=$(tr -d '\n' < license/public.key)"
   echo "licence enforcement: ON"
 fi
-build() { GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "$LD" -o "$3" "./cmd/$4"; echo "built $3"; }
+build() { CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "$LD" -o "$3" "./cmd/$4"; echo "built $3"; }
 
 # Pen drive: collectors for Windows and Linux
 build windows amd64 "$PD/Collect.exe"              collect
@@ -41,5 +43,23 @@ cd "$B"
 zip -qr "PocketHunter-PenDrive-$VERSION.zip" "PocketHunter-PenDrive-$VERSION"
 zip -qr "PocketHunter-Analyzer-Windows-$VERSION.zip" "PocketHunter-Analyzer-Windows-$VERSION"
 tar -czf "PocketHunter-Analyzer-Linux-$VERSION.tar.gz" "PocketHunter-Analyzer-Linux-$VERSION"
-sha256sum ./*.zip ./*.tar.gz | sed 's# \./# #' > SHA256SUMS.txt
+cd ..
+
+# Device system partition and boot stick (needs the verified Ubuntu boot
+# chain from boot/fetch-ubuntu.sh in BOOT_FETCH).
+if [ -n "${BOOT_FETCH:-}" ]; then
+  DS=$B/device-stick
+  mkdir -p "$DS"
+  build linux amd64 "$B/phboot" phboot
+  cp "$PD/Collect.exe" "$DS/START-HERE.exe"
+  cp "$PD/Collect-32bit.exe" "$DS/START-HERE-32bit.exe"
+  cp "$PD/collect-linux" "$PD/collect-linux-arm64" "$PD/collect-linux.sh" "$PD/collect-android.sh" "$PD/Collect-Android.cmd" "$DS/"
+  cp packaging/Device-README.txt "$DS/README.txt"
+  go run ./cmd/phimage -fetch "$BOOT_FETCH" -init "$B/phboot" -stick "$DS" -size 1024 \
+    -fs "$B/PocketHunter-Device-System-$VERSION.img" -disk "$B/PocketHunter-BootStick-$VERSION.img" -disk-size 1536
+  cp "$BOOT_FETCH/versions.txt" "$B/PocketHunter-Boot-Components-$VERSION.txt"
+  gzip -9 -f "$B/PocketHunter-Device-System-$VERSION.img" "$B/PocketHunter-BootStick-$VERSION.img"
+fi
+cd "$B"
+sha256sum ./*.zip ./*.tar.gz ./*.img.gz ./*.txt 2>/dev/null | grep -v SHA256SUMS | sed 's# \./# #' > SHA256SUMS.txt
 cat SHA256SUMS.txt

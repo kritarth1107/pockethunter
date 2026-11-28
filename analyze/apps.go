@@ -525,7 +525,7 @@ func (a *Analyzer) liveExtras(read func(string) []byte, files map[string]ManRow)
 		for _, line := range strings.Split(string(read(n)), "\n") {
 			f := strings.Fields(line)
 			if len(f) >= 2 && reIPv4.MatchString(f[0]) && (strings.Contains(line, "dynamic") || strings.Contains(line, "lladdr")) {
-				a.add(TRemote, "Device on local network", f[0], "at collection", strings.Join(f[1:], " "), "", "live/"+n)
+				a.add(TRemote, "Device on local network", f[0], "at collection", strings.Join(f[1:], " "), "", a.liveSrc(n))
 			}
 		}
 	}
@@ -554,13 +554,13 @@ func (a *Analyzer) liveExtras(read func(string) []byte, files map[string]ManRow)
 		if i := strings.Index(ev.text, "Source Network Address:"); i >= 0 {
 			addr := strings.Fields(ev.text[i+len("Source Network Address:"):])
 			if len(addr) > 0 && addr[0] != "LOCAL" {
-				a.add(TRemote, "Remote desktop session (incoming)", addr[0], ev.date, shorten(ev.desc, 150), "", "live/evt_rdp.txt")
+				a.add(TRemote, "Remote desktop session (incoming)", addr[0], ev.date, shorten(ev.desc, 150), "", a.liveSrc("evt_rdp.txt"))
 			}
 		}
 	}
 	for _, ev := range events(read("evt_powershell.txt")) {
 		if kw := logKW(ev.text); kw != "" {
-			a.add(TExec, "PowerShell script run", shorten(ev.desc, 300), ev.date, "", "", kw, "live/evt_powershell.txt")
+			a.add(TExec, "PowerShell script run", shorten(ev.desc, 300), ev.date, "", "", kw, a.liveSrc("evt_powershell.txt"))
 		}
 	}
 	for _, ev := range events(read("evt_bits_downloads.txt")) {
@@ -659,7 +659,8 @@ func (a *Analyzer) logonEvents(b []byte) {
 				src = strings.TrimSpace(strings.TrimPrefix(l, "Source Network Address:"))
 			}
 		}
-		if strings.HasSuffix(acct, "$") || acct == "SYSTEM" || acct == "LOCAL SERVICE" || acct == "NETWORK SERVICE" {
+		if strings.HasSuffix(acct, "$") || acct == "SYSTEM" || acct == "LOCAL SERVICE" || acct == "NETWORK SERVICE" ||
+			strings.HasPrefix(acct, "UMFD-") || strings.HasPrefix(acct, "DWM-") || acct == "ANONYMOUS LOGON" {
 			continue
 		}
 		kind := map[string]string{"4624": "logon", "4625": "FAILED logon", "4648": "logon with other credentials", "4720": "user account CREATED", "4732": "user ADDED to a group"}[id]
@@ -680,7 +681,7 @@ func (a *Analyzer) logonEvents(b []byte) {
 		if p[3] != "" && p[3] != "-" {
 			detail += "; from " + p[3]
 		}
-		a.add(TAccounts, "Windows "+p[0], "Security log", "", p[1], detail+"; "+gr.last+" … "+gr.first, "live/evt_logons.txt")
+		a.add(TAccounts, "Windows "+p[0], "Security log", "", p[1], detail+"; "+gr.last+" … "+gr.first, a.liveSrc("evt_logons.txt"))
 	}
 }
 

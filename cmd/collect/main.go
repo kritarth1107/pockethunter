@@ -6,6 +6,8 @@ package main
 
 import (
 	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
 	"flag"
 	"fmt"
 	"os"
@@ -15,6 +17,7 @@ import (
 	"time"
 
 	"github.com/kritarth1107/pockethunter/collect"
+	"github.com/kritarth1107/pockethunter/device"
 	"github.com/kritarth1107/pockethunter/license"
 )
 
@@ -52,22 +55,43 @@ func main() {
 	if live {
 		*root = systemRoot()
 	}
+	// The PocketHunter device: control port (screen, signing) and its
+	// evidence drive. Without one, the pen drive itself holds the cases.
+	dev, devErr := device.Find()
+	media := "pen drive"
+	if dev != nil {
+		media = "device"
+		defer dev.Close()
+		dev.Show(-1, "Starting collector")
+	}
 	if *out == "" {
 		*out = filepath.Join(collect.ProgramDir(), "Cases")
+		if ev := device.EvidenceDrive(); ev != "" {
+			*out = filepath.Join(ev, "Cases")
+		}
 	}
 
 	fmt.Println(paint("1;37;44", " POCKET HUNTER — evidence collector "+collect.Version+" "))
-	fmt.Println(paint("1;31", " DO NOT REMOVE THE PEN DRIVE until you see  COLLECTION COMPLETE "))
+	fmt.Println(paint("1;31", " DO NOT REMOVE THE "+strings.ToUpper(media)+" until you see  COLLECTION COMPLETE "))
 	fmt.Println()
 	setTitle("Pocket Hunter — collecting — DO NOT REMOVE")
 
 	penDrive := collect.DriveSerial(collect.ProgramDir())
 	lic := license.Check(license.Find(collect.ProgramDir()), penDrive, time.Now())
+	dev = device.CheckLicense(&lic, dev, devErr)
+	if dev == nil {
+		media = "pen drive"
+	}
 	if license.Enforced() {
 		if !lic.OK {
 			fmt.Println(paint("1;31", " LICENCE PROBLEM: "+lic.Problem))
-			fmt.Println("  Pen drive serial: " + orDash(penDrive))
-			fmt.Println("  Nothing was collected. Contact your PocketHunter supplier with the serial above.")
+			if dev != nil {
+				fmt.Println("  Device ID: " + dev.ID)
+				dev.Show(-1, "LICENCE PROBLEM - see PC screen")
+			} else {
+				fmt.Println("  Pen drive serial: " + orDash(penDrive))
+			}
+			fmt.Println("  Nothing was collected. Contact your PocketHunter supplier with the ID above.")
 			setTitle("Pocket Hunter — licence problem")
 			pause(in, *batch)
 			os.Exit(3)
@@ -114,8 +138,15 @@ func main() {
 		}
 	}
 	lastStep := 0
+	var lastShow time.Time
+	devID := ""
+	if dev != nil {
+		devID = dev.ID
+		fmt.Printf("  Device   : %s (firmware %s)\n\n", dev.ID, dev.FW)
+	}
 	c, err := collect.New(collect.Config{
-		Root: *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep, PenDrive: penDrive, License: &lic, Android: phone,
+		Device: devID,
+		Root:   *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep, PenDrive: penDrive, License: &lic, Android: phone,
 		MaxFile: *maxMB << 20, MaxImages: *imgMB << 20, NoDriveWalk: *noWalk,
 		OnProgress: func(p collect.Progress) {
 			if p.Step != lastStep {
@@ -126,10 +157,17 @@ func main() {
 				fmt.Println(paint("1;36", fmt.Sprintf("Step %d of %d: %s", p.Step, p.Steps, p.Phase)))
 			}
 			render(p)
+			if dev != nil && time.Since(lastShow) > 400*time.Millisecond {
+				lastShow = time.Now()
+				showProgress(dev, p)
+			}
 		},
 	})
 	if err != nil {
-		fmt.Println(paint("1;31", "Cannot write to the pen drive: "+err.Error()))
+		fmt.Println(paint("1;31", "Cannot write to the "+media+": "+err.Error()))
+		if dev != nil {
+			dev.Show(-1, "ERROR: cannot write evidence")
+		}
 		pause(in, *batch)
 		os.Exit(1)
 	}
@@ -151,13 +189,33 @@ func main() {
 		}
 	}
 	meta, _ := c.Finish()
+	signed := ""
+	if dev != nil {
+		dev.Show(-1, "Signing the collection")
+		if b, err := os.ReadFile(filepath.Join(caseDir, "SEAL.sha256")); err == nil {
+			sum := sha256.Sum256(b)
+			rec, err := dev.Seal(hex.EncodeToString(sum[:]), sys.Tag())
+			if err == nil {
+				err = rec.Save(filepath.Join(caseDir, device.SealFile))
+			}
+			if err != nil {
+				signed = paint("1;31", "NOT SIGNED by the device: "+err.Error())
+			} else {
+				signed = fmt.Sprintf("signed by device %s (its collection no. %d)", rec.DeviceID, rec.Counter)
+			}
+			collect.SyncDrive(caseDir)
+		}
+	}
 	fmt.Println()
 	fmt.Println()
 	setTitle("Pocket Hunter — COMPLETE — safe to remove")
 	bar := strings.Repeat("=", 66)
 	fmt.Println(paint("1;32", bar))
-	fmt.Println(paint("1;32", "  COLLECTION COMPLETE — you can now remove the pen drive"))
+	fmt.Println(paint("1;32", "  COLLECTION COMPLETE — you can now remove the "+media))
 	fmt.Println(paint("1;32", bar))
+	if dev != nil {
+		dev.Done("Remove device")
+	}
 	if meta != nil {
 		fmt.Printf("  Files copied : %d (%.1f MB) in %s\n", meta.FilesCopied, float64(meta.BytesCopied)/(1<<20), time.Since(start).Round(time.Second))
 		if len(meta.LockedFiles) > 0 {
@@ -165,7 +223,10 @@ func main() {
 		}
 	}
 	fmt.Println("  Saved as     : " + filepath.Base(caseDir))
-	fmt.Println("  Next         : plug the pen drive into the officer's PC and open Pocket Hunter Analyzer.")
+	if signed != "" {
+		fmt.Println("  Signature    : " + signed)
+	}
+	fmt.Println("  Next         : plug the " + media + " into the officer's PC and open Pocket Hunter Analyzer.")
 	pause(in, *batch)
 }
 
@@ -216,6 +277,24 @@ func connectPhone(in *bufio.Reader, batch bool, want string) *collect.ADB {
 		}
 		fmt.Printf("\r  waiting… %s   ", waiting)
 		time.Sleep(2 * time.Second)
+	}
+}
+
+// showProgress mirrors the progress on the device's small screen.
+func showProgress(dev *device.Device, p collect.Progress) {
+	switch p.Step {
+	case 3:
+		pct := 0
+		if p.BytesTotal > 0 {
+			pct = int(p.BytesDone * 100 / p.BytesTotal)
+		}
+		dev.Show(pct, fmt.Sprintf("Copying %d/%d files %s", p.FilesDone, p.FilesTotal, mb(p.BytesDone)))
+	case 2:
+		dev.Show(-1, fmt.Sprintf("Searching: %d files checked, %d to copy", p.Checked, p.FilesTotal))
+	case 4:
+		dev.Show(100, "Sealing - do not remove")
+	default:
+		dev.Show(-1, fmt.Sprintf("Step %d/%d %s", p.Step, p.Steps, p.Phase))
 	}
 }
 

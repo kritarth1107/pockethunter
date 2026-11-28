@@ -368,6 +368,7 @@ func (a *Analyzer) writePDF(path string, uniq []Unique, reportFiles []string) er
 		{"manifest.csv SHA-256", fileSum(filepath.Join(a.CaseDir, "manifest.csv"))},
 		{"case.json SHA-256", fileSum(filepath.Join(a.CaseDir, "case.json"))},
 		{"Collection seal", a.Integ.SealMsg},
+		{"Collector device signature", a.Integ.DeviceMsg},
 		{"Files verified", fmt.Sprintf("%d of %d match the hash recorded at collection", a.Integ.Checked-a.Integ.Failed, a.Integ.Checked)},
 		{"Analyzer version", collect.Version}, {"Report generated", generated.Format("2006-01-02 15:04:05 MST")},
 	}

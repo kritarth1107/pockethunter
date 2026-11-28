@@ -1,0 +1,189 @@
+# PocketHunter firmware configuration.
+# Pin defaults are for the DFRobot FireBeetle 2 ESP32-P4 (DFR1172), schematic V1.0 (2025-04-10).
+# See firmware/README.md "Board pin map" for the sources of every value.
+
+menu "PocketHunter"
+
+    menu "Security"
+
+        config PH_VENDOR_PUBKEY_B64
+            string "Vendor Ed25519 public key (base64, 32 bytes)"
+            default "tx/bkq1o9IfA74yUxuVu3xv04DB69PFuQAshla8ECec="
+            help
+                Public half of the PocketHunter licence (vendor) key. Used only to verify
+                UNLOCK tokens: Ed25519 signatures over "PH1|unlock|<DEVICEID>|<counter>".
+
+        config PH_FACTORY_MODE
+            bool "Factory mode: protected sectors (MBR + system partition) always writable"
+            default n
+            help
+                Only for the factory image that writes the system partition. Never ship a
+                device with this enabled: the MBR and partition 1 are then writable without an
+                UNLOCK token.
+
+        config PH_COUNTER_WIPE_GUARD
+            bool "Detect an erased counter on production devices (burns an eFuse marker)"
+            default y
+            help
+                On a device with an eFuse ECDSA key (keysrc=efuse) the firmware burns the
+                marker "PHC1" into eFuse BLOCK3 (USER_DATA) right after the counter is first
+                stored in NVS (only if BLOCK3 is still blank). If the counter later disappears
+                from NVS while the marker is present, NVS was erased: the device then refuses
+                to count or sign (INFO/SEAL/UNLOCK answer "ERR counter") instead of restarting
+                at 0, which would make old UNLOCK tokens valid again. Development boards
+                (keysrc=dev) never burn anything.
+
+    endmenu
+
+    menu "Disk layout"
+
+        config PH_SYS_SIZE_MB
+            int "System partition (partition 1, PH-SYSTEM) size in MiB"
+            default 4096
+            range 64 65536
+            help
+                The card is exposed as one disk: MBR, gap up to sector 2048, partition 1
+                (FAT32, this size), partition 2 (exFAT evidence, rest of the card).
+                Sectors [0, 2048 + size) are write-protected unless UNLOCK was accepted.
+                Default 4096 MiB -> 8388608 sectors, protected range 8390656 sectors.
+
+    endmenu
+
+    menu "USB identity"
+
+        config PH_USB_VID
+            hex "USB vendor ID"
+            default 0x1209
+            help
+                Default 0x1209/0x0001 is the pid.codes *test* VID/PID. Request a real PID
+                (pid.codes allocates them free of charge for open-source hardware) before
+                shipping. Hosts identify the device by its product string, not by VID/PID.
+
+        config PH_USB_PID
+            hex "USB product ID"
+            default 0x0001
+
+    endmenu
+
+    menu "Board: microSD (SDMMC)"
+
+        config PH_SD_SLOT
+            int "SDMMC host slot"
+            default 0
+            range 0 1
+            help
+                FireBeetle 2 ESP32-P4: the TF slot is on the slot-0 IO_MUX pins
+                (CLK 43, CMD 44, D0 39, D1 40, D2 41, D3 42). Slot 0 pins are fixed;
+                the pin options below are only used for slot 1 (GPIO matrix).
+
+        config PH_SD_PIN_CLK
+            int "CLK GPIO (slot 1 only)"
+            default 43
+        config PH_SD_PIN_CMD
+            int "CMD GPIO (slot 1 only)"
+            default 44
+        config PH_SD_PIN_D0
+            int "D0 GPIO (slot 1 only)"
+            default 39
+        config PH_SD_PIN_D1
+            int "D1 GPIO (slot 1 only)"
+            default 40
+        config PH_SD_PIN_D2
+            int "D2 GPIO (slot 1 only)"
+            default 41
+        config PH_SD_PIN_D3
+            int "D3 GPIO (slot 1 only)"
+            default 42
+
+        config PH_SD_PWR_GPIO
+            int "Card power switch GPIO (-1 = none)"
+            default 45
+            range -1 54
+            help
+                FireBeetle 2 ESP32-P4: GPIO45 (net SD1_PWRN) drives the gate of the
+                AO3401 P-MOSFET that switches ESP_3V3 to the card's VDD; 51k pull-down,
+                so the card is powered by default. Driving it low keeps the card on,
+                high cuts power (used to power-cycle a hung card).
+
+        config PH_SD_PWR_ACTIVE_LOW
+            bool "Card power switch is active low"
+            default y
+
+        config PH_SD_LDO_CHAN
+            int "On-chip LDO channel powering the SD IO bank (0 = none)"
+            default 4
+            range 0 4
+            help
+                FireBeetle 2 ESP32-P4: VDDPST_5 (IO bank of GPIO39..48) and the 51k
+                pull-ups of the SD lines are fed by ESP_LDO_VO4, so the driver must set
+                LDO_VO4 to 3.3 V through sd_pwr_ctrl.
+
+        config PH_SD_FREQ_KHZ
+            int "SD bus clock (kHz)"
+            default 40000
+            range 400 40000
+            help
+                40000 = SD High Speed (25 MB/s bus). UHS-I (SDR50/DDR50) would need
+                1.8 V signalling, which this board does not switch.
+
+    endmenu
+
+    menu "Board: OLED (SSD1306 128x64, I2C)"
+
+        config PH_OLED_ENABLE
+            bool "Use the OLED"
+            default y
+
+        config PH_OLED_SDA
+            int "I2C SDA GPIO"
+            default 7
+            depends on PH_OLED_ENABLE
+            help
+                FireBeetle 2 ESP32-P4 default I2C SDA (IO7, 2.2k pull-up on board,
+                shared with the CSI/DSI connectors' ESP_SDA).
+
+        config PH_OLED_SCL
+            int "I2C SCL GPIO"
+            default 8
+            depends on PH_OLED_ENABLE
+            help
+                FireBeetle 2 ESP32-P4 default I2C SCL (IO8, 2.2k pull-up on board).
+
+        config PH_OLED_ADDR
+            hex "I2C address"
+            default 0x3C
+            depends on PH_OLED_ENABLE
+
+        config PH_OLED_I2C_HZ
+            int "I2C clock (Hz)"
+            default 400000
+            depends on PH_OLED_ENABLE
+
+        config PH_OLED_ROTATE_180
+            bool "Rotate the picture by 180 degrees"
+            default n
+            depends on PH_OLED_ENABLE
+
+    endmenu
+
+    menu "Board: LED and button"
+
+        config PH_LED_GPIO
+            int "Status LED GPIO (-1 = none)"
+            default 3
+            range -1 54
+            help
+                FireBeetle 2 ESP32-P4: IO3 drives the green user LED (LED2) through 2.2k,
+                active high. On while the host has configured the device.
+
+        config PH_BUTTON_GPIO
+            int "Button GPIO (-1 = none)"
+            default 35
+            range -1 54
+            help
+                FireBeetle 2 ESP32-P4: IO35 = BOOT button (to GND, active low; also a
+                strapping pin). Holding it for 2 s re-locks the protected sectors (same as LOCK).
+
+    endmenu
+
+endmenu

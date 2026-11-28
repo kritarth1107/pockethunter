@@ -23,8 +23,10 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 	"unicode/utf16"
 
+	"github.com/kritarth1107/pockethunter/hive"
 	"github.com/syndtr/goleveldb/leveldb"
 	"golang.org/x/sys/unix"
 	_ "modernc.org/sqlite"
@@ -245,6 +247,7 @@ func main() {
 	fmt.Println("fixture ready:", C)
 	linuxFixture(filepath.Join(filepath.Dir(C), "L"), filepath.Join(filepath.Dir(C), "live-linux"))
 	phoneFixture(filepath.Join(filepath.Dir(C), "phone"))
+	offlineWindowsFixture(filepath.Join(filepath.Dir(C), "W"))
 }
 
 // phoneFixture builds the simulated Android phone answered by testdata/fakeadb.
@@ -407,4 +410,97 @@ func rot13(s string) string {
 		}
 		return r
 	}, s)
+}
+
+// offlineWindowsFixture builds a Windows disk as boot mode sees it: Windows
+// is not running, so evidence is in registry hive files and .evtx logs.
+// Folder names use mixed case on purpose (Linux mounts keep disk case).
+func offlineWindowsFixture(W string) {
+	root = W
+	when := time.Date(2026, 11, 20, 8, 30, 0, 0, time.UTC)
+	ft := func(t time.Time) []byte {
+		b := make([]byte, 24) // BAM entry: FILETIME + padding
+		binary.LittleEndian.PutUint64(b, uint64(t.UnixNano()/100)+116444736000000000)
+		return b
+	}
+	sys := hive.NewBuilder(when)
+	sys.Set(`Select`, "Current", uint32(1))
+	cs := `ControlSet001`
+	sys.Set(cs+`\Control\ComputerName\ComputerName`, "ComputerName", "BOB-LAPTOP")
+	sys.Set(cs+`\Control\TimeZoneInformation`, "TimeZoneKeyName", "India Standard Time")
+	sys.Set(cs+`\Control\TimeZoneInformation`, "ActiveTimeBias", uint32(0xFFFFFEB6)) // -330 minutes
+	sys.Set(cs+`\Control\Windows`, "ShutdownTime", ft(when)[:8])
+	sys.Set(cs+`\Control\SystemInformation`, "SystemManufacturer", "LENOVO")
+	sys.Set(cs+`\Control\SystemInformation`, "SystemProductName", "ThinkPad E14")
+	sys.Set(cs+`\Enum\USB\VID_2C97&PID_4011\0001`, "DeviceDesc", "Nano X")
+	sys.Set(cs+`\Enum\USBSTOR\Disk&Ven_SanDisk&Prod_Ultra\4C530001`, "FriendlyName", "SanDisk Ultra USB Device")
+	sys.Set(cs+`\Services\Tcpip\Parameters\Interfaces\{11111111-2222}`, "DhcpIPAddress", "192.168.29.44")
+	sys.Set(cs+`\Services\bam\State\UserSettings\S-1-5-21-2000-1001`, `\Device\HarddiskVolume3\Users\bob\Downloads\electrum-4.5.5-setup.exe`, ft(when.Add(-48*time.Hour)))
+	sys.Set(cs+`\Services\bam\State\UserSettings\S-1-5-21-2000-1001`, `\Device\HarddiskVolume3\Windows\System32\notepad.exe`, ft(when))
+	must(sys.WriteFile(p("Windows", "system32", "config", "SYSTEM")))
+
+	soft := hive.NewBuilder(when)
+	cv := `Microsoft\Windows NT\CurrentVersion`
+	soft.Set(cv, "ProductName", "Windows 10 Pro")
+	soft.Set(cv, "DisplayVersion", "23H2")
+	soft.Set(cv, "CurrentBuild", "22631")
+	soft.Set(cv, "UBR", uint32(4460))
+	soft.Set(cv, "InstallDate", uint32(1767225600))
+	soft.Set(cv, "RegisteredOwner", "bob")
+	soft.Set(`Microsoft\Cryptography`, "MachineGuid", "8f2c1d3e-5a6b-4c7d-9e0f-112233445566")
+	soft.Set(cv+`\ProfileList\S-1-5-21-2000-1001`, "ProfileImagePath", `C:\Users\bob`)
+	soft.Set(`Microsoft\Windows\CurrentVersion\Uninstall\Electrum`, "DisplayName", "Electrum")
+	soft.Set(`Microsoft\Windows\CurrentVersion\Uninstall\Electrum`, "DisplayVersion", "4.5.5")
+	soft.Set(`Microsoft\Windows\CurrentVersion\Uninstall\Electrum`, "Publisher", "Electrum Technologies GmbH")
+	soft.Set(`Microsoft\Windows\CurrentVersion\Uninstall\Electrum`, "InstallDate", "20261118")
+	soft.Set(`Microsoft\Windows\CurrentVersion\Uninstall\7-Zip`, "DisplayName", "7-Zip 24.08")
+	soft.Set(`Microsoft\Windows\CurrentVersion\Run`, "Electrum", `C:\Program Files (x86)\Electrum\electrum-4.5.5.exe`)
+	soft.Set(cv+`\NetworkList\Profiles\{abcd}`, "ProfileName", "Crypto-Cafe-WiFi")
+	soft.Set(cv+`\NetworkList\Profiles\{abcd}`, "Description", "Crypto-Cafe-WiFi")
+	must(soft.WriteFile(p("Windows", "system32", "config", "SOFTWARE")))
+	write("not a hive, only copied", "Windows", "system32", "config", "SAM")
+
+	nt := hive.NewBuilder(when)
+	exp := `Software\Microsoft\Windows\CurrentVersion\Explorer`
+	nt.Set(exp+`\WordWheelQuery`, "0", []byte(utf16le("electrum seed backup")+"\x00\x00"))
+	nt.Set(exp+`\WordWheelQuery`, "MRUListEx", []byte{0, 0, 0, 0, 0xff, 0xff, 0xff, 0xff})
+	nt.Set(exp+`\TypedPaths`, "url1", `C:\Users\bob\Documents\wallet keys`)
+	ua := make([]byte, 72)
+	binary.LittleEndian.PutUint32(ua[4:], 14)
+	binary.LittleEndian.PutUint64(ua[60:], uint64(when.UnixNano()/100)+116444736000000000)
+	nt.Set(exp+`\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count`, rot13(`C:\Program Files (x86)\Electrum\electrum-4.5.5.exe`), ua)
+	nt.Set(`Software\Microsoft\Terminal Server Client\Servers\198.51.100.20`, "UsernameHint", "admin")
+	nt.Set(`Software\Microsoft\Windows\CurrentVersion\Uninstall\Exodus`, "DisplayName", "Exodus")
+	nt.Set(`Software\Microsoft\Windows\CurrentVersion\Uninstall\Exodus`, "Publisher", "Exodus Movement Inc")
+	must(nt.WriteFile(p("Users", "bob", "NTUSER.DAT")))
+	write("", "Users", "bob", "NTUSER.DAT.LOG1")
+
+	am := hive.NewBuilder(when)
+	am.Set(`Root\InventoryApplication\0000f00d`, "Name", "Atomic Wallet")
+	am.Set(`Root\InventoryApplication\0000f00d`, "Publisher", "Atomic Protocol Systems")
+	am.Set(`Root\InventoryApplication\0000f00d`, "Version", "2.70.0")
+	am.Set(`Root\InventoryApplication\0000f00d`, "InstallDate", "11/05/2026 10:00:00")
+	am.Set(`Root\InventoryApplicationFile\atomic wallet.exe|1a2b`, "LowerCaseLongPath", `c:\users\bob\appdata\local\programs\atomic\atomic wallet.exe`)
+	am.Set(`Root\InventoryApplicationFile\atomic wallet.exe|1a2b`, "ProductName", "atomic wallet")
+	am.Set(`Root\InventoryApplicationFile\atomic wallet.exe|1a2b`, "FileId", "0000da39a3ee5e6b4b0d3255bfef95601890afd80709")
+	must(am.WriteFile(p("Windows", "appcompat", "Programs", "Amcache.hve")))
+
+	for _, l := range []string{"Security.evtx", "System.evtx"} {
+		b, err := os.ReadFile(filepath.Join("testdata", "thirdparty", l))
+		must(err)
+		must(os.WriteFile(p("Windows", "system32", "winevt", "Logs", l), b, 0o644))
+	}
+	write(`<?xml version="1.0"?>
+<WLANProfile xmlns="http://www.microsoft.com/networking/WLAN/profile/v1">
+	<name>Crypto-Cafe-WiFi</name>
+	<MSM><security><authEncryption><authentication>WPA2PSK</authentication><encryption>AES</encryption></authEncryption>
+	<sharedKey><keyType>passPhrase</keyType><protected>true</protected><keyMaterial>01000000D08C9DDF0115D1118C7A00C04FC297EB</keyMaterial></sharedKey></security></MSM>
+</WLANProfile>
+`, "ProgramData", "Microsoft", "Wlansvc", "Profiles", "Interfaces", "{9A1B}", "{77AA}.xml")
+
+	write(`{"addr_history": {"bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq": []}, "seed_version": 53, "wallet_type": "standard"}`,
+		"Users", "bob", "AppData", "Roaming", "Electrum", "wallets", "default_wallet")
+	write("backup words: "+seed12+"\n", "Users", "bob", "Documents", "electrum-backup.txt")
+	write("{}", "Users", "bob", "AppData", "Local", "Google", "Chrome", "User Data", "Default", "Preferences")
+	fmt.Println("offline Windows fixture ready:", W)
 }

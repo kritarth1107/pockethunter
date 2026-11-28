@@ -5,6 +5,8 @@
 //	phlicense issue -key private.key -licensee "Bihar Police" -agency "Cyber Cell, Patna" \
 //	                -months 36 -drives 1A2B-3C4D,5E6F-7A8B -out pockethunter.lic
 //	phlicense verify -pub license/public.key -lic pockethunter.lic [-drive 1A2B-3C4D]
+//	phlicense device-info                      (reads the connected collector device)
+//	phlicense issue ... -devices <pub-hex>,<pub-hex>   (device licence)
 //
 // Keep the private key offline and backed up. Anyone holding it can issue
 // licenses. The public key goes into license/public.key in the repository.
@@ -23,6 +25,7 @@ import (
 	"time"
 
 	"github.com/kritarth1107/pockethunter/collect"
+	"github.com/kritarth1107/pockethunter/device"
 	"github.com/kritarth1107/pockethunter/license"
 )
 
@@ -37,6 +40,19 @@ func main() {
 		issue(os.Args[2:])
 	case "verify":
 		verify(os.Args[2:])
+	case "device-info":
+		d, err := device.Find()
+		if err != nil {
+			die("%v", err)
+		}
+		defer d.Close()
+		if err := d.Challenge(); err != nil {
+			die("%v", err)
+		}
+		fmt.Printf("device ID   %s\nfirmware    %s\nkey source  %s\ncounter     %d\nport        %s\npublic key  %s\n", d.ID, d.FW, d.KeySrc, d.Counter, d.Port, hex.EncodeToString(d.Pub))
+		if d.KeySrc != "efuse" {
+			fmt.Println("WARNING: prototype key (not burned into the chip). Licences for it need -allow-dev-keys.")
+		}
 	case "drive-serial":
 		if len(os.Args) < 3 {
 			usage()
@@ -55,7 +71,9 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   phlicense keygen -dir DIR
   phlicense drive-serial PATH-ON-PENDRIVE
-  phlicense issue -key PRIVATE.key -licensee NAME [-agency NAME] [-edition NAME] [-months 36] [-drives SERIAL,...|ANY] [-out FILE]
+  phlicense device-info
+  phlicense issue -key PRIVATE.key -licensee NAME [-agency NAME] [-edition NAME] [-months 36]
+                  (-devices PUBHEX,... [-allow-dev-keys] | -drives SERIAL,...|ANY) [-out FILE]
   phlicense verify [-pub PUBLIC.key] -lic FILE [-drive SERIAL]`)
 	os.Exit(2)
 }
@@ -103,12 +121,23 @@ func issue(args []string) {
 	edition := fs.String("edition", "Standard", "edition name")
 	months := fs.Int("months", 36, "validity in months")
 	start := fs.String("start", "", "start date YYYY-MM-DD (default today)")
-	drives := fs.String("drives", "", "comma-separated pen drive serials, or ANY")
+	drives := fs.String("drives", "", "comma-separated pen drive serials, or ANY (pen-drive kits)")
+	devices := fs.String("devices", "", "comma-separated collector device public keys (hex, from device-info)")
+	devKeys := fs.Bool("allow-dev-keys", false, "accept prototype devices whose key is not burned into the chip")
 	notes := fs.String("notes", "", "free text")
 	out := fs.String("out", license.FileName, "output file")
 	fs.Parse(args)
-	if *key == "" || *licensee == "" || *drives == "" {
-		die("-key, -licensee and -drives are required")
+	if *key == "" || *licensee == "" || (*drives == "") == (*devices == "") {
+		die("-key, -licensee and exactly one of -devices or -drives are required")
+	}
+	var devs []string
+	for _, d := range strings.Split(*devices, ",") {
+		if d = strings.ToLower(strings.TrimSpace(d)); d != "" {
+			if b, err := hex.DecodeString(d); err != nil || len(b) != 65 || b[0] != 4 {
+				die("bad device public key %q (expected 130 hex characters starting 04)", d)
+			}
+			devs = append(devs, d)
+		}
 	}
 	from := time.Now()
 	if *start != "" {
@@ -133,6 +162,10 @@ func issue(args []string) {
 		Issued:  from.Format("2006-01-02"),
 		Expires: from.AddDate(0, *months, -1).Format("2006-01-02"),
 		Drives:  ds, Notes: *notes,
+		Devices: devs, AllowDevKeys: *devKeys,
+	}
+	if l.Drives == nil {
+		l.Drives = []string{}
 	}
 	f, err := license.Sign(l, readKey(*key))
 	if err != nil {
@@ -141,7 +174,16 @@ func issue(args []string) {
 	if err := f.Save(*out); err != nil {
 		die("%v", err)
 	}
-	fmt.Printf("issued %s to %s, valid %s to %s, drives %s -> %s\n", l.ID, l.Licensee, l.Issued, l.Expires, strings.Join(ds, ","), *out)
+	bound := "drives " + strings.Join(ds, ",")
+	if len(devs) > 0 {
+		var ids []string
+		for _, d := range devs {
+			b, _ := hex.DecodeString(d)
+			ids = append(ids, device.ID(b))
+		}
+		bound = "devices " + strings.Join(ids, ",")
+	}
+	fmt.Printf("issued %s to %s, valid %s to %s, %s -> %s\n", l.ID, l.Licensee, l.Issued, l.Expires, bound, *out)
 }
 
 func verify(args []string) {

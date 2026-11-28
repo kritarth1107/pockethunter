@@ -184,12 +184,17 @@ func (a *Analyzer) live() {
 			files[filepath.Base(r.Stored)] = r
 		}
 	}
+	var derived map[string][]byte
+	if live, _ := a.Meta["Live"].(bool); !live && a.Meta["Layout"] != "android" && a.Meta["Layout"] != "linux" {
+		derived = a.offlineDerived()
+	}
 	read := func(n string) []byte {
 		if r, ok := files[n]; ok {
 			return a.read(r)
 		}
-		return nil
+		return derived[n]
 	}
+	a.liveHives(files)
 	if b := read("clipboard.txt"); len(b) > 0 {
 		t := string(b)
 		a.scan(t, "Clipboard (at collection time)", "Clipboard", "", false)
@@ -314,13 +319,13 @@ func (a *Analyzer) live() {
 	for _, n := range []string{"evt_defender.txt", "evt_application.txt", "evt_service_installs.txt"} {
 		for _, ev := range events(read(n)) {
 			if kw := detect.MatchKeyword(ev.text); kw != "" {
-				a.add(TExec, "Event log: "+strings.TrimSuffix(strings.TrimPrefix(n, "evt_"), ".txt"), shorten(ev.desc, 150), ev.date, shorten(ev.text, 400), "", kw, "live/"+n)
+				a.add(TExec, "Event log: "+strings.TrimSuffix(strings.TrimPrefix(n, "evt_"), ".txt"), shorten(ev.desc, 150), ev.date, shorten(ev.text, 400), "", kw, a.liveSrc(n))
 			}
 		}
 	}
 	for _, ev := range events(read("evt_pnp_devices.txt")) {
 		if hw := hwMatch(ev.text); hw != "" {
-			a.add(THardware, hw, ev.date, "device event (Kernel-PnP log)", shorten(ev.desc, 200), "live/evt_pnp_devices.txt")
+			a.add(THardware, hw, ev.date, "device event (Kernel-PnP log)", shorten(ev.desc, 200), a.liveSrc("evt_pnp_devices.txt"))
 		}
 	}
 	if a.Meta["Layout"] == "android" {

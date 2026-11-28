@@ -41,8 +41,12 @@ type SystemInfo struct {
 	SecureBoot     string
 	TPM            string
 	LocalAccounts  []string
-	Raw            map[string]any `json:",omitempty"` // full WMI/registry output
-	Errors         []string       `json:",omitempty"`
+	// Offline disks: the suspect PC's own time zone (from its registry or
+	// /etc), used instead of the collector's clock zone in reports.
+	PCTZOffsetSeconds *int           `json:",omitempty"`
+	BootMode          bool           `json:",omitempty"` // collected by the PocketHunter boot system
+	Raw               map[string]any `json:",omitempty"` // full WMI/registry output
+	Errors            []string       `json:",omitempty"`
 }
 
 type NetAdapter struct {
@@ -91,9 +95,28 @@ func Identify(root string, live bool) *SystemInfo {
 	if live {
 		identifyPlatform(s)
 	} else {
-		s.Errors = append(s.Errors, "offline Windows disk: computer name and serial are not read (registry hives not parsed in this version)")
+		identifyOfflineWindows(s, root)
+		bootClock(s)
 	}
 	return s
+}
+
+// bootClock fixes the collection time in boot mode. The mini-system reads
+// the PC's hardware clock as UTC, but Windows keeps that clock in local
+// time unless RealTimeIsUniversal is set.
+func bootClock(s *SystemInfo) {
+	if os.Getenv("PH_BOOT") == "" {
+		return
+	}
+	s.BootMode = true
+	now := time.Now().UTC()
+	if s.PCTZOffsetSeconds != nil && s.Raw["RealTimeIsUniversal"] == nil {
+		s.CollectedAt = now.Format("2006-01-02 15:04:05") + " (PC hardware clock, Windows local time)"
+		s.CollectedUTC = now.Add(-time.Duration(*s.PCTZOffsetSeconds) * time.Second).Format(time.RFC3339)
+	} else {
+		s.CollectedAt = now.Format("2006-01-02 15:04:05") + " (PC hardware clock, read as UTC)"
+		s.CollectedUTC = now.Format(time.RFC3339)
+	}
 }
 
 func virtualNIC(n string) bool {

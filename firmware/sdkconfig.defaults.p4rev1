@@ -1,0 +1,5 @@
+# Overlay for ESP32-P4 chip revision v1.x (e.g. early FireBeetle 2 ESP32-P4 boards).
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.p4rev1" build
+# On v1.x silicon ESP-IDF does not support the ECDSA peripheral (ecdsa_ll_is_supported()
+# requires v3.0+), so such a device can only run with keysrc=dev.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y

@@ -4,6 +4,10 @@ name: Release
 # pre-release. A stable release is published by running this workflow
 # manually with "stable". Versions follow SemVer and are worked out from
 # Conventional Commit messages (see scripts/next-version.sh).
+#
+# Jobs: test (unit + end-to-end on simulated PCs and device), boot (the
+# boot system in a virtual PC with Secure Boot on), firmware (ESP32-P4
+# build + host tests), release (only when all three pass).
 
 on:
   push:
@@ -24,59 +28,98 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Test, build and release
+  test:
+    name: Unit and end-to-end tests
     if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        run: |
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then echo "Not gofmt-formatted:"; echo "$out"; exit 1; fi
+      - name: Vet and test
+        run: |
+          go vet ./...
+          go test ./...
+      - name: Install Tesseract OCR (for the photo test)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - name: End-to-end tests (Windows live and offline, Ubuntu, Android, collector device)
+        run: scripts/e2e.sh "$RUNNER_TEMP/e2e"
+      - name: Firmware host unit tests (protocol, Ed25519, protected sectors)
+        run: make -C firmware/test
+
+  boot:
+    name: Boot system in a virtual PC (Secure Boot on)
+    if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+      - name: Install QEMU, OVMF and NTFS tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 ovmf ntfs-3g e2fsprogs gpgv ubuntu-keyring
+      - name: Fetch and verify the Ubuntu signed boot chain
+        run: boot/fetch-ubuntu.sh "$RUNNER_TEMP/fetch"
+      - name: Boot test with the collector device
+        run: boot/test-qemu.sh "$RUNNER_TEMP/fetch" "$RUNNER_TEMP/qemu-device"
+      - name: Boot test with a plain boot stick
+        run: MODE=stick boot/test-qemu.sh "$RUNNER_TEMP/fetch" "$RUNNER_TEMP/qemu-stick"
+      - name: Keep the virtual PC console logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: boot-console-logs
+          path: ${{ runner.temp }}/qemu-*/console.log
+          if-no-files-found: ignore
+
+  firmware:
+    name: ESP32-P4 firmware
+    if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.6
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: bash
+        run: |
+          git config --global --add safe.directory '*'
+          . "$IDF_PATH/export.sh" >/dev/null
+          cd firmware
+          idf.py set-target esp32p4
+          idf.py build -- -j 8 || idf.py build
+      - name: Package
+        shell: bash
+        run: |
+          apt-get update -qq && apt-get install -y -qq zip >/dev/null
+          cd firmware/build
+          zip -q ../../firmware.zip flash_args *.bin bootloader/bootloader.bin partition_table/partition-table.bin
+          cd ../.. && zip -q firmware.zip firmware/README.md firmware/tools/PROVISIONING.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: firmware.zip
+
+  release:
+    name: Build and publish
+    needs: [test, boot, firmware]
     runs-on: ubuntu-latest
     steps:
       - name: Check out (full history for versioning)
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - name: Set up Go
-        uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-
-      - name: Check formatting
-        run: |
-          out="$(gofmt -l .)"
-          if [ -n "$out" ]; then echo "Not gofmt-formatted:"; echo "$out"; exit 1; fi
-
-      - name: Vet and test
-        run: |
-          go vet ./...
-          go test ./...
-
-      - name: Install Tesseract OCR (for the photo test)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
-
-      - name: End-to-end test on simulated Windows and Ubuntu PCs
-        run: |
-          T="$RUNNER_TEMP/e2e"
-          go run ./testdata/mkfixture "$T/disk"
-          go build -o "$T/stick/collect" ./cmd/collect
-          PH_FAKE_LIVE="$T/disk/live" "$T/stick/collect" -root "$T/disk/C" -batch
-          PH_FAKE_LIVE="$T/disk/live-linux" "$T/stick/collect" -root "$T/disk/L" -batch
-          # simulated Android phone over a fake adb
-          go build -o "$T/adb" ./testdata/fakeadb
-          FAKEADB_ROOT="$T/disk/phone" PH_ADB="$T/adb" "$T/stick/collect" -android -batch
-          go run ./cmd/analyze -from "$T/stick/Cases" -store "$T/store" -batch -noopen
-          n=$(ls "$T"/store/*/analysis/report.pdf | wc -l)
-          [ "$n" -eq 3 ] || { echo "expected 3 PDF reports (Windows, Ubuntu, phone), got $n"; exit 1; }
-          grep -l '"Module": "Photo text (OCR)"' "$T"/store/*/analysis/findings.json | wc -l | grep -qx 3 \
-            || { echo "OCR did not find the seed phrase in the photo / scanned PDF / phone screenshot"; exit 1; }
-          echo "OCR test passed"
-          grep -q 'com.wallet.crypto.trustapp' "$T"/store/Alice-s-Pixel*/analysis/findings.json \
-            || { echo "phone wallet apps not found"; exit 1; }
-          echo "Android test passed"
-          # offline address report
-          out="$(go run ./cmd/analyze -store "$T/store" -address TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE -noai -noopen)"
-          echo "$out" | grep -q "in 3 collection(s)" || { echo "$out"; echo "address report: expected 3 collections"; exit 1; }
-          ls "$T"/store/address-reports/*.pdf
-          echo "Address report test passed"
-
       - name: Work out the version
         id: version
         run: |
@@ -87,10 +130,19 @@ jobs:
           echo "kind=$kind" >> "$GITHUB_OUTPUT"
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           echo "Next version: v$version ($kind), previous: ${previous:-none}"
-
+      - name: Fetch and verify the Ubuntu signed boot chain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gpgv ubuntu-keyring && boot/fetch-ubuntu.sh "$RUNNER_TEMP/fetch"
       - name: Build all packages (licence-enforcing release builds)
-        run: ENFORCE_LICENSE=1 VERSION="${{ steps.version.outputs.version }}" scripts/build.sh
-
+        run: BOOT_FETCH="$RUNNER_TEMP/fetch" ENFORCE_LICENSE=1 VERSION="${{ steps.version.outputs.version }}" scripts/build.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+      - name: Add the firmware
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mv firmware.zip "build/PocketHunter-Firmware-ESP32P4-$VERSION.zip"
+          cd build && sha256sum ./*.zip ./*.tar.gz ./*.img.gz ./*.txt | grep -v SHA256SUMS | sed 's# \./# #' > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Write release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -106,12 +158,16 @@ jobs:
             echo
             echo "| File | What it is |"
             echo "|---|---|"
-            echo "| \`PocketHunter-PenDrive-$VERSION.zip\` | Collector for the pen drive: Windows (64/32-bit) and Linux (x86-64/ARM64) + launcher. Unzip to the root of an exFAT pen drive. |"
+            echo "| \`PocketHunter-Device-System-$VERSION.img.gz\` | System partition for the PocketHunter collector device: Secure-Boot-signed boot system + START-HERE collectors. Written to the device after UNLOCK (see firmware/tools/PROVISIONING.md). |"
+            echo "| \`PocketHunter-BootStick-$VERSION.img.gz\` | The same boot system as a whole-disk image for an ordinary USB stick (≥ 2 GB), for trying boot mode without the device. Unsigned collections. |"
+            echo "| \`PocketHunter-Firmware-ESP32P4-$VERSION.zip\` | Device firmware (ESP32-P4): \`esptool.py --chip esp32p4 write_flash @flash_args\`. |"
+            echo "| \`PocketHunter-PenDrive-$VERSION.zip\` | Collector for a pen drive: Windows (64/32-bit) and Linux (x86-64/ARM64) + launcher. |"
             echo "| \`PocketHunter-Analyzer-Windows-$VERSION.zip\` | Analyzer for the investigator's Windows PC. |"
             echo "| \`PocketHunter-Analyzer-Linux-$VERSION.tar.gz\` | Analyzer for the investigator's Linux PC (x86-64 and ARM64). |"
+            echo "| \`PocketHunter-Boot-Components-$VERSION.txt\` | Exact Ubuntu packages (versions, SHA-256) inside the boot system. |"
             echo "| \`SHA256SUMS.txt\` | SHA-256 checksums of the files above. |"
             echo
-            echo "Release builds need a licence file (\`pockethunter.lic\`) from your supplier: on the pen drive root for the collector, next to the analyzer for importing. Photo OCR needs Tesseract on the investigator PC — see the Analyzer README."
+            echo "Release builds need a licence file (\`pockethunter.lic\`) from your supplier. Photo OCR needs Tesseract on the investigator PC — see the Analyzer README."
             echo
             echo "## Changes"
             echo
@@ -128,7 +184,6 @@ jobs:
             echo '```'
           } > build/RELEASE_NOTES.md
           cat build/RELEASE_NOTES.md
-
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,9 +192,13 @@ jobs:
         run: |
           if [ "$KIND" = stable ]; then flag="--latest"; else flag="--prerelease"; fi
           gh release create "v$VERSION" \
+            build/PocketHunter-Device-System-"$VERSION".img.gz \
+            build/PocketHunter-BootStick-"$VERSION".img.gz \
+            build/PocketHunter-Firmware-ESP32P4-"$VERSION".zip \
             build/PocketHunter-PenDrive-"$VERSION".zip \
             build/PocketHunter-Analyzer-Windows-"$VERSION".zip \
             build/PocketHunter-Analyzer-Linux-"$VERSION".tar.gz \
+            build/PocketHunter-Boot-Components-"$VERSION".txt \
             build/SHA256SUMS.txt \
             --target "$GITHUB_SHA" \
             --title "PocketHunter v$VERSION" \

@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/kritarth1107/pockethunter/device"
 	"io"
 	"os"
 	"path/filepath"
@@ -56,24 +57,25 @@ type Site struct {
 }
 
 type Analyzer struct {
-	CaseDir string
-	Meta    map[string]any
-	tz      *time.Location
-	rows    []ManRow
-	byDir   map[string][]ManRow
-	Occ     []Occ
-	Tables  map[string]*Table
-	Sites   map[string]*Site
-	work    string
-	Errors  []string
-	Integ   Integrity
-	doneDir map[string]bool
-	extName map[string]string // extension id -> display name
-	extWal  map[string]bool   // extension id -> is wallet
-	Summary []KV
-	Log     io.Writer
-	Sys     collect.SystemInfo
-	Details Details
+	derivedSrc map[string]string // boot mode: text log name -> source .evtx
+	CaseDir    string
+	Meta       map[string]any
+	tz         *time.Location
+	rows       []ManRow
+	byDir      map[string][]ManRow
+	Occ        []Occ
+	Tables     map[string]*Table
+	Sites      map[string]*Site
+	work       string
+	Errors     []string
+	Integ      Integrity
+	doneDir    map[string]bool
+	extName    map[string]string // extension id -> display name
+	extWal     map[string]bool   // extension id -> is wallet
+	Summary    []KV
+	Log        io.Writer
+	Sys        collect.SystemInfo
+	Details    Details
 	// AnalyzerLicense is the licence of the analyzer that made the report.
 	AnalyzerLicense *license.Status
 	// OCR: path of the Tesseract program ("" = search), off switch, limit.
@@ -111,6 +113,9 @@ func (a *Analyzer) PCTag() string {
 type Integrity struct {
 	SealOK          bool
 	SealMsg         string
+	DeviceOK        bool   // collection signed by a genuine collector device
+	DeviceMsg       string // what the device signature check found
+	Device          *device.SealRecord
 	Checked, Failed int
 	FailedFiles     []string
 }
@@ -391,6 +396,7 @@ func (a *Analyzer) verify() {
 			a.Integ.SealMsg = "manifest and case file unchanged since collection"
 		}
 	}
+	a.Integ.Device, a.Integ.DeviceOK, a.Integ.DeviceMsg = CheckDeviceSeal(a.CaseDir, nil)
 	for _, r := range a.rows {
 		if r.Status != "OK" || r.SHA256 == "" {
 			continue
@@ -746,6 +752,7 @@ func (a *Analyzer) summary() {
 	}
 	add("Files collected", m("FilesCopied"))
 	add("Evidence integrity", integ+"; "+a.Integ.SealMsg)
+	add("Collector device signature", a.Integ.DeviceMsg)
 	add("Seed phrases (checksum valid)", fmt.Sprint(seeds))
 	add("Private keys", fmt.Sprint(keys))
 	add("Encrypted wallets / keystores", fmt.Sprint(vaults))
@@ -758,4 +765,36 @@ func (a *Analyzer) summary() {
 	add("Crypto e-mails", fmt.Sprint(len(a.Tables[TMail].Rows)))
 	add("Times shown in", a.tz.String()+" (suspect PC local time)")
 	add("Clipboard at collection", m("Clipboard"))
+}
+
+// CheckDeviceSeal checks DEVICE-SEAL.json in a collection: the device's
+// signature, and that it covers this collection's SEAL.sha256. With a
+// device licence, the device must also be one the licence lists.
+func CheckDeviceSeal(dir string, lic *license.License) (*device.SealRecord, bool, string) {
+	r, err := device.LoadSeal(filepath.Join(dir, device.SealFile))
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil, false, "not signed (collected with a pen drive, not a PocketHunter device)"
+		}
+		return nil, false, "INVALID: " + err.Error()
+	}
+	sum, err := hashFile(filepath.Join(dir, "SEAL.sha256"))
+	switch {
+	case err != nil:
+		return r, false, "INVALID: SEAL.sha256 missing"
+	case r.Verify() != nil:
+		return r, false, "INVALID: " + r.Verify().Error() + " (the seal was changed or not made by this device)"
+	case r.SealSHA256 != sum:
+		return r, false, "INVALID: the collection seal was changed after the device signed it"
+	case lic != nil && lic.DeviceLicense() && !lic.AllowsDevice(r.PublicKey):
+		return r, false, "NOT REGISTERED: device " + r.DeviceID + " is not covered by this analyzer's licence"
+	case lic != nil && r.KeySource != "efuse" && !lic.AllowDevKeys:
+		return r, false, "NOT ACCEPTED: device " + r.DeviceID + " has a prototype key"
+	}
+	msg := fmt.Sprintf("VALID — signed by device %s, its collection no. %d, at %s (PC clock)", r.DeviceID, r.Counter,
+		time.Unix(r.Time, 0).UTC().Format("2006-01-02 15:04:05 UTC"))
+	if r.KeySource != "efuse" {
+		msg += "; PROTOTYPE device key"
+	}
+	return r, true, msg
 }

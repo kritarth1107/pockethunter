@@ -1,0 +1,7 @@
+Sample files used by the tests:
+
+NTUSER.DAT      from https://github.com/Velocidex/regparser (testdata/NTUSER.DAT), Apache License 2.0
+Security.evtx   from https://github.com/Velocidex/evtx (testdata/Security.evtx), Apache License 2.0
+System.evtx     from https://github.com/omerbenamram/evtx (samples/system.evtx), Apache License 2.0 / MIT
+
+They are unmodified copies of public test samples and contain no real case data.

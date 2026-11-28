@@ -11,6 +11,8 @@ Cases/
 /test-pendrive/
 *.evtx
 *.hiv
+# public test samples (see testdata/thirdparty/NOTICE)
+!/testdata/thirdparty/*.evtx
 
 # local tooling
 /work/
