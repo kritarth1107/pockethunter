@@ -1,4 +1,4 @@
-POCKET HUNTER — PEN DRIVE (collection only) — version 0.4 (prototype)
+POCKET HUNTER — PEN DRIVE (collection only) — version 0.5 (beta)
 Windows and Ubuntu/Linux
 ====================================================================
 
@@ -8,6 +8,14 @@ Copy everything in this folder to the root of the pen drive:
   collect-linux-arm64                   Ubuntu / Linux
   Cases\                                collections are saved here
 Format the pen drive as exFAT (works on Windows and Ubuntu, no 4 GB limit).
+
+LICENCE
+Put the licence file  pockethunter.lic  from your supplier in the root of
+the pen drive, next to Collect.exe. Each licence is issued for specific pen
+drives (by their volume serial) and is valid for 36 months. Without a valid
+licence the collector shows "LICENCE PROBLEM" and the pen drive serial —
+send that serial to your supplier. Re-formatting the drive changes its
+serial, so do not re-format a licensed drive.
 
 The pen drive only COLLECTS. It does no analysis, installs nothing and asks
 no questions.

@@ -18,3 +18,7 @@ Cases/
 *.swp
 .idea/
 .vscode/
+
+# license signing material (never commit)
+private.key
+*.lic

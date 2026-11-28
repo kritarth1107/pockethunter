@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/kritarth1107/pockethunter/collect"
+	"github.com/kritarth1107/pockethunter/license"
 )
 
 var (
@@ -58,6 +59,23 @@ func main() {
 	fmt.Println()
 	setTitle("Pocket Hunter — collecting — DO NOT REMOVE")
 
+	penDrive := collect.DriveSerial(collect.ProgramDir())
+	lic := license.Check(license.Find(collect.ProgramDir()), penDrive, time.Now())
+	if license.Enforced() {
+		if !lic.OK {
+			fmt.Println(paint("1;31", " LICENCE PROBLEM: "+lic.Problem))
+			fmt.Println("  Pen drive serial: " + orDash(penDrive))
+			fmt.Println("  Nothing was collected. Contact your PocketHunter supplier with the serial above.")
+			setTitle("Pocket Hunter — licence problem")
+			pause(in, *batch)
+			os.Exit(3)
+		}
+		fmt.Printf("  Licensed to %s%s — valid until %s\n", lic.Licensee, strings.TrimSuffix(" ("+lic.Agency+")", " ()"), lic.Expires)
+		if lic.DaysLeft <= 30 {
+			fmt.Println(paint("33", fmt.Sprintf("  Licence expires in %d day(s) — renew soon.", lic.DaysLeft)))
+		}
+		fmt.Println()
+	}
 	fmt.Print("Reading PC details… ")
 	sys := collect.Identify(*root, live)
 	fmt.Println("done")
@@ -82,7 +100,7 @@ func main() {
 	}
 	lastStep := 0
 	c, err := collect.New(collect.Config{
-		Root: *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep,
+		Root: *root, ExtraDrives: extra, OutDir: caseDir, System: sys, Live: live, NoDeep: *noDeep, PenDrive: penDrive, License: &lic,
 		MaxFile: *maxMB << 20, MaxImages: *imgMB << 20, NoDriveWalk: *noWalk,
 		OnProgress: func(p collect.Progress) {
 			if p.Step != lastStep {

@@ -1,4 +1,4 @@
-POCKET HUNTER ANALYZER — for the officer's PC — version 0.4 (prototype)
+POCKET HUNTER ANALYZER — for the officer's PC — version 0.5 (beta)
 Windows and Ubuntu/Linux
 =====================================================================
 
@@ -8,6 +8,20 @@ installation is needed.
   Ubuntu:   pockethunter-analyzer       (in a terminal: ./pockethunter-analyzer)
 
 It reads collections from both Windows and Ubuntu PCs.
+
+LICENCE
+Put the licence file  pockethunter.lic  next to the analyzer program (or in
+Documents/PocketHunter). A valid licence is needed to import new
+collections; existing collections can always be opened, even after expiry.
+
+READING TEXT IN PHOTOS (OCR) - recommended
+To find seed phrases in photos, screenshots and scanned PDFs, install the
+free Tesseract OCR engine once on the investigator PC:
+  Windows:  install "Tesseract OCR" (UB Mannheim build), default folder
+            C:\Program Files\Tesseract-OCR - the analyzer finds it there.
+  Ubuntu:   sudo apt install tesseract-ocr
+Or put it in an "ocr" folder next to the analyzer, or use -tesseract PATH.
+Without it, the report says how many pictures were not read.
 
 1. Plug in the Pocket Hunter pen drive.
 2. Start the analyzer. It will:
@@ -25,6 +39,11 @@ It reads collections from both Windows and Ubuntu PCs.
                                             computer
    .../<collection>/analysis/report.html    results page
    .../<collection>/analysis/report.xlsx    Excel report
+   .../<collection>/analysis/report.pdf     court-ready PDF: case and PC
+                                            details, findings, chain of
+                                            custody with hashes, custody
+                                            transfer log, examiner declaration
+   .../<collection>/analysis/REPORT.sha256  hashes of the report files
    Sections: Key Findings, Wallets & Extensions, Crypto Websites, Browser
    Activity, Hardware Wallets, Accounts & Apps, Remote Access/VPN/Networks,
    Email, Software & Execution, Network, Files of Interest, All Software.
@@ -35,9 +54,10 @@ Add or change case details later:   -edit
 Import from a specific folder:      -from <folder>
 Keep evidence somewhere else:       -store <folder>
 Analyse everything again:           -redo
+Licence file elsewhere:             -license FILE
+OCR program elsewhere / off:        -tesseract PATH   /   -noocr
 
 LIMITS OF THIS VERSION
-- Text inside photos (a photographed seed phrase) is not read yet (no OCR).
 - Encrypted wallets are found and copied, not cracked.
 - Chat databases (Telegram, Signal, WhatsApp) are copied but not decrypted;
   open them with a dedicated forensic chat tool.

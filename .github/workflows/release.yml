@@ -49,6 +49,9 @@ jobs:
           go vet ./...
           go test ./...
 
+      - name: Install Tesseract OCR (for the photo test)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+
       - name: End-to-end test on simulated Windows and Ubuntu PCs
         run: |
           T="$RUNNER_TEMP/e2e"
@@ -57,8 +60,11 @@ jobs:
           PH_FAKE_LIVE="$T/disk/live" "$T/stick/collect" -root "$T/disk/C" -batch
           PH_FAKE_LIVE="$T/disk/live-linux" "$T/stick/collect" -root "$T/disk/L" -batch
           go run ./cmd/analyze -from "$T/stick/Cases" -store "$T/store" -batch -noopen
-          n=$(ls "$T"/store/*/analysis/report.html | wc -l)
-          [ "$n" -eq 2 ] || { echo "expected 2 reports, got $n"; exit 1; }
+          n=$(ls "$T"/store/*/analysis/report.pdf | wc -l)
+          [ "$n" -eq 2 ] || { echo "expected 2 PDF reports, got $n"; exit 1; }
+          grep -l '"Module": "Photo text (OCR)"' "$T"/store/*/analysis/findings.json | wc -l | grep -qx 2 \
+            || { echo "OCR did not find the seed phrase in the test photo / scanned PDF"; exit 1; }
+          echo "OCR test passed"
 
       - name: Work out the version
         id: version
@@ -71,8 +77,8 @@ jobs:
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           echo "Next version: v$version ($kind), previous: ${previous:-none}"
 
-      - name: Build all packages
-        run: VERSION="${{ steps.version.outputs.version }}" scripts/build.sh
+      - name: Build all packages (licence-enforcing release builds)
+        run: ENFORCE_LICENSE=1 VERSION="${{ steps.version.outputs.version }}" scripts/build.sh
 
       - name: Write release notes
         env:
@@ -93,6 +99,8 @@ jobs:
             echo "| \`PocketHunter-Analyzer-Windows-$VERSION.zip\` | Analyzer for the investigator's Windows PC. |"
             echo "| \`PocketHunter-Analyzer-Linux-$VERSION.tar.gz\` | Analyzer for the investigator's Linux PC (x86-64 and ARM64). |"
             echo "| \`SHA256SUMS.txt\` | SHA-256 checksums of the files above. |"
+            echo
+            echo "Release builds need a licence file (\`pockethunter.lic\`) from your supplier: on the pen drive root for the collector, next to the analyzer for importing. Photo OCR needs Tesseract on the investigator PC — see the Analyzer README."
             echo
             echo "## Changes"
             echo

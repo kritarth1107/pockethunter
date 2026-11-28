@@ -20,6 +20,7 @@ import (
 
 	"github.com/kritarth1107/pockethunter/collect"
 	"github.com/kritarth1107/pockethunter/detect"
+	"github.com/kritarth1107/pockethunter/license"
 	"github.com/kritarth1107/pockethunter/targets"
 )
 
@@ -73,6 +74,14 @@ type Analyzer struct {
 	Log     io.Writer
 	Sys     collect.SystemInfo
 	Details Details
+	// AnalyzerLicense is the licence of the analyzer that made the report.
+	AnalyzerLicense *license.Status
+	// OCR: path of the Tesseract program ("" = search), off switch, limit.
+	OCRPath  string
+	OCROff   bool
+	OCRMax   int
+	ocrQueue []ocrItem
+	ocrNote  string
 }
 
 // Details are entered by the officer in the analyzer (all optional).
@@ -354,6 +363,7 @@ func (a *Analyzer) Run() error {
 	a.apps()
 	a.logf("  user files…")
 	a.userFiles()
+	a.runOCR()
 	a.finishSites()
 	a.summary()
 	return nil
@@ -513,7 +523,8 @@ func (a *Analyzer) userFiles() {
 		ext := strings.ToLower(filepath.Ext(r.Source))
 		var text, note string
 		if targets.ImageExts[ext] {
-			// No OCR yet: search embedded metadata (EXIF/XMP/PNG text).
+			a.ocrQueue = append(a.ocrQueue, ocrItem{r: r, path: a.path(r.Stored)})
+			// Metadata (EXIF/XMP/PNG text) here; text in the picture via OCR later.
 			lim := data
 			if len(lim) > 512<<10 {
 				lim = lim[:512<<10]
@@ -521,6 +532,9 @@ func (a *Analyzer) userFiles() {
 			text = detect.Strings(lim)
 		} else {
 			text, note = a.extractBytes(r.Source, data, 0)
+			if ext == ".pdf" && (strings.HasPrefix(note, "scanned PDF") || strings.Contains(note, "not readable")) {
+				a.queueScannedPDF(r, data) // scanned document: OCR its page images
+			}
 		}
 		walletCtx := why == "wallet file" || why == "Ethereum keystore file"
 		n := a.scan(text, r.Source, "User file", userOf(r.Source), walletCtx)
@@ -715,6 +729,21 @@ func (a *Analyzer) summary() {
 	add("PC clock at collection", sy.CollectedAt+"  ("+sy.TimeZone+")")
 	add("Collected (UTC)", m("StartedUTC")+" → "+m("FinishedUTC"))
 	add("Collector ran as administrator", m("Elevated"))
+	add("Pen drive serial", m("PenDriveSerial"))
+	if l, ok := a.Meta["License"].(map[string]any); ok && l["enforced"] == true {
+		state := "valid"
+		if l["ok"] != true {
+			state = "NOT VALID: " + fmt.Sprint(l["problem"])
+		}
+		add("Collector licence", fmt.Sprintf("%v — %v (%v), until %v — %s", l["id"], l["licensee"], l["agency"], l["expires"], state))
+	}
+	if al := a.AnalyzerLicense; al != nil && al.Enforced {
+		state := "valid"
+		if !al.OK {
+			state = "NOT VALID: " + al.Problem
+		}
+		add("Analyzer licence", fmt.Sprintf("%s — %s (%s), until %s — %s", al.ID, al.Licensee, al.Agency, al.Expires, state))
+	}
 	add("Files collected", m("FilesCopied"))
 	add("Evidence integrity", integ+"; "+a.Integ.SealMsg)
 	add("Seed phrases (checksum valid)", fmt.Sprint(seeds))

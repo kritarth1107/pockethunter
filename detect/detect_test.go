@@ -168,3 +168,24 @@ func TestNumberedRealSeed(t *testing.T) {
 		t.Fatalf("numbered seed not found: %+v", Scan(s, Options{}))
 	}
 }
+
+func TestNormalizeOCR(t *testing.T) {
+	ocr := "1. 1egal 2. w1nner 3. thank 4. yaer 5. wave 6. sausaqe\n7. worth 8. usefu1 9. legal 10.winner 11. thnk 12. yellow"
+	want := "legal winner thank year wave sausage worth useful legal winner thank yellow"
+	fs := ScanOCR(ocr)
+	if !has(fs, "Seed phrase (BIP39", want) {
+		t.Fatalf("OCR seed not repaired:\n%s\n%+v", NormalizeOCR(ocr), fs)
+	}
+	if got := NormalizeOCR("the cat sat"); got != "the cat sat" {
+		t.Fatalf("short words changed: %q", got)
+	}
+}
+
+func TestScanOCRRealOutput(t *testing.T) {
+	// actual Tesseract output for the test photo (two-letter error in "sausage")
+	ocr := "RECOVERY PHRASE - KEEP SAFE\n\n1, legal 2, winner 4, thank\n4. year 5, wave 6, Sausacve\n¥, worth 8, useful 9, legal\n\n19, winner 11, thank 17, yellow\n"
+	want := "legal winner thank year wave sausage worth useful legal winner thank yellow"
+	if fs := ScanOCR(ocr); !has(fs, "Seed phrase (BIP39", want) {
+		t.Fatalf("seed not recovered from OCR output:\n%s\n%+v", NormalizeOCR(ocr), fs)
+	}
+}

@@ -31,13 +31,14 @@ PocketHunter is two programs:
 | Runs on | the suspect PC | the officer's / examiner's PC |
 | Installs anything | no — runs straight from the drive | no — single program |
 | Analyses | no — it only searches and copies | yes |
-| Output | a sealed collection folder per PC | HTML dashboard + Excel report per PC |
+| Output | a sealed collection folder per PC | HTML dashboard, Excel and court-ready PDF report per PC |
 
 The collector asks no questions. It records the PC's identity, copies crypto-related evidence to the pen drive with a SHA-256 hash per file, and seals the collection. The analyzer imports collections from the drive, verifies every hash, adds optional case details (FIR number, officer, notes) and produces the reports.
 
 ## What it finds
 
 - **Seed phrases** — BIP-39 (checksum-validated, 12–24 words) and Electrum seeds, including numbered and line-broken layouts.
+- **Photos and scans (OCR)** — text in photos, screenshots and scanned PDFs is read with Tesseract; typical OCR misreads of seed words are repaired, and unclear words are resolved by the BIP-39 checksum.
 - **Addresses** — Bitcoin (legacy, SegWit, Taproot), Ethereum/EVM (EIP-55), TRON, Litecoin, Dogecoin, Dash, Zcash, XRP, Monero, Cosmos-family, Cardano and more — each validated with its own checksum.
 - **Keys and wallets** — WIF and hex private keys, xprv/xpub, Ethereum keystores, MetaMask-style encrypted vaults, `wallet.dat`, Electrum, Exodus, Ledger Live, Trezor Suite and ~40 desktop wallets and wallet CLIs.
 - **Browser wallets** — 380+ verified Chrome, 27 Edge and 51 Firefox wallet-extension IDs (MetaMask, Phantom, Solflare, TronLink, Trust, OKX, Keplr, Rabby, …), including well-known IDs that were later removed from the store.
@@ -82,7 +83,16 @@ Remove the drive only when the green **COLLECTION COMPLETE** message appears. Se
 
 ### 3. Analyse on the investigator's PC
 
-Run `PocketHunter-Analyzer.exe` (Windows) or `./pockethunter-analyzer` (Linux) with the drive plugged in. Collections are imported into `Documents/PocketHunter/Cases`, verified, analysed and opened in the browser. See [`packaging/Analyzer-README.txt`](packaging/Analyzer-README.txt).
+Run `PocketHunter-Analyzer.exe` (Windows) or `./pockethunter-analyzer` (Linux) with the drive plugged in. Collections are imported into `Documents/PocketHunter/Cases`, verified, analysed and opened in the browser. Each collection gets `report.html`, `report.xlsx` and a court-ready **`report.pdf`** (case and PC details, findings, chain of custody with hashes, custody-transfer log, examiner declaration). Install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) on the investigator PC to read photos. See [`packaging/Analyzer-README.txt`](packaging/Analyzer-README.txt).
+
+### Licences
+
+Release downloads check a signed licence file, `pockethunter.lic`, valid for 36 months:
+
+- **Collector:** the licence must be on the pen drive and issued for that drive's serial.
+- **Analyzer:** a valid licence is needed to import new collections; existing ones always open.
+
+Builds from source without `ENFORCE_LICENSE=1` do not check licences. Vendors: see [docs/LICENSING.md](docs/LICENSING.md).
 
 ## Build from source
 
@@ -130,6 +140,9 @@ analyze/        parsers, report builder (HTML + Excel)
 detect/         seed phrase, address and key detection
 targets/        wallet, browser and app locations; generated wallet-ID tables
 data/           verified wallet research (sources for targets/wallets_gen.go)
+license/        signed licence format, checks and the vendor public key
+cmd/phlicense   vendor tool: key generation, licence issuing and checking
+docs/           vendor licensing guide
 packaging/      Linux launcher and the officer instruction sheets
 scripts/        build.sh (all packages) and next-version.sh (automatic SemVer)
 .github/        release workflow
@@ -153,7 +166,7 @@ python3 testdata/genwallets.py data/wallets.json targets/wallets_gen.go && gofmt
 
 - Prototype: tested on simulated Windows and Ubuntu disks and on a real Ubuntu PC; not yet validated on a real Windows PC.
 - Encrypted wallets, keystores and chat databases are found and copied, not decrypted.
-- Text inside photos (for example a photographed seed phrase) is not read yet (no OCR).
+- OCR needs Tesseract installed on the investigator PC; handwriting is read less reliably than print.
 - macOS is not supported yet.
 
 ## Lawful use

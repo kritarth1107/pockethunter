@@ -3,6 +3,12 @@
 package main
 
 import (
+	"image"
+	"image/color"
+	"image/draw"
+	"image/jpeg"
+	"image/png"
+
 	"archive/zip"
 	"bytes"
 	"database/sql"
@@ -10,6 +16,10 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/go-pdf/fpdf"
+	"golang.org/x/image/font"
+	"golang.org/x/image/font/basicfont"
+	"golang.org/x/image/math/fixed"
 	"os"
 	"path/filepath"
 	"strings"
@@ -142,6 +152,13 @@ func main() {
 	zw.Close()
 	must(os.WriteFile(p(j(u, "Downloads", "project.zip")...), zbuf.Bytes(), 0o644))
 	write("\xff\xd8\xff\xe0JFIF fake image", j(u, "Pictures", "IMG_2041.jpg")...)
+	seedPhoto(p(j(u, "Pictures", "IMG_20261102_101500.png")...), []string{
+		"RECOVERY PHRASE - KEEP SAFE",
+		"1. legal     2. winner   3. thank",
+		"4. year      5. wave     6. sausage",
+		"7. worth     8. useful   9. legal",
+		"10. winner  11. thank   12. yellow",
+	})
 	write("MNEMONIC=\""+strings.Repeat("abandon ", 23)+"art\"\n", j(u, "projects", "dapp", ".env")...)
 	write("ordinary text with nothing", j(u, "Documents", "shopping.txt")...)
 
@@ -267,6 +284,13 @@ func linuxFixture(L, live string) {
 	write("seed: "+seed12+"\n", j(".local", "share", "Trash", "files", "old.txt")...)
 	write("[Trash Info]\nPath=/home/bob/Desktop/old.txt\nDeletionDate=2026-03-03T11:00:00\n", j(".local", "share", "Trash", "info", "old.txt.trashinfo")...)
 	write("TRON deposit TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\n", j("Desktop", "todo.txt")...)
+	scannedPDF(p(j("Documents", "scan_0042.pdf")...), []string{
+		"WALLET BACKUP",
+		"1. legal     2. winner   3. thank",
+		"4. year      5. wave     6. sausage",
+		"7. worth     8. useful   9. legal",
+		"10. winner  11. thank   12. yellow",
+	})
 	write("[Desktop Entry]\nExec=/home/bob/.local/bin/xmrig --background\n", j(".config", "autostart", "helper.desktop")...)
 
 	os.MkdirAll(live, 0o755)
@@ -287,6 +311,49 @@ func linuxFixture(L, live string) {
 	}
 	lw("journal_ssh.txt", "2026-11-20T10:00:00+0530 bob-ubuntu sshd[1]: Accepted password for bob from 198.51.100.9 port 5555 ssh2\n")
 	lw("docker_containers.txt", "CONTAINER ID IMAGE COMMAND\nabc123 metal3d/xmrig:latest \"xmrig\"\n")
+}
+
+// seedPhoto renders text like a phone photo of a written-down seed phrase
+// (large dark text on a light background) for the OCR test.
+func seedPhoto(path string, lines []string) {
+	const scale = 4
+	w, h := 300, 16*len(lines)+20
+	small := image.NewRGBA(image.Rect(0, 0, w, h))
+	draw.Draw(small, small.Bounds(), &image.Uniform{color.RGBA{245, 242, 232, 255}}, image.Point{}, draw.Src)
+	d := &font.Drawer{Dst: small, Src: image.NewUniform(color.RGBA{30, 30, 40, 255}), Face: basicfont.Face7x13}
+	for i, l := range lines {
+		d.Dot = fixed.P(10, 22+16*i)
+		d.DrawString(l)
+	}
+	big := image.NewRGBA(image.Rect(0, 0, w*scale, h*scale))
+	for y := 0; y < h*scale; y++ {
+		for x := 0; x < w*scale; x++ {
+			big.Set(x, y, small.At(x/scale, y/scale))
+		}
+	}
+	f, err := os.Create(path)
+	must(err)
+	defer f.Close()
+	must(png.Encode(f, big))
+}
+
+// scannedPDF makes a PDF whose only content is a page image (a scan).
+func scannedPDF(path string, lines []string) {
+	tmp := path + ".png"
+	seedPhoto(tmp, lines)
+	f, err := os.Open(tmp)
+	must(err)
+	img, err := png.Decode(f)
+	f.Close()
+	must(err)
+	os.Remove(tmp)
+	var jb bytes.Buffer
+	must(jpeg.Encode(&jb, img, &jpeg.Options{Quality: 90}))
+	doc := fpdf.New("P", "mm", "A4", "")
+	doc.AddPage()
+	doc.RegisterImageOptionsReader("scan", fpdf.ImageOptions{ImageType: "JPG"}, &jb)
+	doc.ImageOptions("scan", 10, 10, 190, 0, false, fpdf.ImageOptions{ImageType: "JPG"}, 0, "")
+	must(doc.OutputFileAndClose(path))
 }
 
 func utf16le(s string) string {

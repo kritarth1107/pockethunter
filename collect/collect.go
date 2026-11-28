@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/kritarth1107/pockethunter/detect"
+	"github.com/kritarth1107/pockethunter/license"
 	"github.com/kritarth1107/pockethunter/targets"
 )
 
@@ -52,8 +53,10 @@ type Config struct {
 	MaxImages   int64 // total budget for images
 	MaxTotal    int64 // total budget for everything (0 = no limit)
 	NoDriveWalk bool
-	Live        bool // Root is the running system: also collect live data
-	NoDeep      bool // skip full registry hives / event logs / SRUM copies
+	Live        bool            // Root is the running system: also collect live data
+	NoDeep      bool            // skip full registry hives / event logs / SRUM copies
+	PenDrive    string          // volume serial of the pen drive (case.json)
+	License     *license.Status // licence check result (case.json)
 	OnProgress  func(Progress)
 }
 
@@ -92,6 +95,8 @@ type Collector struct {
 type Meta struct {
 	Hostname, CollectorVersion, OS, Arch string
 	System                               *SystemInfo
+	PenDriveSerial                       string
+	License                              *license.Status
 	StartedUTC, FinishedUTC              string
 	LocalTimezone                        string
 	TZOffsetSeconds                      int
@@ -426,6 +431,9 @@ func (c *Collector) fakeLive(dir string) {
 	out := filepath.Join(c.cfg.OutDir, "live")
 	os.MkdirAll(out, 0o755)
 	for _, e := range ents {
+		if e.Name() == "program_files.csv" || e.Name() == "download_origins.csv" {
+			continue // written by the collector itself (saveLists)
+		}
 		b, err := os.ReadFile(filepath.Join(dir, e.Name()))
 		if err != nil {
 			continue
@@ -511,7 +519,7 @@ func (c *Collector) Finish() (*Meta, error) {
 	host, _ := os.Hostname()
 	tz, off := time.Now().Zone()
 	m := &Meta{
-		Hostname: host, CollectorVersion: Version, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
+		Hostname: host, CollectorVersion: Version, PenDriveSerial: c.cfg.PenDrive, License: c.cfg.License, OS: runtime.GOOS, Arch: runtime.GOARCH, System: c.cfg.System,
 		StartedUTC: c.started.UTC().Format(time.RFC3339), FinishedUTC: time.Now().UTC().Format(time.RFC3339),
 		LocalTimezone: fmt.Sprintf("%s (UTC%+.1f)", tz, float64(off)/3600), TZOffsetSeconds: off, Elevated: isElevated(),
 		Root: c.cfg.Root, Layout: c.layout, ExtraDrives: c.cfg.ExtraDrives, FilesCopied: c.fileCount(), BytesCopied: c.total,

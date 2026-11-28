@@ -27,7 +27,19 @@ func (a *Analyzer) Write() (htmlPath string, err error) {
 	b, _ := json.MarshalIndent(map[string]any{"summary": a.Summary, "findings": uniq, "occurrences": a.Occ, "tables": a.Tables, "problems": a.problems()}, "", " ")
 	os.WriteFile(filepath.Join(out, "findings.json"), b, 0o644)
 	htmlPath = filepath.Join(out, "report.html")
-	return htmlPath, a.writeHTML(htmlPath, uniq)
+	if err := a.writeHTML(htmlPath, uniq); err != nil {
+		return "", err
+	}
+	others := []string{htmlPath, filepath.Join(out, "report.xlsx"), filepath.Join(out, "findings.json")}
+	if _, err := os.Stat(a.detailsPath()); err == nil {
+		others = append(others, a.detailsPath())
+	}
+	pdfPath := filepath.Join(out, "report.pdf")
+	if err := a.writePDF(pdfPath, uniq, others); err != nil {
+		a.errf("PDF report: %v", err)
+	}
+	writeReportHashes(out, append(others, pdfPath))
+	return htmlPath, nil
 }
 
 func (a *Analyzer) problems() []string {
@@ -50,7 +62,9 @@ func (a *Analyzer) problems() []string {
 			p = append(p, fmt.Sprint("Collector note: ", x))
 		}
 	}
-	p = append(p, "Pictures are searched for text in their metadata only; text inside the picture itself (photo of a seed phrase) needs OCR, which is not in this version.")
+	if a.ocrNote != "" {
+		p = append(p, a.ocrNote)
+	}
 	return append(p, a.Errors...)
 }
 

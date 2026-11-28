@@ -13,6 +13,12 @@ rm -rf "$B"
 mkdir -p "$PD/Cases" "$AW" "$AL"
 touch "$PD/Cases/.keep"
 LD="-s -w -X github.com/kritarth1107/pockethunter/collect.Version=$VERSION"
+# Release builds enforce licences with the vendor public key.
+if [ "${ENFORCE_LICENSE:-0}" = 1 ]; then
+  [ -s license/public.key ] || { echo "license/public.key missing" >&2; exit 1; }
+  LD="$LD -X github.com/kritarth1107/pockethunter/license.PublicKey=$(tr -d '\n' < license/public.key)"
+  echo "licence enforcement: ON"
+fi
 build() { GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "$LD" -o "$3" "./cmd/$4"; echo "built $3"; }
 
 # Pen drive: collectors for Windows and Linux

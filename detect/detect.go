@@ -176,6 +176,22 @@ func seedGap(g string) bool {
 	return soft
 }
 
+// numberedOne reports whether the word at run[s] is preceded by "1" as a
+// number ("1.", "1)", "1,", "#1").
+func numberedOne(text string, run []wordTok, s int) bool {
+	from := 0
+	if s > 0 {
+		from = run[s-1].end
+	}
+	gap := text[from:run[s].start]
+	for i := 0; i < len(gap); i++ {
+		if gap[i] == '1' && (i == 0 || gap[i-1] < '0' || gap[i-1] > '9') && (i+1 == len(gap) || gap[i+1] < '0' || gap[i+1] > '9') {
+			return true
+		}
+	}
+	return false
+}
+
 func distinct(words []string) int {
 	m := map[string]bool{}
 	for _, w := range words {
@@ -204,11 +220,22 @@ func evalRun(text string, run []wordTok) []Finding {
 		if len(run) > size+3 { // a seed stands alone, not inside a long run of words
 			continue
 		}
+		// all checksum-valid windows of this size; when they overlap, prefer
+		// the one that starts at the number "1" (how seeds are written down)
+		var starts []int
 		for s := 0; s+size <= len(run); s++ {
+			if !anyCovered(covered, s, size) && bip39Valid(words[s:s+size]) {
+				starts = append(starts, s)
+			}
+		}
+		sort.SliceStable(starts, func(i, j int) bool {
+			return numberedOne(text, run, starts[i]) && !numberedOne(text, run, starts[j])
+		})
+		for _, s := range starts {
 			if anyCovered(covered, s, size) {
 				continue
 			}
-			if bip39Valid(words[s : s+size]) {
+			{
 				typ, conf, note := "Seed phrase (BIP39, checksum valid)", High, fmt.Sprintf("%d words", size)
 				if distinct(words[s:s+size]) < size-3 {
 					typ, conf, note = "Sample/test seed phrase (checksum valid, repeated words)", Low, "repeated words: usually a documentation or test example, check context"
@@ -847,4 +874,235 @@ func HasCrypto(text string) bool {
 		}
 	}
 	return false
+}
+
+// ScanOCR scans text read from an image. It repairs typical OCR misreads
+// of seed-phrase words (digits for letters, one wrong/missing/extra/swapped
+// letter). Where a misread fits more than one BIP39 word, each candidate is
+// tried and the phrase checksum decides.
+func ScanOCR(text string) []Finding {
+	toks := ocrTokens(text)
+	base := ocrJoin(toks, nil)
+	out := Scan(base, Options{})
+	valid := map[string]bool{}
+	for _, f := range out {
+		if strings.HasPrefix(f.Type, "Seed phrase") {
+			valid[f.Value] = true
+		}
+	}
+	// vary each ambiguous word (first 12) through its candidates
+	amb := 0
+	for i, t := range toks {
+		if len(t.cands) < 2 {
+			continue
+		}
+		if amb++; amb > 12 {
+			break
+		}
+		for c := 1; c < len(t.cands); c++ {
+			for _, f := range Scan(ocrJoin(toks, map[int]int{i: c}), Options{}) {
+				if strings.HasPrefix(f.Type, "Seed phrase") && !valid[f.Value] {
+					valid[f.Value] = true
+					f.Note += "; one unclear word resolved by the checksum"
+					out = append(out, f)
+				}
+			}
+		}
+	}
+	if len(valid) > 0 { // drop partial guesses when a valid phrase was found
+		kept := out[:0]
+		for _, f := range out {
+			if !strings.HasPrefix(f.Type, "Possible seed") {
+				kept = append(kept, f)
+			}
+		}
+		out = kept
+	}
+	for i := range out {
+		out[i].Note = strings.TrimPrefix(out[i].Note+"; read from a photo by OCR — check the image", "; ")
+	}
+	return out
+}
+
+// NormalizeOCR returns the text with OCR misreads repaired (first candidate
+// for ambiguous words).
+func NormalizeOCR(text string) string { return ocrJoin(ocrTokens(text), nil) }
+
+type ocrTok struct {
+	raw   string
+	word  bool
+	cands []string
+}
+
+func ocrTokens(text string) []ocrTok {
+	var toks []ocrTok
+	n := len(text)
+	i := 0
+	for i < n {
+		j := i
+		if !isAlnum(text[i]) {
+			for j < n && !isAlnum(text[j]) {
+				j++
+			}
+			toks = append(toks, ocrTok{raw: text[i:j]})
+			i = j
+			continue
+		}
+		for j < n && isAlnum(text[j]) {
+			j++
+		}
+		toks = append(toks, ocrTok{raw: text[i:j], word: true, cands: fixOCRWord(text[i:j])})
+		i = j
+	}
+	return toks
+}
+
+func ocrJoin(toks []ocrTok, pick map[int]int) string {
+	var sb strings.Builder
+	for i, t := range toks {
+		switch {
+		case !t.word:
+			// OCR noise between words (¥, ©, |, _) becomes a space
+			sb.WriteString(strings.Map(func(r rune) rune {
+				if r > 127 || strings.ContainsRune("_=<>{}&?$*+~^`@#%!/", r) {
+					return ' '
+				}
+				return r
+			}, t.raw))
+		case len(t.cands) == 0:
+			sb.WriteString(t.raw)
+		default:
+			sb.WriteString(t.cands[pick[i]])
+		}
+	}
+	return sb.String()
+}
+
+var ocrDigit = strings.NewReplacer("0", "o", "1", "l", "5", "s", "8", "b", "6", "g", "9", "g", "2", "z", "4", "a", "7", "t", "3", "e")
+
+// fixOCRWord returns BIP39 candidates for a token (nil = leave unchanged).
+func fixOCRWord(tok string) []string {
+	hasLetter, hasDigit := false, false
+	for k := 0; k < len(tok); k++ {
+		if isLetter(tok[k]) {
+			hasLetter = true
+		} else {
+			hasDigit = true
+		}
+	}
+	if !hasLetter {
+		return nil // numbering such as "1." or "12)"
+	}
+	w := strings.ToLower(tok)
+	if hasDigit {
+		k := 0 // numbering glued to the word: "10winner"
+		for k < len(w) && w[k] >= '0' && w[k] <= '9' {
+			k++
+		}
+		if k > 0 && k < len(w) {
+			if _, ok := bip39Index[w[k:]]; ok {
+				return []string{tok[:k] + " " + w[k:]}
+			}
+		}
+		w = ocrDigit.Replace(w)
+	}
+	if _, ok := bip39Index[w]; ok {
+		return []string{w}
+	}
+	if len(w) < 4 || len(w) > 9 {
+		return nil
+	}
+	var cands []string
+	for _, c := range bip39Words {
+		if d := len(c) - len(w); d > 1 || d < -1 {
+			continue
+		}
+		if editDistance1(w, c) {
+			cands = append(cands, c)
+		}
+	}
+	if len(cands) > 6 {
+		return nil // too unclear
+	}
+	if len(cands) == 0 && len(w) >= 6 {
+		// longer words: allow two errors when only one word is that close
+		for _, c := range bip39Words {
+			if d := len(c) - len(w); d > 2 || d < -2 {
+				continue
+			}
+			if osaDistance(w, c) <= 2 {
+				cands = append(cands, c)
+			}
+		}
+		if len(cands) != 1 {
+			return nil
+		}
+	}
+	return cands
+}
+
+// osaDistance is the edit distance counting adjacent swaps as one edit.
+func osaDistance(a, b string) int {
+	la, lb := len(a), len(b)
+	d := make([][]int, la+1)
+	for i := range d {
+		d[i] = make([]int, lb+1)
+		d[i][0] = i
+	}
+	for j := 0; j <= lb; j++ {
+		d[0][j] = j
+	}
+	for i := 1; i <= la; i++ {
+		for j := 1; j <= lb; j++ {
+			cost := 1
+			if a[i-1] == b[j-1] {
+				cost = 0
+			}
+			d[i][j] = min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost)
+			if i > 1 && j > 1 && a[i-1] == b[j-2] && a[i-2] == b[j-1] {
+				d[i][j] = min(d[i][j], d[i-2][j-2]+1)
+			}
+		}
+	}
+	return d[la][lb]
+}
+
+// editDistance1 reports whether a and b differ by one edit: a changed,
+// missing or extra letter, or two neighbouring letters swapped.
+func editDistance1(a, b string) bool {
+	if a == b {
+		return false
+	}
+	if len(a) == len(b) {
+		diff := []int{}
+		for i := 0; i < len(a); i++ {
+			if a[i] != b[i] {
+				diff = append(diff, i)
+			}
+		}
+		if len(diff) == 1 {
+			return true
+		}
+		return len(diff) == 2 && diff[1] == diff[0]+1 && a[diff[0]] == b[diff[1]] && a[diff[1]] == b[diff[0]]
+	}
+	if len(a) > len(b) {
+		a, b = b, a
+	}
+	if len(b)-len(a) != 1 {
+		return false
+	}
+	i, j, skipped := 0, 0, false
+	for i < len(a) && j < len(b) {
+		if a[i] == b[j] {
+			i++
+			j++
+			continue
+		}
+		if skipped {
+			return false
+		}
+		skipped = true
+		j++
+	}
+	return true
 }

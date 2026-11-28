@@ -22,6 +22,7 @@ import (
 
 	"github.com/kritarth1107/pockethunter/analyze"
 	"github.com/kritarth1107/pockethunter/collect"
+	"github.com/kritarth1107/pockethunter/license"
 )
 
 var in = bufio.NewReader(os.Stdin)
@@ -32,6 +33,10 @@ func main() {
 	redo := flag.Bool("redo", false, "analyse again even if a report exists")
 	edit := flag.Bool("edit", false, "add or change case/FIR and officer details of existing collections")
 	noOpen := flag.Bool("noopen", false, "do not open the report in the browser")
+	ocrPath := flag.String("tesseract", "", "path of the Tesseract OCR program (default: search)")
+	noOCR := flag.Bool("noocr", false, "do not read text inside pictures")
+	ocrMax := flag.Int("ocrmax", 5000, "most pictures to read with OCR per collection")
+	licPath := flag.String("license", "", "licence file (default: next to this program or in Documents/PocketHunter)")
 	batch := flag.Bool("batch", false, "no questions (case details stay empty)")
 	flag.Parse()
 
@@ -49,10 +54,33 @@ func main() {
 	}
 	fmt.Println("Evidence store:", *store)
 
+	// Licence: needed to import new collections; existing ones always open.
+	exe, _ := os.Executable()
+	if *licPath == "" {
+		*licPath = license.Find(filepath.Dir(exe), filepath.Dir(*store))
+	}
+	lic := license.Check(*licPath, "", time.Now())
+	canImport := true
+	if license.Enforced() {
+		if lic.OK {
+			fmt.Printf("Licensed to %s — valid until %s\n", lic.Licensee, lic.Expires)
+			if lic.DaysLeft <= 30 {
+				fmt.Printf("Licence expires in %d day(s) — renew soon.\n", lic.DaysLeft)
+			}
+		} else {
+			canImport = false
+			fmt.Println("LICENCE PROBLEM: " + lic.Problem)
+			fmt.Println("New collections cannot be imported; existing collections can still be opened.")
+		}
+	}
+
 	// 1. Import from pen drive(s).
 	sources := []string{*from}
 	if *from == "" {
 		sources = findPenDrives()
+	}
+	if !canImport {
+		sources = nil
 	}
 	imported := 0
 	for _, src := range sources {
@@ -97,6 +125,10 @@ func main() {
 			continue
 		}
 		a, err := analyze.New(d, nil)
+		if err == nil {
+			a.AnalyzerLicense = &lic
+			a.OCRPath, a.OCROff, a.OCRMax = *ocrPath, *noOCR, *ocrMax
+		}
 		if err != nil {
 			fmt.Println("  skipped:", err)
 			continue

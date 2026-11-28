@@ -154,8 +154,12 @@ func (a *Analyzer) extractBytes(name string, data []byte, depth int) (string, st
 		if err == nil {
 			if pr, err := r.GetPlainText(); err == nil {
 				b, _ := io.ReadAll(io.LimitReader(pr, maxRead))
+				note := ""
+				if len(strings.TrimSpace(string(b))) < 50 {
+					note = "scanned PDF (no text layer)"
+				}
 				// metadata and annotations live in the raw stream too
-				return string(b) + "\n" + detect.Strings(data), ""
+				return string(b) + "\n" + detect.Strings(data), note
 			}
 		}
 		return detect.Strings(data), "PDF text layer not readable (encrypted or scanned image); raw strings searched"
