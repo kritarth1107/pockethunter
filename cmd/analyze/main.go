@@ -36,7 +36,7 @@ func main() {
 	flag.Parse()
 
 	fmt.Println("=====================================================")
-	fmt.Println(" POCKET HUNTER — Analyzer")
+	fmt.Println(" POCKET HUNTER — Analyzer " + collect.Version)
 	fmt.Println("=====================================================")
 	if *store == "" {
 		home, _ := os.UserHomeDir()

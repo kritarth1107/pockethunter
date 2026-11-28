@@ -1,0 +1,128 @@
+name: Release
+
+# Every push (and every merged pull request) to main publishes a beta
+# pre-release. A stable release is published by running this workflow
+# manually with "stable". Versions follow SemVer and are worked out from
+# Conventional Commit messages (see scripts/next-version.sh).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: "Release type"
+        type: choice
+        options: [beta, stable]
+        default: beta
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Test, build and release
+    if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (full history for versioning)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: |
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then echo "Not gofmt-formatted:"; echo "$out"; exit 1; fi
+
+      - name: Vet and test
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: End-to-end test on simulated Windows and Ubuntu PCs
+        run: |
+          T="$RUNNER_TEMP/e2e"
+          go run ./testdata/mkfixture "$T/disk"
+          go build -o "$T/stick/collect" ./cmd/collect
+          PH_FAKE_LIVE="$T/disk/live" "$T/stick/collect" -root "$T/disk/C" -batch
+          PH_FAKE_LIVE="$T/disk/live-linux" "$T/stick/collect" -root "$T/disk/L" -batch
+          go run ./cmd/analyze -from "$T/stick/Cases" -store "$T/store" -batch -noopen
+          n=$(ls "$T"/store/*/analysis/report.html | wc -l)
+          [ "$n" -eq 2 ] || { echo "expected 2 reports, got $n"; exit 1; }
+
+      - name: Work out the version
+        id: version
+        run: |
+          kind="${{ inputs.release_type || 'beta' }}"
+          version="$(scripts/next-version.sh "$kind")"
+          previous="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "Next version: v$version ($kind), previous: ${previous:-none}"
+
+      - name: Build all packages
+        run: VERSION="${{ steps.version.outputs.version }}" scripts/build.sh
+
+      - name: Write release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+          KIND: ${{ steps.version.outputs.kind }}
+        run: |
+          {
+            if [ "$KIND" = beta ]; then
+              echo "> **Beta pre-release.** Test on non-evidence machines before field use."
+              echo
+            fi
+            echo "## Downloads"
+            echo
+            echo "| File | What it is |"
+            echo "|---|---|"
+            echo "| \`PocketHunter-PenDrive-$VERSION.zip\` | Collector for the pen drive: Windows (64/32-bit) and Linux (x86-64/ARM64) + launcher. Unzip to the root of an exFAT pen drive. |"
+            echo "| \`PocketHunter-Analyzer-Windows-$VERSION.zip\` | Analyzer for the investigator's Windows PC. |"
+            echo "| \`PocketHunter-Analyzer-Linux-$VERSION.tar.gz\` | Analyzer for the investigator's Linux PC (x86-64 and ARM64). |"
+            echo "| \`SHA256SUMS.txt\` | SHA-256 checksums of the files above. |"
+            echo
+            echo "## Changes"
+            echo
+            if [ -n "$PREVIOUS" ]; then
+              git log --no-merges --format='- %s (%h)' "$PREVIOUS..HEAD"
+            else
+              git log --no-merges --format='- %s (%h)' HEAD
+            fi
+            echo
+            echo "## Verify a download"
+            echo
+            echo '```sh'
+            echo 'sha256sum -c SHA256SUMS.txt --ignore-missing'
+            echo '```'
+          } > build/RELEASE_NOTES.md
+          cat build/RELEASE_NOTES.md
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          KIND: ${{ steps.version.outputs.kind }}
+        run: |
+          if [ "$KIND" = stable ]; then flag="--latest"; else flag="--prerelease"; fi
+          gh release create "v$VERSION" \
+            build/PocketHunter-PenDrive-"$VERSION".zip \
+            build/PocketHunter-Analyzer-Windows-"$VERSION".zip \
+            build/PocketHunter-Analyzer-Linux-"$VERSION".tar.gz \
+            build/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" \
+            --title "PocketHunter v$VERSION" \
+            --notes-file build/RELEASE_NOTES.md \
+            $flag

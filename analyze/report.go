@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"github.com/xuri/excelize/v2"
+
+	"github.com/kritarth1107/pockethunter/collect"
 )
 
 // Write creates analysis/report.xlsx, report.html and findings.json.
@@ -198,7 +200,7 @@ func (a *Analyzer) writeHTML(path string, uniq []Unique) error {
 			cards = append(cards, kv)
 		}
 	}
-	data := map[string]any{"Summary": a.Summary, "Cards": cards, "Tabs": tabs, "Generated": time.Now().Format("2006-01-02 15:04:05"),
+	data := map[string]any{"Summary": a.Summary, "Cards": cards, "Tabs": tabs, "Generated": time.Now().Format("2006-01-02 15:04:05"), "Version": collect.Version,
 		"Case": a.Details.CaseID, "Host": a.Sys.ComputerName, "Tag": a.PCTag(),
 		"Model": strings.TrimSpace(a.Sys.Manufacturer + " " + a.Sys.Model), "Serial": a.Sys.SerialNumber,
 		"When": a.Sys.CollectedAt, "Limit": htmlLimit}
@@ -232,7 +234,7 @@ tr.hi td{background:#f8d7da}
 input{padding:6px 10px;width:320px;margin:8px 0;border:1px solid #bbc;border-radius:6px}
 .note{color:#556;font-size:13px}.sum td:first-child{font-weight:600;width:260px}
 </style></head><body>
-<header><h1>Pocket Hunter — crypto evidence report</h1><div>Computer <b>{{.Host}}</b>{{if .Model}} · {{.Model}}{{end}}{{if .Serial}} · serial {{.Serial}}{{end}} · collected {{.When}}{{if .Case}} · Case {{.Case}}{{end}} · report generated {{.Generated}}</div></header>
+<header><h1>Pocket Hunter — crypto evidence report</h1><div>Computer <b>{{.Host}}</b>{{if .Model}} · {{.Model}}{{end}}{{if .Serial}} · serial {{.Serial}}{{end}} · collected {{.When}}{{if .Case}} · Case {{.Case}}{{end}} · report generated {{.Generated}} · PocketHunter {{.Version}}</div></header>
 <div class="cards">{{range .Cards}}<div class="card"><b>{{first .V}}</b><span>{{.K}}</span></div>{{end}}</div>
 <nav><a href="#" data-t="summary" class="on">Summary</a>{{range .Tabs}}<a href="#" data-t="{{.ID}}">{{.Title}} ({{.Total}})</a>{{end}}</nav>
 <section id="summary" class="on"><table class="sum">{{range .Summary}}<tr><td>{{.K}}</td><td>{{.V}}</td></tr>{{end}}</table></section>

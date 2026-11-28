@@ -15,7 +15,9 @@
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-D6A531"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-17171B">
   <img alt="Go" src="https://img.shields.io/badge/built%20with-Go-F2C44D">
-  <img alt="Status" src="https://img.shields.io/badge/status-prototype-E23B4E">
+  <img alt="Status" src="https://img.shields.io/badge/status-beta-E23B4E">
+  <a href="https://github.com/kritarth1107/pockethunter/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/kritarth1107/pockethunter?include_prereleases&color=F2C44D&label=release"></a>
+  <a href="https://github.com/kritarth1107/pockethunter/actions/workflows/release.yml"><img alt="Release workflow" src="https://github.com/kritarth1107/pockethunter/actions/workflows/release.yml/badge.svg"></a>
 </p>
 
 ---
@@ -45,11 +47,22 @@ The collector asks no questions. It records the PC's identity, copies crypto-rel
 - **Communication and remote access** — Telegram, Discord, Signal, WhatsApp, Viber, Thunderbird; AnyDesk, TeamViewer, RustDesk, UltraViewer, RDP, SSH, FileZilla, PuTTY, WinSCP; VPN/Tor configs; saved and nearby Wi-Fi.
 - **System evidence** — installed software, program-run history, scheduled tasks, autostarts, miners, Defender exclusions, logons, download origins (Zone.Identifier / xdg origin), PC identity (name, maker, model, serial, MachineGuid / machine-id, disks, MACs, GPUs, encryption).
 
+## Download
+
+Get the latest build from [**Releases**](https://github.com/kritarth1107/pockethunter/releases):
+
+| File | Use |
+|---|---|
+| `PocketHunter-PenDrive-<version>.zip` | Collectors for Windows (64/32-bit) and Linux (x86-64/ARM64) + launcher — unzip to the pen drive |
+| `PocketHunter-Analyzer-Windows-<version>.zip` | Analyzer for a Windows investigator PC |
+| `PocketHunter-Analyzer-Linux-<version>.tar.gz` | Analyzer for a Linux investigator PC |
+| `SHA256SUMS.txt` | Checksums — verify with `sha256sum -c SHA256SUMS.txt --ignore-missing` |
+
 ## Quick start
 
 ### 1. Prepare the pen drive
 
-Format the drive as **exFAT**, then copy the collector files to its root:
+Format the drive as **exFAT**, then unzip the pen-drive package to its root:
 
 ```
 Collect.exe           Windows (64-bit)
@@ -78,7 +91,7 @@ Requires Go (see `go.mod`). No C compiler is needed.
 ```sh
 git clone https://github.com/kritarth1107/pockethunter
 cd pockethunter
-./scripts/build.sh        # builds both packages into build/
+VERSION=dev ./scripts/build.sh   # builds every package into build/
 go test ./...             # unit tests
 ```
 
@@ -89,6 +102,23 @@ go run ./testdata/mkfixture /tmp/ph/disk
 PH_FAKE_LIVE=/tmp/ph/disk/live go run ./cmd/collect -root /tmp/ph/disk/C -out /tmp/ph/stick/Cases -batch
 go run ./cmd/analyze -from /tmp/ph/stick/Cases -store /tmp/ph/store -batch
 ```
+
+## Releases and versioning
+
+Every push or merged pull request to `main` runs the [release workflow](.github/workflows/release.yml): format check, vet, unit tests, an end-to-end test on simulated Windows and Ubuntu PCs, a build of every package, and a GitHub release.
+
+Versions follow [Semantic Versioning 2.0.0](https://semver.org) and are worked out automatically from [Conventional Commit](https://www.conventionalcommits.org) messages by [`scripts/next-version.sh`](scripts/next-version.sh):
+
+| Commit message | Effect on the next version |
+|---|---|
+| `fix: …`, `docs: …`, `chore: …`, anything else | patch — `0.4.0` → `0.4.1` |
+| `feat: …` | minor — `0.4.0` → `0.5.0` |
+| `feat!: …` or a `BREAKING CHANGE:` footer | major — `1.2.0` → `2.0.0` (minor while the version is `0.x`) |
+
+- Each push publishes a **beta pre-release**: `v0.4.0-beta.1`, `v0.4.0-beta.2`, … The beta number restarts when the target version changes.
+- A **stable release** (`v0.4.0`) is published from *Actions → Release → Run workflow → stable*.
+- Add `[skip release]` to a commit message to push without releasing.
+- The version is built into the programs and shown in the collector, the analyzer and every report.
 
 ## Repository layout
 
@@ -101,6 +131,8 @@ detect/         seed phrase, address and key detection
 targets/        wallet, browser and app locations; generated wallet-ID tables
 data/           verified wallet research (sources for targets/wallets_gen.go)
 packaging/      Linux launcher and the officer instruction sheets
+scripts/        build.sh (all packages) and next-version.sh (automatic SemVer)
+.github/        release workflow
 assets/logo/    logo (PNG + SVG) and its generator
 testdata/       simulated test PCs and the wallet-table generator
 ```

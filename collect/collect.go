@@ -27,7 +27,8 @@ import (
 	"github.com/kritarth1107/pockethunter/targets"
 )
 
-const Version = "0.4.0"
+// Version is set at build time: -ldflags "-X github.com/kritarth1107/pockethunter/collect.Version=1.2.3"
+var Version = "0.4.0-dev"
 
 // Progress is reported to the screen while collecting.
 type Progress struct {
