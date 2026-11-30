@@ -12,6 +12,11 @@
 </p>
 
 <p align="center">
+  <a href="https://pockethunter.kritarthagrawal.com">pockethunter.kritarthagrawal.com</a>
+  — product site (built from <code>website/</code>)
+</p>
+
+<p align="center">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-D6A531"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Android-17171B">
   <img alt="Go" src="https://img.shields.io/badge/built%20with-Go-F2C44D">
